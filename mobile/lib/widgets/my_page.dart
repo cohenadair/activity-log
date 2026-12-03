@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/widgets/pro_chip_button.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 
@@ -41,6 +42,18 @@ class MyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (_appBarStyle == null) {
+      // There's no app bar to set the status bar style, so without this the
+      // previous page's style, such as light text, would carry over.
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: context.statusBarStyle,
+        child: _buildScaffold(context),
+      );
+    }
+    return _buildScaffold(context);
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     return Scaffold(
       appBar: _appBarStyle == null
           ? null

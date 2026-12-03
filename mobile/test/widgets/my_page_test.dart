@@ -1,4 +1,5 @@
 import 'package:adair_flutter_lib/widgets/pro_chip_button.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/widgets/my_page.dart';
@@ -71,5 +72,19 @@ void main() {
     );
 
     expect(find.byType(ProChipButton), findsNothing);
+  });
+
+  testWidgets("Status bar style is set without an app bar", (tester) async {
+    await pumpContext(tester, (_) => const MyPage(child: SizedBox()));
+    var style = tester
+        .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+          find.descendant(
+            of: find.byType(MyPage),
+            matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+          ),
+        )
+        .value;
+    expect(style.statusBarIconBrightness, Brightness.dark);
+    expect(style.systemNavigationBarIconBrightness, isNull);
   });
 }
