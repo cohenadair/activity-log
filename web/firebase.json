@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": "public",
+    "predeploy": "if [ -f ../../adair-flutter-lib/site/store-redirect.js ]; then cp ../../adair-flutter-lib/site/store-redirect.js public/; fi",
     "ignore": [
       "firebase.json",
       "**/.*"
