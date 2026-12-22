@@ -13,8 +13,8 @@ void main() {
   late StubbedManagers managers;
   final dateRange = DateRange(period: DateRange_Period.allDates);
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
   });
 
   Report makeReport(String id, String name) => (ReportBuilder(

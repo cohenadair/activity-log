@@ -6,8 +6,8 @@ import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../stubbed_managers.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("updatesWidget null always calls setState", (tester) async {

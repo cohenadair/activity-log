@@ -15,8 +15,8 @@ void main() {
   late StubbedManagers managers;
   late Session session;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.preferencesManager.largestDurationUnit,

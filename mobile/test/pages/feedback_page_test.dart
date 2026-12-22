@@ -9,8 +9,8 @@ import '../mocks/mocks.mocks.dart';
 import '../stubbed_managers.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
     var dataManager = MockDataManager();
     when(dataManager.databasePath).thenReturn("/test.db");
     DataManager.set(dataManager);

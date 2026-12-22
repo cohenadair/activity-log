@@ -13,8 +13,8 @@ void main() {
   final running = ActivityBuilder("Running").build;
   final swimming = ActivityBuilder("Swimming").build;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.dataManager.activitiesUpdatedStream,

@@ -11,8 +11,8 @@ import '../stubbed_managers.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create(); // For TimeManager.
+  setUp(() {
+    managers = StubbedManagers.create(); // For TimeManager.
   });
 
   testWidgets("Initially set custom date range", (tester) async {

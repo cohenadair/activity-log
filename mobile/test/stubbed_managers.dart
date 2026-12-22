@@ -27,8 +27,8 @@ class StubbedManagers {
   late final MockNotificationManager notificationManager;
   late final MockSharedPreferenceAppGroupWrapper sharedAppGroupWrapper;
 
-  static Future<StubbedManagers> create() async =>
-      StubbedManagers._(await s.StubbedManagers.create());
+  static StubbedManagers create() =>
+      StubbedManagers._(s.StubbedManagers.create());
 
   // TODO: Remove these wrappers and just expose `lib` as a public field.
   MockAdairFlutterLibAppConfig get appConfig => lib.appConfig;

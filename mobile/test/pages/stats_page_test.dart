@@ -29,8 +29,8 @@ void main() {
   late StreamController<void> activitiesUpdatedController;
   late StreamController<SessionEvent> sessionController;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     activitiesUpdatedController = StreamController<void>.broadcast();
     sessionController = StreamController<SessionEvent>.broadcast();
 

@@ -31,8 +31,8 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
   }
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.preferencesManager.homeDateRange,

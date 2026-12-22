@@ -16,8 +16,8 @@ import '../stubbed_managers.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     var today = TimeManager.get.dateTimeFromValues(2022, 10, 15, 9);
     when(managers.timeManager.currentDateTime).thenReturn(today);
