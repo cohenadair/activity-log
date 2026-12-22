@@ -252,7 +252,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().add(anHour),
+            managers.lib.timeManager.now().add(anHour),
             const Duration(),
           ),
         ),
@@ -264,7 +264,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().subtract(aDay),
+            managers.lib.timeManager.now().subtract(aDay),
             const Duration(),
           ),
         ),
@@ -277,7 +277,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().subtract(aDay * 2),
+            managers.lib.timeManager.now().subtract(aDay * 2),
             const Duration(),
           ),
         ),
@@ -288,7 +288,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().subtract(aDay * 7),
+            managers.lib.timeManager.now().subtract(aDay * 7),
             const Duration(),
           ),
         ),
@@ -301,7 +301,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().subtract(aDay * 8),
+            managers.lib.timeManager.now().subtract(aDay * 8),
             const Duration(),
           ),
         ),
@@ -312,7 +312,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().subtract(aDay * 10),
+            managers.lib.timeManager.now().subtract(aDay * 10),
             const Duration(),
           ),
         ),
@@ -324,7 +324,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now().subtract(aDay * 30),
+            managers.lib.timeManager.now().subtract(aDay * 30),
             const Duration(),
           ),
         ),
@@ -336,7 +336,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now(),
+            managers.lib.timeManager.now(),
             const Duration(days: 1, hours: 3),
           ),
         ),
@@ -348,7 +348,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now(),
+            managers.lib.timeManager.now(),
             const Duration(hours: 5, seconds: 10),
           ),
         ),
@@ -360,7 +360,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now(),
+            managers.lib.timeManager.now(),
             const Duration(minutes: 30),
           ),
         ),
@@ -372,7 +372,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now(),
+            managers.lib.timeManager.now(),
             const Duration(seconds: 30),
           ),
         ),
@@ -384,7 +384,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now(),
+            managers.lib.timeManager.now(),
             const Duration(hours: 1, minutes: 3),
           ),
         ),
@@ -396,7 +396,7 @@ void main() {
       await tester.pumpWidget(
         Testable(
           (_) => DateDurationText(
-            managers.timeManager.now(),
+            managers.lib.timeManager.now(),
             const Duration(minutes: 3, seconds: 30),
           ),
         ),

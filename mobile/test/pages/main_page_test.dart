@@ -51,25 +51,25 @@ void main() {
     ).thenReturn(AppDurationUnit.hours);
     when(managers.preferencesManager.statsShowsCalendar).thenReturn(false);
 
-    when(managers.subscriptionManager.isFree).thenReturn(true);
-    when(managers.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
     when(
-      managers.subscriptionManager.stream,
+      managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
     when(
-      managers.appReviewManager.onQualifyingEventOccurred(
+      managers.lib.appReviewManager.onQualifyingEventOccurred(
         skip: anyNamed("skip"),
       ),
     ).thenAnswer((_) => Future.value());
 
-    when(managers.appConfig.proLogo).thenReturn("assets/app.svg");
-    when(managers.appConfig.appName).thenReturn("Activity Log");
-    when(managers.ioWrapper.isAndroid).thenReturn(true);
-    when(managers.ioWrapper.isIOS).thenReturn(false);
+    when(managers.lib.appConfig.proLogo).thenReturn("assets/app.svg");
+    when(managers.lib.appConfig.appName).thenReturn("Activity Log");
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
+    when(managers.lib.ioWrapper.isIOS).thenReturn(false);
     when(
       managers.liveActivitiesManager.isSupported(),
     ).thenAnswer((_) => Future.value(false));
@@ -99,7 +99,7 @@ void main() {
     expect(find.byType(ActivityLogProPage), findsNothing);
     verifyNever(managers.dataManager.sessionCount);
     verifyNever(
-      managers.appReviewManager.onQualifyingEventOccurred(
+      managers.lib.appReviewManager.onQualifyingEventOccurred(
         skip: anyNamed("skip"),
       ),
     );
@@ -108,7 +108,7 @@ void main() {
   testWidgets(
     "Ended session event for subscribed user does not show pro page",
     (tester) async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(managers.dataManager.sessionCount).thenAnswer((_) async => 10);
 
       await pumpContext(tester, (_) => const MainPage());
@@ -121,7 +121,7 @@ void main() {
 
       expect(find.byType(ActivityLogProPage), findsNothing);
       verify(
-        managers.appReviewManager.onQualifyingEventOccurred(skip: false),
+        managers.lib.appReviewManager.onQualifyingEventOccurred(skip: false),
       ).called(1);
     },
   );
@@ -142,7 +142,7 @@ void main() {
       verify(managers.dataManager.sessionCount).called(1);
       expect(find.byType(ActivityLogProPage), findsNothing);
       verify(
-        managers.appReviewManager.onQualifyingEventOccurred(skip: false),
+        managers.lib.appReviewManager.onQualifyingEventOccurred(skip: false),
       ).called(1);
     },
   );
@@ -160,7 +160,7 @@ void main() {
 
     expect(find.byType(ActivityLogProPage), findsOneWidget);
     verify(
-      managers.appReviewManager.onQualifyingEventOccurred(skip: true),
+      managers.lib.appReviewManager.onQualifyingEventOccurred(skip: true),
     ).called(1);
   });
 }

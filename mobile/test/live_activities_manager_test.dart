@@ -75,13 +75,13 @@ void main() {
   }
 
   Future<void> flushPollingTimer() async {
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(liveActivities.endActivity(any)).thenAnswer((_) => Future.value());
     await emitSessionEvent(.ended);
   }
 
   test("init exits early when live activities aren't supported", () async {
-    when(managers.ioWrapper.isAndroid).thenReturn(false);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     managers.lib.stubIosDeviceInfo(iosVersion: "16");
 
     await LiveActivitiesManager.get.init();
@@ -92,7 +92,7 @@ void main() {
     final sharedPrefsAsync = MockSharedPreferencesAsync();
     when(sharedPrefsAsync.getString(any)).thenAnswer((_) => Future.value(null));
     when(
-      managers.sharedPreferencesWrapper.sharedPreferencesAsync(
+      managers.lib.sharedPreferencesWrapper.sharedPreferencesAsync(
         options: anyNamed("options"),
       ),
     ).thenReturn(sharedPrefsAsync);
@@ -101,7 +101,7 @@ void main() {
 
     await LiveActivitiesManager.get.init();
     verify(
-      managers.sharedPreferencesWrapper.sharedPreferencesAsync(
+      managers.lib.sharedPreferencesWrapper.sharedPreferencesAsync(
         options: anyNamed("options"),
       ),
     ).called(1);
@@ -116,7 +116,7 @@ void main() {
 
     await LiveActivitiesManager.get.init();
     verifyNever(
-      managers.sharedPreferencesWrapper.sharedPreferencesAsync(
+      managers.lib.sharedPreferencesWrapper.sharedPreferencesAsync(
         options: anyNamed("options"),
       ),
     );
@@ -136,19 +136,19 @@ void main() {
   });
 
   test("On session started exits early for free users", () async {
-    when(managers.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
 
     await initManager();
     await emitSessionEvent(.started);
 
-    verify(managers.subscriptionManager.isFree).called(1);
+    verify(managers.lib.subscriptionManager.isFree).called(1);
     verifyNever(managers.dataManager.activity(any));
   });
 
   test(
     "On session started exits early if the activity doesn't exist",
     () async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(
         managers.dataManager.activity(any),
       ).thenAnswer((_) => Future.value(null));
@@ -165,7 +165,7 @@ void main() {
     when(
       liveActivities.createActivity(any, any),
     ).thenAnswer((_) => Future.value(null));
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.dataManager.activity(any),
     ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));
@@ -198,7 +198,7 @@ void main() {
     when(
       liveActivities.createActivity(any, any),
     ).thenAnswer((_) => Future.value(null));
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.dataManager.activity(any),
     ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));
@@ -222,7 +222,7 @@ void main() {
   testWidgets(
     "On session started handles exception when live activities are disabled by the user",
     (tester) async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
 
       when(
         managers.dataManager.activity(any),
@@ -254,7 +254,7 @@ void main() {
     "On session started handles exception when the max number of live "
     "activities has been reached",
     (tester) async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
 
       when(
         managers.dataManager.activity(any),
@@ -289,7 +289,7 @@ void main() {
   testWidgets(
     "On session started handles exception when the app isn't in the foreground",
     (tester) async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
 
       when(
         managers.dataManager.activity(any),
@@ -323,7 +323,7 @@ void main() {
   testWidgets(
     "On session started handles unknown exception when creating a live activity",
     (tester) async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
 
       when(
         managers.dataManager.activity(any),
@@ -352,7 +352,7 @@ void main() {
       when(
         liveActivities.createActivity(any, any),
       ).thenAnswer((_) => Future.value(null));
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(
         managers.dataManager.activity(any),
       ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));
@@ -373,7 +373,7 @@ void main() {
     when(
       liveActivities.createActivity(any, any),
     ).thenAnswer((_) => Future.value("live-activity-id"));
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.dataManager.activity(any),
     ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));
@@ -395,7 +395,7 @@ void main() {
   });
 
   test("On session updated exits early if the user is free", () async {
-    when(managers.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     await initManager();
     await emitSessionEvent(.updated);
     verifyNever(managers.dataManager.currentLiveActivityId(any));
@@ -404,7 +404,7 @@ void main() {
   test(
     "On session updated exits early if there's no associated live activity",
     () async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(
         managers.dataManager.currentLiveActivityId(any),
       ).thenAnswer((_) => Future.value(null));
@@ -419,7 +419,7 @@ void main() {
   test(
     "On session updated exits early if the activity doesn't exist",
     () async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(
         managers.dataManager.currentLiveActivityId(any),
       ).thenAnswer((_) => Future.value("live-activity-id"));
@@ -434,7 +434,7 @@ void main() {
   );
 
   test("On session updated updates the live activity", () async {
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.dataManager.currentLiveActivityId(any),
     ).thenAnswer((_) => Future.value("live-activity-id"));
@@ -460,7 +460,7 @@ void main() {
   test(
     "On session updated clears the stale ID when the live activity no longer exists",
     () async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(
         managers.dataManager.currentLiveActivityId(any),
       ).thenAnswer((_) => Future.value("live-activity-id"));
@@ -494,7 +494,7 @@ void main() {
   test(
     "On session updated clears the stale ID for an unknown update exception",
     () async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(
         managers.dataManager.currentLiveActivityId(any),
       ).thenAnswer((_) => Future.value("live-activity-id"));
@@ -518,7 +518,7 @@ void main() {
   );
 
   test("On session ended exits early if the user is free", () async {
-    when(managers.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     await initManager();
 
     await emitSessionEvent(.ended);
@@ -529,7 +529,7 @@ void main() {
   });
 
   test("On session ended/deleted ends the live activity", () async {
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(liveActivities.endActivity(any)).thenAnswer((_) => Future.value());
     when(
       managers.dataManager.activity(any),
@@ -547,7 +547,7 @@ void main() {
   test(
     "On session deleted does not end the live activity when another session is still active",
     () async {
-      when(managers.subscriptionManager.isFree).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(false);
       when(managers.dataManager.activity(any)).thenAnswer(
         (_) => Future.value(
           (ActivityBuilder(
@@ -677,7 +677,7 @@ void main() {
     final sharedPrefsAsync = MockSharedPreferencesAsync();
     when(sharedPrefsAsync.getString(any)).thenAnswer((_) => Future.value(null));
     when(
-      managers.sharedPreferencesWrapper.sharedPreferencesAsync(
+      managers.lib.sharedPreferencesWrapper.sharedPreferencesAsync(
         options: anyNamed("options"),
       ),
     ).thenReturn(sharedPrefsAsync);
@@ -696,7 +696,7 @@ void main() {
       ),
     );
     when(
-      managers.sharedPreferencesWrapper.sharedPreferencesAsync(
+      managers.lib.sharedPreferencesWrapper.sharedPreferencesAsync(
         options: anyNamed("options"),
       ),
     ).thenReturn(sharedPrefsAsync);
@@ -728,7 +728,7 @@ void main() {
   });
 
   testWidgets("Group data is polled every second", (tester) async {
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.dataManager.activity(any),
     ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));

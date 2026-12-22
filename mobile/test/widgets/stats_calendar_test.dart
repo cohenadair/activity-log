@@ -20,9 +20,9 @@ void main() {
     managers = StubbedManagers.create();
 
     var today = TimeManager.get.dateTimeFromValues(2022, 10, 15, 9);
-    when(managers.timeManager.currentDateTime).thenReturn(today);
+    when(managers.lib.timeManager.currentDateTime).thenReturn(today);
     when(
-      managers.timeManager.currentTimestamp,
+      managers.lib.timeManager.currentTimestamp,
     ).thenReturn(today.millisecondsSinceEpoch);
   });
 

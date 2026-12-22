@@ -54,10 +54,10 @@ void main() {
 
     // Pro, so the calendar tab (rather than the chart) is the active tab in
     // the IndexedStack, matching the reported bug's context.
-    when(managers.subscriptionManager.isFree).thenReturn(false);
-    when(managers.subscriptionManager.isPro).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(true);
     when(
-      managers.subscriptionManager.stream,
+      managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
   });
 
@@ -293,8 +293,8 @@ void main() {
 
   testWidgets("View toggle presents the Pro page when free", (tester) async {
     when(managers.preferencesManager.statsShowsCalendar).thenReturn(false);
-    when(managers.subscriptionManager.isFree).thenReturn(true);
-    when(managers.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
     var activity = ActivityBuilder("Reading").build;
     when(
@@ -334,7 +334,7 @@ void main() {
     (tester) async {
       var subscriptionController = StreamController<void>.broadcast();
       when(
-        managers.subscriptionManager.stream,
+        managers.lib.subscriptionManager.stream,
       ).thenAnswer((_) => subscriptionController.stream);
       addTearDown(subscriptionController.close);
 
@@ -348,8 +348,8 @@ void main() {
 
       expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 1);
 
-      when(managers.subscriptionManager.isFree).thenReturn(true);
-      when(managers.subscriptionManager.isPro).thenReturn(false);
+      when(managers.lib.subscriptionManager.isFree).thenReturn(true);
+      when(managers.lib.subscriptionManager.isPro).thenReturn(false);
       subscriptionController.add(null);
       await tester.pumpAndSettle();
 

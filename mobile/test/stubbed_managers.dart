@@ -10,7 +10,6 @@ import 'package:mobile/wrappers/shared_preference_app_group_wrapper.dart';
 import 'package:mobile/wrappers/wakelock_wrapper.dart';
 import 'package:mockito/mockito.dart';
 
-import '../../../adair-flutter-lib/test/mocks/mocks.mocks.dart';
 import '../../../adair-flutter-lib/test/test_utils/stubbed_managers.dart' as s;
 import '../../../adair-flutter-lib/test/test_utils/testable.dart';
 import 'mocks/mocks.mocks.dart';
@@ -29,24 +28,6 @@ class StubbedManagers {
 
   static StubbedManagers create() =>
       StubbedManagers._(s.StubbedManagers.create());
-
-  // TODO: Remove these wrappers and just expose `lib` as a public field.
-  MockAdairFlutterLibAppConfig get appConfig => lib.appConfig;
-
-  MockAppReviewManager get appReviewManager => lib.appReviewManager;
-
-  MockEmailManager get emailManager => lib.emailManager;
-
-  MockIoWrapper get ioWrapper => lib.ioWrapper;
-
-  MockPropertiesManager get propertiesManager => lib.propertiesManager;
-
-  MockSubscriptionManager get subscriptionManager => lib.subscriptionManager;
-
-  MockTimeManager get timeManager => lib.timeManager;
-
-  MockSharedPreferencesWrapper get sharedPreferencesWrapper =>
-      lib.sharedPreferencesWrapper;
 
   StubbedManagers._(this.lib) {
     dataManager = MockDataManager();

@@ -22,7 +22,7 @@ void main() {
     when(
       managers.dataManager.activities,
     ).thenAnswer((_) async => [running, swimming]);
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
   });
 
   Future<Set<Activity>?> pickAndDone(

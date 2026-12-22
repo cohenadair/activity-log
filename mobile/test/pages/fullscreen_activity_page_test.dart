@@ -29,10 +29,10 @@ void main() {
     ).thenAnswer((_) => Future.value(null));
 
     when(
-      managers.subscriptionManager.stream,
+      managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
-    when(managers.subscriptionManager.isFree).thenReturn(true);
-    when(managers.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
     when(managers.wakelockWrapper.enable()).thenAnswer((_) {});
     when(managers.wakelockWrapper.disable()).thenAnswer((_) {});
@@ -211,8 +211,8 @@ void main() {
   });
 
   testWidgets("Wakelock is a no-op for free users", (tester) async {
-    when(managers.subscriptionManager.isFree).thenReturn(true);
-    when(managers.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
     await pumpContext(tester, (_) => FullscreenActivityPage(""));
     await tester.pump();
@@ -222,8 +222,8 @@ void main() {
   });
 
   testWidgets("Wakelock is enabled if activity is in progress", (tester) async {
-    when(managers.subscriptionManager.isFree).thenReturn(false);
-    when(managers.subscriptionManager.isPro).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(true);
     when(
       managers.dataManager.inProgressSession(any),
     ).thenAnswer((_) => Future.value(SessionBuilder("").build));
@@ -238,8 +238,8 @@ void main() {
   testWidgets("Wakelock is disabled if activity is not in progress", (
     tester,
   ) async {
-    when(managers.subscriptionManager.isFree).thenReturn(false);
-    when(managers.subscriptionManager.isPro).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(true);
     when(
       managers.dataManager.inProgressSession(any),
     ).thenAnswer((_) => Future.value(null));

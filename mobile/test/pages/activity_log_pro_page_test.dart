@@ -13,14 +13,14 @@ void main() {
   setUp(() {
     managers = StubbedManagers.create();
 
-    when(managers.subscriptionManager.isPro).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(true);
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
   });
 
   testWidgets("Android live activities supported", (tester) async {
-    when(managers.ioWrapper.isAndroid).thenReturn(true);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
     when(
       managers.liveActivitiesManager.isSupported(),
     ).thenAnswer((_) => Future.value(true));
@@ -36,7 +36,7 @@ void main() {
   });
 
   testWidgets("Android live activities not supported", (tester) async {
-    when(managers.ioWrapper.isAndroid).thenReturn(true);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
     when(
       managers.liveActivitiesManager.isSupported(),
     ).thenAnswer((_) => Future.value(false));
@@ -49,7 +49,7 @@ void main() {
 
   testWidgets("iOS live activities Dynamic Island supported", (tester) async {
     managers.lib.stubIosDeviceInfo(machine: "iPhone18,3");
-    when(managers.ioWrapper.isAndroid).thenReturn(false);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     when(
       managers.liveActivitiesManager.isSupported(),
     ).thenAnswer((_) => Future.value(true));
@@ -70,7 +70,7 @@ void main() {
     tester,
   ) async {
     managers.lib.stubIosDeviceInfo(machine: "No Dynamic Island");
-    when(managers.ioWrapper.isAndroid).thenReturn(false);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     when(
       managers.liveActivitiesManager.isSupported(),
     ).thenAnswer((_) => Future.value(true));
@@ -87,7 +87,7 @@ void main() {
 
   testWidgets("iOS live activities not supported", (tester) async {
     managers.lib.stubIosDeviceInfo();
-    when(managers.ioWrapper.isAndroid).thenReturn(false);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(false);
     when(
       managers.liveActivitiesManager.isSupported(),
     ).thenAnswer((_) => Future.value(false));
