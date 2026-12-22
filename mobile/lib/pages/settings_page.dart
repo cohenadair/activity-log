@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:adair_flutter_lib/managers/properties_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -17,8 +16,6 @@ import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/backup.dart';
 import 'package:mobile/database/xlsx_export.dart';
@@ -31,7 +28,6 @@ import 'package:mobile/widgets/list_picker.dart';
 import 'package:mobile/widgets/my_page.dart';
 import 'package:mobile/widgets/text.dart';
 import 'package:mobile/widgets/widget.dart';
-import 'package:quiver/strings.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -418,11 +414,16 @@ class SettingsPageState extends State<SettingsPage> {
         actions: <Widget>[
           DialogButton(
             label: Strings.of(context).settingsPageImportSendLogs,
-            onTap: () async {
-              await _sendEmail(
-                subject: "Activity Log Import Error",
-                body: result.toString(),
-                attachmentPath: importFile.path,
+            popsOnTap: false,
+            onTap: () {
+              Navigator.of(context).pop();
+              present(
+                this.context,
+                FeedbackPage(
+                  error: result.toString(),
+                  errorDetails: "Import",
+                  attachmentPath: importFile.path,
+                ),
               );
             },
           ),
@@ -430,30 +431,5 @@ class SettingsPageState extends State<SettingsPage> {
         ],
       ),
     );
-  }
-
-  Future<void> _sendEmail({
-    required String subject,
-    String? body,
-    String? attachmentPath,
-  }) async {
-    try {
-      String osName = Platform.isAndroid ? "Android" : "iOS";
-      await FlutterEmailSender.send(
-        Email(
-          subject: "$subject ($osName)",
-          body: body ?? "",
-          recipients: [PropertiesManager.get.supportEmail],
-          attachmentPaths: isEmpty(attachmentPath) ? [] : [attachmentPath!],
-        ),
-      );
-    } on PlatformException {
-      if (mounted) {
-        showErrorDialog(
-          context: context,
-          description: Text(Strings.of(context).settingsPageFailedEmailMessage),
-        );
-      }
-    }
   }
 }

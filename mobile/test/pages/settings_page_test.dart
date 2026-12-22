@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/pages/pro_page.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/i18n/strings.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
+import 'package:mobile/pages/feedback_page.dart';
 import 'package:mobile/pages/settings_page.dart';
 import 'package:mobile/utils/duration.dart';
 import 'package:mockito/mockito.dart';
@@ -194,4 +196,58 @@ void main() {
       ),
     ).called(1);
   });
+
+  testWidgets("Send Logs opens the feedback page with the failed file", (
+    tester,
+  ) async {
+    managers.lib.stubIosDeviceInfo();
+    when(managers.lib.contactInfoManager.name).thenReturn(null);
+    when(managers.lib.contactInfoManager.email).thenReturn(null);
+    when(managers.dataManager.databasePath).thenReturn("/test.db");
+
+    // Valid JSON that isn't an object, so the import fails.
+    var file = File("${Directory.systemTemp.createTempSync().path}/bad.dat")
+      ..writeAsStringSync("[]");
+    FilePicker.platform = _FakeFilePicker(file.path);
+
+    await pumpContext(tester, (_) => SettingsPage());
+    await scrollToAndTap(tester, "Import");
+    await tester.tap(find.text("CONTINUE"));
+    // Reading the file takes several real I/O steps, each needing a pump.
+    for (var i = 0; i < 20 && find.text("SEND LOGS").evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    await tapAndSettle(tester, find.text("SEND LOGS"));
+
+    var page = tester.widget<FeedbackPage>(find.byType(FeedbackPage));
+    expect(page.attachmentPath, file.path);
+    expect(page.error, isNotEmpty);
+  });
+}
+
+class _FakeFilePicker extends FilePicker {
+  final String path;
+
+  _FakeFilePicker(this.path);
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    dynamic Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = false,
+    int compressionQuality = 0,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) async =>
+      FilePickerResult([PlatformFile(name: "bad.dat", size: 2, path: path)]);
 }

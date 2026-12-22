@@ -37,6 +37,8 @@ class DataManager extends Manager {
 
   late Database _database;
 
+  String get databasePath => _database.path;
+
   final _log = Log("DataManager");
   final _sessionController = StreamController<SessionEvent>.broadcast();
 
