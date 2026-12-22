@@ -197,6 +197,34 @@ void main() {
     ).called(1);
   });
 
+  testWidgets("Import shows an error when picking a file fails", (
+    tester,
+  ) async {
+    when(
+      managers.lib.filePickerWrapper.pickFiles(),
+    ).thenAnswer((_) => Future.error(Exception("Test")));
+
+    await pumpContext(tester, (_) => SettingsPage());
+    await scrollToAndTap(tester, "Import");
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining("Something went wrong."), findsOneWidget);
+    expect(find.text("CONTINUE"), findsNothing);
+  });
+
+  testWidgets("Import does nothing when no file is picked", (tester) async {
+    when(
+      managers.lib.filePickerWrapper.pickFiles(),
+    ).thenAnswer((_) => Future.value(null));
+
+    await pumpContext(tester, (_) => SettingsPage());
+    await scrollToAndTap(tester, "Import");
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining("Something went wrong."), findsNothing);
+    expect(find.text("CONTINUE"), findsNothing);
+  });
+
   testWidgets("Send Logs opens the feedback page with the failed file", (
     tester,
   ) async {
@@ -208,7 +236,13 @@ void main() {
     // Valid JSON that isn't an object, so the import fails.
     var file = File("${Directory.systemTemp.createTempSync().path}/bad.dat")
       ..writeAsStringSync("[]");
-    FilePicker.platform = _FakeFilePicker(file.path);
+    when(managers.lib.filePickerWrapper.pickFiles()).thenAnswer(
+      (_) => Future.value(
+        FilePickerResult([
+          PlatformFile(name: "bad.dat", size: 2, path: file.path),
+        ]),
+      ),
+    );
 
     await pumpContext(tester, (_) => SettingsPage());
     await scrollToAndTap(tester, "Import");
@@ -227,27 +261,4 @@ void main() {
     expect(page.attachmentPath, file.path);
     expect(page.error, isNotEmpty);
   });
-}
-
-class _FakeFilePicker extends FilePicker {
-  final String path;
-
-  _FakeFilePicker(this.path);
-
-  @override
-  Future<FilePickerResult?> pickFiles({
-    String? dialogTitle,
-    String? initialDirectory,
-    FileType type = FileType.any,
-    List<String>? allowedExtensions,
-    dynamic Function(FilePickerStatus)? onFileLoading,
-    bool allowCompression = false,
-    int compressionQuality = 0,
-    bool allowMultiple = false,
-    bool withData = false,
-    bool withReadStream = false,
-    bool lockParentWindow = false,
-    bool readSequential = false,
-  }) async =>
-      FilePickerResult([PlatformFile(name: "bad.dat", size: 2, path: path)]);
 }
