@@ -10,7 +10,7 @@ Thank-you!
 
 ## License
 
-The source code is available under the GNU General Public License. See the [LICENSE](https://raw.githubusercontent.com/cohenadair/time-tracker/master/LICENSE) file for more information.
+The source code is available under the GNU General Public License. See the [LICENSE](https://raw.githubusercontent.com/cohenadair/activity-log/main/LICENSE) file for more information.
 
 ## Contact
 
