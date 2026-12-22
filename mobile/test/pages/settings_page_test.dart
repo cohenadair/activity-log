@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/pages/pro_page.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/i18n/strings.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
 import 'package:mobile/pages/settings_page.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mockito/mockito.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -28,7 +28,7 @@ void main() {
 
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.days);
+    ).thenReturn(DurationUnit.days);
     when(
       managers.preferencesManager.homeDateRange,
     ).thenReturn(DateRange(period: DateRange_Period.allDates));

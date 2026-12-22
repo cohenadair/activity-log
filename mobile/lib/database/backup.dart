@@ -73,7 +73,7 @@ Future<Map<String, dynamic>> _fetchExportData() async {
   // Preferences.
   jsonMap[_keyPreferences] = <String, dynamic>{};
   jsonMap[_keyPreferences][_keyPreferencesLargestDurationUnit] =
-      PreferencesManager.get.largestDurationUnit.index;
+      PreferencesManager.get.largestDurationUnit.preferenceValue;
   jsonMap[_keyPreferences][_keyPreferencesHomeDateRange] = PreferencesManager
       .get
       .homeDateRange
@@ -208,13 +208,12 @@ Future<ImportResult> import({String? json}) async {
     }
 
     if (preferences[_keyPreferencesLargestDurationUnit] is int) {
-      int durationUnitIndex = preferences[_keyPreferencesLargestDurationUnit];
+      final durationUnit = DurationUnits.fromPreferenceValue(
+        preferences[_keyPreferencesLargestDurationUnit],
+      );
 
-      if (durationUnitIndex >= 0 &&
-          durationUnitIndex < AppDurationUnit.values.length) {
-        PreferencesManager.get.setLargestDurationUnit(
-          AppDurationUnit.values[durationUnitIndex],
-        );
+      if (durationUnit != null) {
+        PreferencesManager.get.setLargestDurationUnit(durationUnit);
       }
     }
   }

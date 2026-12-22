@@ -12,8 +12,6 @@ import 'package:mobile/widgets/sessions_line_chart.dart';
 import 'package:mobile/widgets/summary.dart';
 import 'package:mobile/widgets/widget.dart';
 
-import '../utils/duration.dart';
-
 /// A widget displays statistical information about a single [Activity].
 class ActivitySummary extends StatelessWidget {
   final SummarizedActivity activity;
@@ -27,7 +25,7 @@ class ActivitySummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LargestDurationBuilder(
-      builder: (BuildContext context, AppDurationUnit largestDurationUnit) {
+      builder: (BuildContext context, DurationUnit largestDurationUnit) {
         return Column(
           children: <Widget>[
             _buildSessionsChart(),
@@ -79,9 +77,7 @@ class ActivitySummary extends StatelessWidget {
                       : formatDurations(
                           context: context,
                           durations: [activity.shortestSession!.duration],
-                          largestDurationUnit: toLibDurationUnit(
-                            largestDurationUnit,
-                          ),
+                          largestDurationUnit: largestDurationUnit,
                         ),
                 ),
                 SummaryItem(
@@ -97,9 +93,7 @@ class ActivitySummary extends StatelessWidget {
                       : formatDurations(
                           context: context,
                           durations: [activity.longestSession!.duration],
-                          largestDurationUnit: toLibDurationUnit(
-                            largestDurationUnit,
-                          ),
+                          largestDurationUnit: largestDurationUnit,
                         ),
                 ),
                 SummaryItem(
@@ -125,7 +119,7 @@ class ActivitySummary extends StatelessWidget {
                   value: formatDurations(
                     context: context,
                     durations: [activity.totalDuration],
-                    largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                    largestDurationUnit: largestDurationUnit,
                   ),
                 ),
               ],

@@ -12,7 +12,6 @@ import 'package:mobile/widgets/text.dart';
 import 'package:quiver/strings.dart';
 
 import '../utils/chart_utils.dart';
-import '../utils/duration.dart';
 
 typedef ActivitiesBarChartOnSelectCallback = Function(SummarizedActivity);
 
@@ -30,7 +29,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LargestDurationBuilder(
-      builder: (BuildContext context, AppDurationUnit largestDurationUnit) {
+      builder: (BuildContext context, DurationUnit largestDurationUnit) {
         return _ActivitiesBarChart(
           chartId: "ActivitiesDurationBarChart",
           title: Strings.of(context).statsPageDurationTitle,
@@ -43,7 +42,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
               includesSeconds: false,
               condensed: true,
               numberOfQuantities: 2,
-              largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+              largestDurationUnit: largestDurationUnit,
             );
             return "${activity.value.name} ($durationText)";
           },
@@ -60,7 +59,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
 
   _DurationTickFormatCallback _getFormatCallback(
     BuildContext context,
-    AppDurationUnit largestDurationUnit,
+    DurationUnit largestDurationUnit,
   ) {
     Duration longestDuration = const Duration();
 
@@ -77,7 +76,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
         durations: [duration],
         includesSeconds: false,
         includesMinutes: false,
-        largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+        largestDurationUnit: largestDurationUnit,
       );
     } else if (longestDuration.inHours > 0) {
       // 0h 0m
@@ -86,7 +85,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
         durations: [duration],
         includesDays: false,
         includesSeconds: false,
-        largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+        largestDurationUnit: largestDurationUnit,
       );
     } else {
       // 0m
@@ -96,7 +95,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
         includesDays: false,
         includesHours: false,
         includesSeconds: false,
-        largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+        largestDurationUnit: largestDurationUnit,
       );
     }
   }

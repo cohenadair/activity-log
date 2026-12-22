@@ -7,6 +7,7 @@ import 'dart:async' as _i5;
 import 'dart:ui' as _i25;
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart' as _i3;
+import 'package:adair_flutter_lib/utils/duration.dart' as _i15;
 import 'package:community_charts_common/src/chart/cartesian/axis/spec/axis_spec.dart'
     as _i32;
 import 'package:community_charts_common/src/chart/common/processed_series.dart'
@@ -29,7 +30,6 @@ import 'package:mobile/model/summarized_activity.dart' as _i2;
 import 'package:mobile/notification_manager.dart' as _i23;
 import 'package:mobile/preferences_manager.dart' as _i14;
 import 'package:mobile/report_manager.dart' as _i28;
-import 'package:mobile/utils/duration.dart' as _i15;
 import 'package:mobile/widgets/activity_list_tile.dart' as _i12;
 import 'package:mobile/wrappers/live_activities_wrapper.dart' as _i18;
 import 'package:mobile/wrappers/shared_preference_app_group_wrapper.dart'
@@ -582,12 +582,12 @@ class MockPreferencesManager extends _i1.Mock
           as _i9.ActivitySortOption);
 
   @override
-  _i15.AppDurationUnit get largestDurationUnit =>
+  _i15.DurationUnit get largestDurationUnit =>
       (super.noSuchMethod(
             Invocation.getter(#largestDurationUnit),
-            returnValue: _i15.AppDurationUnit.days,
+            returnValue: _i15.DurationUnit.seconds,
           )
-          as _i15.AppDurationUnit);
+          as _i15.DurationUnit);
 
   @override
   _i3.DateRange get homeDateRange =>
@@ -646,7 +646,7 @@ class MockPreferencesManager extends _i1.Mock
           as _i5.Future<void>);
 
   @override
-  _i5.Future<void> setLargestDurationUnit(_i15.AppDurationUnit? unit) =>
+  _i5.Future<void> setLargestDurationUnit(_i15.DurationUnit? unit) =>
       (super.noSuchMethod(
             Invocation.method(#setLargestDurationUnit, [unit]),
             returnValue: _i5.Future<void>.value(),

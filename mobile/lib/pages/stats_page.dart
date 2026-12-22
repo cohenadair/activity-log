@@ -35,7 +35,6 @@ import 'package:mobile/widgets/text.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../database/data_manager.dart';
-import '../utils/duration.dart';
 
 class StatsPage extends StatefulWidget {
   const StatsPage();
@@ -400,7 +399,7 @@ class StatsPageState extends State<StatsPage> {
     }
 
     return LargestDurationBuilder(
-      builder: (BuildContext context, AppDurationUnit largestDurationUnit) {
+      builder: (BuildContext context, DurationUnit largestDurationUnit) {
         return Column(
           children: [
             Summary(
@@ -421,7 +420,7 @@ class StatsPageState extends State<StatsPage> {
                     includesSeconds: false,
                     condensed: true,
                     numberOfQuantities: 2,
-                    largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                    largestDurationUnit: largestDurationUnit,
                   ),
                 ),
                 SummaryItem(
@@ -441,7 +440,7 @@ class StatsPageState extends State<StatsPage> {
                     includesSeconds: false,
                     condensed: true,
                     numberOfQuantities: 2,
-                    largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                    largestDurationUnit: largestDurationUnit,
                   ),
                 ),
               ],

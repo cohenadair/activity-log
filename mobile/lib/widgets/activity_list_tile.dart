@@ -1,5 +1,6 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/activity.dart';
@@ -10,8 +11,6 @@ import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/text.dart';
 import 'package:mobile/widgets/timer.dart';
 import 'package:mobile/widgets/widget.dart';
-
-import '../utils/duration.dart';
 
 class ActivityListTileModel {
   final Activity activity;
@@ -38,13 +37,13 @@ class ActivityListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LargestDurationBuilder(
-      builder: (BuildContext context, AppDurationUnit largestDurationUnit) {
+      builder: (BuildContext context, DurationUnit largestDurationUnit) {
         return ListItem(
           contentPadding: const EdgeInsets.only(left: paddingDefault),
           title: Text(model.activity.name),
           subtitle: TotalDurationText(
             model.duration == null ? [] : [model.duration!],
-            largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+            largestDurationUnit: largestDurationUnit,
           ),
           onTap: () => onTap.call(model.activity),
           trailing: Row(

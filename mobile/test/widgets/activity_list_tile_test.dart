@@ -1,9 +1,9 @@
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/pages/fullscreen_activity_page.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mobile/widgets/activity_list_tile.dart';
 import 'package:mockito/mockito.dart';
 
@@ -22,7 +22,7 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.hours);
+    ).thenReturn(DurationUnit.hours);
 
     when(
       managers.dataManager.activitiesUpdatedStream,

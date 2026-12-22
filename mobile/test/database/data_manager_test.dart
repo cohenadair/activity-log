@@ -1,12 +1,12 @@
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/database/data_manager.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/async.dart';
@@ -31,7 +31,7 @@ void main() {
 
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.days);
+    ).thenReturn(DurationUnit.days);
     when(
       managers.preferencesManager.homeDateRange,
     ).thenReturn(DateRange(period: DateRange_Period.allDates));

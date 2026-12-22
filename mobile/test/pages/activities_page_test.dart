@@ -1,11 +1,11 @@
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/i18n/strings.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/pages/activities_page.dart';
 import 'package:mobile/pages/edit_activity_page.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mobile/widgets/activity_list_tile.dart';
 import 'package:mobile/widgets/widget.dart';
 import 'package:mockito/mockito.dart';
@@ -39,7 +39,7 @@ void main() {
     ).thenReturn(DateRange(period: DateRange_Period.allDates));
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.hours);
+    ).thenReturn(DurationUnit.hours);
 
     when(managers.lib.subscriptionManager.isPro).thenReturn(false);
     when(managers.lib.subscriptionManager.isFree).thenReturn(true);

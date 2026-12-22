@@ -1,15 +1,21 @@
 import 'package:adair_flutter_lib/utils/duration.dart';
 
-// TODO: Migrate preference to the lib's DurationUnit.
-enum AppDurationUnit { days, hours, minutes }
+/// Converts a [DurationUnit] to and from the number saved in the user's
+/// preferences and backups.
+extension DurationUnits on DurationUnit {
+  /// The units a user can choose from. The position of each unit is its saved
+  /// value, so never reorder or remove them.
+  static const _preferenceUnits = [
+    DurationUnit.days,
+    DurationUnit.hours,
+    DurationUnit.minutes,
+  ];
 
-DurationUnit toLibDurationUnit(AppDurationUnit unit) {
-  switch (unit) {
-    case AppDurationUnit.days:
-      return DurationUnit.days;
-    case AppDurationUnit.hours:
-      return DurationUnit.hours;
-    case AppDurationUnit.minutes:
-      return DurationUnit.minutes;
-  }
+  int get preferenceValue => _preferenceUnits.indexOf(this);
+
+  /// Returns the [DurationUnit] saved as [value], or `null` if there isn't one.
+  static DurationUnit? fromPreferenceValue(int? value) =>
+      value == null || value < 0
+      ? null
+      : _preferenceUnits.elementAtOrNull(value);
 }
