@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
@@ -214,8 +214,9 @@ class _ActivitiesBarChartState extends State<_ActivitiesBarChart> {
         domainFn: (SummarizedActivity activity, _) => activity.value.name,
         measureFn: (SummarizedActivity activity, _) =>
             widget.onMeasure(activity),
-        colorFn: (_, _) =>
-            f_charts.ColorUtil.fromDartColor(AppConfig.get.colorAppTheme),
+        colorFn: (_, _) => f_charts.ColorUtil.fromDartColor(
+          AdairFlutterLibAppConfig.get.colorAppTheme,
+        ),
         labelAccessorFn: (SummarizedActivity activity, _) =>
             widget.onBuildLabel(activity),
         outsideLabelStyleAccessorFn: (_, _) => f_charts.TextStyleSpec(

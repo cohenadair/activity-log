@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,7 +77,7 @@ class ActivityListTile extends StatelessWidget {
   Widget _buildExpandButton(BuildContext context) {
     return _buildButton(
       Icons.fullscreen,
-      AppConfig.get.colorAppTheme,
+      AdairFlutterLibAppConfig.get.colorAppTheme,
       insetsZero,
       () => present(context, FullscreenActivityPage(model.activity.id)),
     );
