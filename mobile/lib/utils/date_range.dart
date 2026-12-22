@@ -4,7 +4,6 @@ import 'package:quiver/strings.dart';
 extension DateRanges on DateRange {
   static DateRange get _default => DateRange(period: DateRange_Period.allDates);
 
-  // TODO: Remove when there are no more 1.x users.
   static DateRange fromPreference(String? pref) {
     return DateRanges._fromLegacyDisplayDateRangeId(pref) ??
         (isEmpty(pref) ? _default : _safeFromJson(pref!));
