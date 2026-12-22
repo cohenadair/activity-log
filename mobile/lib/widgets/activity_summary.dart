@@ -1,9 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/preferences_manager.dart';
 import 'package:mobile/widgets/average_durations_list_item.dart';
@@ -31,31 +31,31 @@ class ActivitySummary extends StatelessWidget {
             _buildSessionsChart(),
             MinDivider(),
             Summary(
-              title: Strings.of(context).summaryDefaultTitle,
+              title: L10n.get.app.summaryDefaultTitle,
               padding: insetsTopDefault,
               items: <SummaryItem>[
                 SummaryItem(
-                  title: Strings.of(context).activitySummaryNumberOfSessions,
+                  title: L10n.get.app.activitySummaryNumberOfSessions,
                   value: _buildSessionCountValue(context),
                 ),
               ],
             ),
             ExpansionListItem(
               scrollController: scrollController,
-              title: Text(Strings.of(context).activitySummaryAverageSessions),
+              title: Text(L10n.get.app.activitySummaryAverageSessions),
               children: <Widget>[
                 Summary(
                   items: <SummaryItem>[
                     SummaryItem(
-                      title: Strings.of(context).activitySummaryAveragePerDay,
+                      title: L10n.get.app.activitySummaryAveragePerDay,
                       value: activity.sessionsPerDay.toStringAsFixed(2),
                     ),
                     SummaryItem(
-                      title: Strings.of(context).activitySummaryAveragePerWeek,
+                      title: L10n.get.app.activitySummaryAveragePerWeek,
                       value: activity.sessionsPerWeek.toStringAsFixed(2),
                     ),
                     SummaryItem(
-                      title: Strings.of(context).activitySummaryAveragePerMonth,
+                      title: L10n.get.app.activitySummaryAveragePerMonth,
                       value: activity.sessionsPerMonth.toStringAsFixed(2),
                     ),
                   ],
@@ -65,7 +65,7 @@ class ActivitySummary extends StatelessWidget {
             Summary(
               items: <SummaryItem>[
                 SummaryItem(
-                  title: Strings.of(context).activitySummaryShortestSession,
+                  title: L10n.get.app.activitySummaryShortestSession,
                   subtitle: activity.shortestSession == null
                       ? null
                       : formatDateTime(
@@ -73,7 +73,7 @@ class ActivitySummary extends StatelessWidget {
                           activity.shortestSession!.startDateTime,
                         ),
                   value: activity.shortestSession == null
-                      ? Strings.of(context).none
+                      ? L10n.get.app.none
                       : formatDurations(
                           context: context,
                           durations: [activity.shortestSession!.duration],
@@ -81,7 +81,7 @@ class ActivitySummary extends StatelessWidget {
                         ),
                 ),
                 SummaryItem(
-                  title: Strings.of(context).activitySummaryLongestSession,
+                  title: L10n.get.app.activitySummaryLongestSession,
                   subtitle: activity.longestSession == null
                       ? null
                       : formatDateTime(
@@ -89,7 +89,7 @@ class ActivitySummary extends StatelessWidget {
                           activity.longestSession!.startDateTime,
                         ),
                   value: activity.longestSession == null
-                      ? Strings.of(context).none
+                      ? L10n.get.app.none
                       : formatDurations(
                           context: context,
                           durations: [activity.longestSession!.duration],
@@ -97,17 +97,13 @@ class ActivitySummary extends StatelessWidget {
                         ),
                 ),
                 SummaryItem(
-                  title: Strings.of(context).activitySummaryCurrentStreak,
-                  subtitle: Strings.of(
-                    context,
-                  ).activitySummaryStreakDescription,
+                  title: L10n.get.app.activitySummaryCurrentStreak,
+                  subtitle: L10n.get.app.activitySummaryStreakDescription,
                   value: activity.currentStreak,
                 ),
                 SummaryItem(
-                  title: Strings.of(context).activitySummaryStreak,
-                  subtitle: Strings.of(
-                    context,
-                  ).activitySummaryStreakDescription,
+                  title: L10n.get.app.activitySummaryStreak,
+                  subtitle: L10n.get.app.activitySummaryStreakDescription,
                   value: activity.longestStreak,
                 ),
               ],
@@ -115,7 +111,7 @@ class ActivitySummary extends StatelessWidget {
             Summary(
               items: <SummaryItem>[
                 SummaryItem(
-                  title: Strings.of(context).activitySummaryTotalDuration,
+                  title: L10n.get.app.activitySummaryTotalDuration,
                   value: formatDurations(
                     context: context,
                     durations: [activity.totalDuration],
@@ -140,10 +136,18 @@ class ActivitySummary extends StatelessWidget {
     final percent = totalDays > 0
         ? (activity.sessionCount / totalDays * 100).round()
         : 0;
-    final template = totalDays == 1
-        ? Strings.of(context).activitySummarySessionCountWithPercentSingular
-        : Strings.of(context).activitySummarySessionCountWithPercent;
-    return format(template, [activity.sessionCount, totalDays, percent]);
+    final sessionCount = activity.sessionCount;
+    return totalDays == 1
+        ? L10n.get.app.activitySummarySessionCountWithPercentSingular(
+            sessionCount,
+            totalDays,
+            percent,
+          )
+        : L10n.get.app.activitySummarySessionCountWithPercent(
+            sessionCount,
+            totalDays,
+            percent,
+          );
   }
 
   Widget _buildSessionsChart() {

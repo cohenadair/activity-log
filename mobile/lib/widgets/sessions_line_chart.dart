@@ -1,10 +1,11 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:community_charts_flutter/community_charts_flutter.dart'
     as f_charts;
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/preferences_manager.dart';
 import 'package:mobile/widgets/text.dart';
@@ -38,9 +39,7 @@ class SessionsLineChartState extends State<SessionsLineChart> {
         children: <Widget>[
           Padding(
             padding: insetsBottomSmall,
-            child: LargeHeadingText(
-              Strings.of(context).activitySummarySessionTitle,
-            ),
+            child: LargeHeadingText(L10n.get.app.activitySummarySessionTitle),
           ),
           SafeArea(
             bottom: false,

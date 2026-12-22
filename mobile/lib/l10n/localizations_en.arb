@@ -1,0 +1,208 @@
+{
+  "@@locale": "en",
+  "done": "Done",
+  "save": "Save",
+  "none": "None",
+  "error": "Error",
+  "navigationBarHome": "Home",
+  "navigationBarStats": "Stats",
+  "navigationBarSettings": "Settings",
+  "activitiesPageTitle": "Activities",
+  "activitiesPageNoActivitiesMessage": "No activities to display. Click the \"+\" button to begin.",
+  "activitiesPageSortBy": "Sort By",
+  "activitiesPageSortTotalTime": "Total session time",
+  "activitiesPageSortMostRecentSession": "Most recent session",
+  "activitiesPageSortCreationDate": "Newest first",
+  "activitiesPageSortAlphabetical": "Alphabetical",
+  "archived": "Archived",
+  "editActivityPageNewTitle": "New Activity",
+  "editActivityPageEditTitle": "Edit Activity",
+  "editActivityPageNameLabel": "Name",
+  "editActivityPageDeleteMessage": "Are you sure you want to delete activity {name}? This action cannot be undone.",
+  "@editActivityPageDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editActivityPageNameExists": "Activity name already exists",
+  "editActivityPageMissingName": "Enter a name for your activity",
+  "editActivityPageRecentSessions": "Recent Sessions",
+  "editActivityPageMoreSessions": "View All",
+  "editActivityPageArchivedDescription": "Archived activities are hidden from stats and shown at the bottom of the Home page.",
+  "editActivityPageHideFromStats": "Hidden From Stats",
+  "activityPickerArchivedHint": "Don't see your activity? Verify it isn't Archived.",
+  "editSessionPageNewTitle": "New {activityName} Session",
+  "@editSessionPageNewTitle": {
+    "placeholders": {
+      "activityName": {
+        "type": "String"
+      }
+    }
+  },
+  "editSessionPageEditTitle": "Edit {activityName} Session",
+  "@editSessionPageEditTitle": {
+    "placeholders": {
+      "activityName": {
+        "type": "String"
+      }
+    }
+  },
+  "editSessionPageStartDate": "Start date",
+  "editSessionPageStartTime": "Start time",
+  "editSessionPageEndDate": "End date",
+  "editSessionPageEndTime": "End time",
+  "editSessionPageInvalidStartDate": "Start date cannot come after end date",
+  "editSessionPageInvalidStartTime": "Start time cannot come after end time",
+  "editSessionPageInvalidEndTime": "End time cannot equal start time",
+  "editSessionPageFutureStartTime": "Start time cannot be in the future",
+  "editSessionPageFutureEndTime": "End time cannot be in the future",
+  "editSessionPageInProgress": "End date and time cannot be modified for in progress sessions",
+  "editSessionPageBankedSession": "Banked Session",
+  "editSessionPageBankedSessionDescription": "Banked Session durations are subtracted from the Activity's total duration. These sessions are excluded from Stats.",
+  "editSessionPageOverlap": "Session must not overlap with another session in the same activity\n\nConflicting session: {session}",
+  "@editSessionPageOverlap": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionListDeleteMessage": "Are you sure you want to delete this session? This action cannot be undone.",
+  "sessionListInProgress": "In progress",
+  "sessionListItemBankedAddition": " - Banked",
+  "settingsPageTitle": "Settings",
+  "settingsPagePrivacyPolicy": "Privacy Policy",
+  "settingsPageHeadingSupportUs": "Support Us",
+  "settingsPageHeadingAbout": "About",
+  "settingsPageHeadingOther": "Preferences",
+  "settingsPageHeadingHelpAndFeedback": "Help & Feedback",
+  "settingsPageHeadingBackup": "Backup",
+  "settingsPageHeadingExport": "Export",
+  "settingsPageLargestDurationLabel": "Largest Duration Unit",
+  "settingsPageLargestDurationDays": "Days",
+  "settingsPageLargestDurationHours": "Hours",
+  "settingsPageLargestDurationMinutes": "Minutes",
+  "settingsPageHomeDateRangeLabel": "Home Date Range",
+  "settingsPageHomeDateRangeDescription": "Select the date range for durations shown in the activity list on the Home screen.",
+  "settingsPageContactLabel": "Email Support",
+  "settingsPageRateLabel": "Rate Activity Log",
+  "settingsPageIosErrorRateMessage": "Unable to open App Store. Please make sure it is installed and enabled.",
+  "settingsPageAndroidErrorRateMessage": "Unable to open Google Play. Please make sure it is installed and enabled",
+  "settingsPageExportXlsxLabel": "Excel Spreadsheet",
+  "settingsPageExportXlsxDescription": "Save your data as a XLSX spreadsheet.",
+  "settingsPageExportLabel": "Export",
+  "settingsPageExportDescription": "Save your data to any storage location.",
+  "settingsPageImportLabel": "Import",
+  "settingsPageImportDescription": "Restore previously exported data.",
+  "settingsPageImportWarning": "Importing will overwrite your current data. This cannot be undone.",
+  "settingsPageImportSuccess": "Data imported successfully.",
+  "settingsPageImportBadFile": "Invalid file format. Ensure the selected file was a file exported by Activity Log.",
+  "settingsPageImportFailed": "Something went wrong. Please try again with a different file, or send the logs to Activity Log support.",
+  "settingsPageImportSendLogs": "Send Logs",
+  "settingsPagePro": "Activity Log Pro",
+  "statsPageTitle": "Stats",
+  "statsPageChartTab": "Chart",
+  "statsPageCalendarTab": "Calendar",
+  "statsPageSaveReportTooltip": "Save Report",
+  "statsPageSaveAsReportTooltip": "Save as New Report",
+  "statsPageSaveReportSuccess": "Report saved successfully.",
+  "reportListPageTitle": "Select a Report",
+  "reportListPageDefaultItem": "Default",
+  "editReportPageNewTitle": "New Report",
+  "editReportPageEditTitle": "Edit Report",
+  "editReportPageNameLabel": "Name",
+  "editReportPageDeleteMessage": "Are you sure you want to delete report {name}? This action cannot be undone.",
+  "@editReportPageDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editReportPageNameExists": "Report name already exists.",
+  "editReportPageMissingName": "Enter a name for your report.",
+  "statsPageNoActivitiesMessage": "No activities to display. Visit the \"Home\" page to begin.",
+  "statsPageNoDataMessage": "No data to show; try different filter options.",
+  "statsPageDurationTitle": "Session Duration",
+  "statsPageNumberOfSessionsTitle": "Number of Sessions",
+  "statsPageLongestSessionLabel": "Longest session",
+  "statsPageMostFrequentActivityLabel": "Most frequent activity",
+  "statsPageMostFrequentActivityValue": "{count} sessions",
+  "@statsPageMostFrequentActivityValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPageTotalDuration": "Total duration",
+  "activitySummarySessionTitle": "Sessions",
+  "activitySummaryNumberOfSessions": "Number of sessions",
+  "activitySummarySessionCountWithPercent": "{count} in {days} days ({percent}%)",
+  "@activitySummarySessionCountWithPercent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummarySessionCountWithPercentSingular": "{count} in {days} day ({percent}%)",
+  "@activitySummarySessionCountWithPercentSingular": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryAverageSessions": "Average sessions",
+  "activitySummaryTotalDuration": "Total duration",
+  "activitySummaryAverageDurations": "Average durations",
+  "activitySummaryAverageOverall": "Overall",
+  "activitySummaryAveragePerDay": "Per day",
+  "activitySummaryAveragePerWeek": "Per week",
+  "activitySummaryAveragePerMonth": "Per month",
+  "activitySummaryShortestSession": "Shortest session",
+  "activitySummaryLongestSession": "Longest session",
+  "activitySummaryStreak": "Longest streak",
+  "activitySummaryCurrentStreak": "Current streak",
+  "activitySummaryStreakDescription": "Days in a row",
+  "summaryDefaultTitle": "Summary",
+  "activityDropdownAllActivities": "All activities",
+  "dateDurationFormat": "{date} ({duration})",
+  "@dateDurationFormat": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "proPageExportXlsx": "Save data to an Excel (XLSX) spreadsheet",
+  "proPageCalendarView": "View sessions on a calendar",
+  "proPageArchiveActivities": "Archive activities",
+  "proPageHideFromStats": "Hide activities from stats",
+  "proPageSaveCustomStatsFilters": "Save custom stats filters",
+  "proPageWakeLock": "Keep the screen on while in full screen activities",
+  "proPageLiveActivitiesAndroid": "Ongoing notifications of in-progress sessions",
+  "proPageLiveActivitiesAndroidUnsupported": "Requires Android 8+",
+  "proPageLiveActivitiesApple": "Live Activities for in-progress sessions",
+  "proPageLiveActivitiesAppleDynamicIsland": "Live Activity and Dynamic Island support for in-progress sessions",
+  "proPageLiveActivitiesAppleUnsupported": "Requires iOS 17+",
+  "notificationPermissionPageDescAndroid": "Allow Activity Log to create ongoing notifications of in-progress sessions."
+}

@@ -1,7 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/text.dart';
@@ -36,7 +37,7 @@ class SessionListTile extends StatelessWidget {
             _session.startDateTime,
             _session.duration,
             suffix: _session.isBanked
-                ? Strings.of(context).sessionListItemBankedAddition
+                ? L10n.get.app.sessionListItemBankedAddition
                 : "",
           ),
           subtitle: _getSubtitle(context),
@@ -46,7 +47,7 @@ class SessionListTile extends StatelessWidget {
             onPressed: () {
               showDeleteDialog(
                 context: context,
-                description: Text(Strings.of(context).sessionListDeleteMessage),
+                description: Text(L10n.get.app.sessionListDeleteMessage),
                 onDelete: () {
                   DataManager.get.deleteSession(_session);
                 },
@@ -61,7 +62,7 @@ class SessionListTile extends StatelessWidget {
 
   Widget _getSubtitle(BuildContext context) {
     if (_session.inProgress) {
-      return Text(Strings.of(context).sessionListInProgress);
+      return Text(L10n.get.app.sessionListInProgress);
     }
 
     return TimeRangeText(

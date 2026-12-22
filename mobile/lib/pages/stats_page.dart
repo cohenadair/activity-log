@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -8,12 +9,11 @@ import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/app_bar_dropdown.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/report.dart';
 import 'package:mobile/model/summarized_activity.dart';
@@ -186,7 +186,7 @@ class StatsPageState extends State<StatsPage> {
     if (_activityCount! <= 0) {
       return EmptyPageHelp(
         icon: Icons.show_chart,
-        message: Strings.of(context).statsPageNoActivitiesMessage,
+        message: L10n.get.app.statsPageNoActivitiesMessage,
       );
     }
 
@@ -237,8 +237,8 @@ class StatsPageState extends State<StatsPage> {
     return IconButton(
       icon: Icon(_showsCalendar ? Icons.show_chart : Icons.calendar_month),
       tooltip: _showsCalendar
-          ? Strings.of(context).statsPageChartTab
-          : Strings.of(context).statsPageCalendarTab,
+          ? L10n.get.app.statsPageChartTab
+          : L10n.get.app.statsPageCalendarTab,
       onPressed: () {
         if (!_showsCalendar && SubscriptionManager.get.isFree) {
           ActivityLogProPage.present(context);
@@ -287,7 +287,7 @@ class StatsPageState extends State<StatsPage> {
     if (data.activities.isEmpty) {
       return Padding(
         padding: insetsDefault,
-        child: ErrorText(Strings.of(context).statsPageNoDataMessage),
+        child: ErrorText(L10n.get.app.statsPageNoDataMessage),
       );
     }
 
@@ -296,11 +296,11 @@ class StatsPageState extends State<StatsPage> {
 
   Widget _buildAppBarTitle() {
     if (_reports.isEmpty || SubscriptionManager.get.isFree) {
-      return Text(Strings.of(context).statsPageTitle);
+      return Text(L10n.get.app.statsPageTitle);
     }
 
     return AppBarDropdown(
-      title: _selectedReport?.name ?? Strings.of(context).statsPageTitle,
+      title: _selectedReport?.name ?? L10n.get.app.statsPageTitle,
       onTap: _openReportList,
     );
   }
@@ -312,7 +312,7 @@ class StatsPageState extends State<StatsPage> {
 
     return IconButton(
       icon: const Icon(Icons.save_outlined),
-      tooltip: Strings.of(context).statsPageSaveReportTooltip,
+      tooltip: L10n.get.app.statsPageSaveReportTooltip,
       onPressed: _isSelectedReportModified ? _saveReport : null,
       disabledColor: context.colorOnAppBarDisabled,
     );
@@ -321,7 +321,7 @@ class StatsPageState extends State<StatsPage> {
   Widget _buildSaveAsButton() {
     return IconButton(
       icon: const Icon(Icons.bookmark_add_outlined),
-      tooltip: Strings.of(context).statsPageSaveAsReportTooltip,
+      tooltip: L10n.get.app.statsPageSaveAsReportTooltip,
       onPressed: _isFilterModified ? _openSaveReport : null,
     );
   }
@@ -357,10 +357,7 @@ class StatsPageState extends State<StatsPage> {
 
     setState(() => _selectedReport = report);
 
-    showSuccessSnackBar(
-      context,
-      Strings.of(context).statsPageSaveReportSuccess,
-    );
+    showSuccessSnackBar(context, L10n.get.app.statsPageSaveReportSuccess);
   }
 
   Widget _buildForMultipleActivities(SummarizedActivityList summary) {
@@ -403,7 +400,7 @@ class StatsPageState extends State<StatsPage> {
         return Column(
           children: [
             Summary(
-              title: Strings.of(context).summaryDefaultTitle,
+              title: L10n.get.app.summaryDefaultTitle,
               padding: insetsTopDefault,
             ),
             AverageDurationsListItem(
@@ -413,7 +410,7 @@ class StatsPageState extends State<StatsPage> {
             Summary(
               items: [
                 SummaryItem(
-                  title: Strings.of(context).statsPageTotalDuration,
+                  title: L10n.get.app.statsPageTotalDuration,
                   value: formatDurations(
                     context: context,
                     durations: [Duration(milliseconds: summary.totalDuration)],
@@ -424,15 +421,14 @@ class StatsPageState extends State<StatsPage> {
                   ),
                 ),
                 SummaryItem(
-                  title: Strings.of(context).statsPageMostFrequentActivityLabel,
+                  title: L10n.get.app.statsPageMostFrequentActivityLabel,
                   subtitle: summary.mostFrequentActivity!.first.name,
-                  value: format(
-                    Strings.of(context).statsPageMostFrequentActivityValue,
-                    [summary.mostFrequentActivity!.second],
+                  value: L10n.get.app.statsPageMostFrequentActivityValue(
+                    summary.mostFrequentActivity!.second,
                   ),
                 ),
                 SummaryItem(
-                  title: Strings.of(context).statsPageLongestSessionLabel,
+                  title: L10n.get.app.statsPageLongestSessionLabel,
                   subtitle: summary.longestSession!.first.name,
                   value: formatDurations(
                     context: context,

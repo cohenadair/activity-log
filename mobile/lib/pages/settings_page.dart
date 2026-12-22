@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
@@ -20,7 +21,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/backup.dart';
 import 'package:mobile/database/xlsx_export.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
 import 'package:mobile/preferences_manager.dart';
@@ -57,30 +58,30 @@ class SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     return MyPage(
       appBarStyle: MyPageAppBarStyle(
-        title: Strings.of(context).settingsPageTitle,
+        title: L10n.get.app.settingsPageTitle,
         showLeadingProButton: true,
       ),
       child: ListView(
         children: <Widget>[
-          _buildHeading(Strings.of(context).settingsPageHeadingSupportUs),
+          _buildHeading(L10n.get.app.settingsPageHeadingSupportUs),
           _buildPro(),
           MinDivider(),
-          _buildHeading(Strings.of(context).settingsPageHeadingOther),
+          _buildHeading(L10n.get.app.settingsPageHeadingOther),
           _buildLargestDurationPicker(),
           _buildHomeDateRangePicker(),
           MinDivider(),
-          _buildHeading(Strings.of(context).settingsPageHeadingBackup),
+          _buildHeading(L10n.get.app.settingsPageHeadingBackup),
           _buildExport(),
           _buildImport(),
           MinDivider(),
-          _buildHeading(Strings.of(context).settingsPageHeadingExport),
+          _buildHeading(L10n.get.app.settingsPageHeadingExport),
           _buildExportXlsx(),
           MinDivider(),
-          _buildHeading(Strings.of(context).settingsPageHeadingHelpAndFeedback),
+          _buildHeading(L10n.get.app.settingsPageHeadingHelpAndFeedback),
           _buildContact(),
           _buildRate(),
           MinDivider(),
-          _buildHeading(Strings.of(context).settingsPageHeadingAbout),
+          _buildHeading(L10n.get.app.settingsPageHeadingAbout),
           _buildAbout(),
           _buildPrivacy(),
         ],
@@ -102,7 +103,7 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildPro() {
     return ListItem(
-      title: Text(Strings.of(context).settingsPagePro),
+      title: Text(L10n.get.app.settingsPagePro),
       onTap: () => ActivityLogProPage.present(context),
     );
   }
@@ -111,27 +112,27 @@ class SettingsPageState extends State<SettingsPage> {
     return LargestDurationBuilder(
       builder: (BuildContext context, DurationUnit durationUnit) {
         return ListPicker<DurationUnit>(
-          pageTitle: Strings.of(context).settingsPageLargestDurationLabel,
+          pageTitle: L10n.get.app.settingsPageLargestDurationLabel,
           initialValues: {durationUnit},
           showsValueOnTrailing: true,
           onChanged: (selectedValues) {
             PreferencesManager.get.setLargestDurationUnit(selectedValues.first);
           },
           titleBuilder: (_) =>
-              Text(Strings.of(context).settingsPageLargestDurationLabel),
+              Text(L10n.get.app.settingsPageLargestDurationLabel),
           items: [
             ListPickerItem<DurationUnit>(
-              title: Strings.of(context).settingsPageLargestDurationDays,
+              title: L10n.get.app.settingsPageLargestDurationDays,
               subtitle: _getLargestDurationUnitSubtitle(DurationUnit.days),
               value: DurationUnit.days,
             ),
             ListPickerItem<DurationUnit>(
-              title: Strings.of(context).settingsPageLargestDurationHours,
+              title: L10n.get.app.settingsPageLargestDurationHours,
               subtitle: _getLargestDurationUnitSubtitle(DurationUnit.hours),
               value: DurationUnit.hours,
             ),
             ListPickerItem<DurationUnit>(
-              title: Strings.of(context).settingsPageLargestDurationMinutes,
+              title: L10n.get.app.settingsPageLargestDurationMinutes,
               subtitle: _getLargestDurationUnitSubtitle(DurationUnit.minutes),
               value: DurationUnit.minutes,
             ),
@@ -153,17 +154,15 @@ class SettingsPageState extends State<SettingsPage> {
     return HomeDateRangeBuilder(
       builder: (BuildContext context, DateRange dateRange) {
         return ListPicker<DateRange>(
-          pageTitle: Strings.of(context).settingsPageHomeDateRangeLabel,
+          pageTitle: L10n.get.app.settingsPageHomeDateRangeLabel,
           initialValues: {dateRange},
           showsValueOnTrailing: true,
           onChanged: (selectedValues) {
             PreferencesManager.get.setHomeDateRange(selectedValues.first);
           },
           titleBuilder: (_) =>
-              Text(Strings.of(context).settingsPageHomeDateRangeLabel),
-          listHeader: Text(
-            Strings.of(context).settingsPageHomeDateRangeDescription,
-          ),
+              Text(L10n.get.app.settingsPageHomeDateRangeLabel),
+          listHeader: Text(L10n.get.app.settingsPageHomeDateRangeDescription),
           items: [
             _buildDisplayDateRangeItem(
               DateRange(period: DateRange_Period.allDates),
@@ -207,7 +206,7 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildContact() {
     return ListItem(
-      title: Text(Strings.of(context).settingsPageContactLabel),
+      title: Text(L10n.get.app.settingsPageContactLabel),
       trailing: const RightChevronIcon(),
       onTap: () => push(context, FeedbackPage()),
     );
@@ -215,19 +214,17 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildRate() {
     return ListItem(
-      title: Text(Strings.of(context).settingsPageRateLabel),
+      title: Text(L10n.get.app.settingsPageRateLabel),
       onTap: () async {
         String url;
         String errorMessage;
 
         if (IoWrapper.get.isAndroid) {
           url = _playStoreUrl;
-          errorMessage = Strings.of(
-            context,
-          ).settingsPageAndroidErrorRateMessage;
+          errorMessage = L10n.get.app.settingsPageAndroidErrorRateMessage;
         } else {
           url = _rateAppStoreUrl;
-          errorMessage = Strings.of(context).settingsPageIosErrorRateMessage;
+          errorMessage = L10n.get.app.settingsPageIosErrorRateMessage;
         }
 
         if (await UrlLauncherWrapper.get.canLaunch(url)) {
@@ -250,7 +247,7 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildPrivacy() {
     return ListItem(
-      title: Text(Strings.of(context).settingsPagePrivacyPolicy),
+      title: Text(L10n.get.app.settingsPagePrivacyPolicy),
       onTap: () => UrlLauncherWrapper.get.launch(
         _privacyUrl,
         mode: LaunchMode.externalApplication,
@@ -261,8 +258,8 @@ class SettingsPageState extends State<SettingsPage> {
   Widget _buildExport() {
     return ListItem(
       key: _exportKey,
-      title: Text(Strings.of(context).settingsPageExportLabel),
-      subtitle: Text(Strings.of(context).settingsPageExportDescription),
+      title: Text(L10n.get.app.settingsPageExportLabel),
+      subtitle: Text(L10n.get.app.settingsPageExportDescription),
       trailing: _isCreatingBackup
           ? const Loading.minimized()
           : const SizedBox(),
@@ -276,8 +273,8 @@ class SettingsPageState extends State<SettingsPage> {
   Widget _buildExportXlsx() {
     return ListItem(
       key: _exportXlsxKey,
-      title: Text(Strings.of(context).settingsPageExportXlsxLabel),
-      subtitle: Text(Strings.of(context).settingsPageExportXlsxDescription),
+      title: Text(L10n.get.app.settingsPageExportXlsxLabel),
+      subtitle: Text(L10n.get.app.settingsPageExportXlsxDescription),
       trailing: _isCreatingXlsx ? const Loading.minimized() : const SizedBox(),
       onTap: () {
         if (SubscriptionManager.get.isFree) {
@@ -292,8 +289,8 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildImport() {
     return ListItem(
-      title: Text(Strings.of(context).settingsPageImportLabel),
-      subtitle: Text(Strings.of(context).settingsPageImportDescription),
+      title: Text(L10n.get.app.settingsPageImportLabel),
+      subtitle: Text(L10n.get.app.settingsPageImportDescription),
       trailing: _isImporting ? const Loading.minimized() : const SizedBox(),
       onTap: _startImport,
     );
@@ -347,7 +344,7 @@ class SettingsPageState extends State<SettingsPage> {
       if (mounted) {
         showErrorDialog(
           context: context,
-          description: Text(Strings.of(context).settingsPageImportFailed),
+          description: Text(L10n.get.app.settingsPageImportFailed),
         );
       }
       return;
@@ -360,7 +357,7 @@ class SettingsPageState extends State<SettingsPage> {
     if (mounted) {
       showWarningDialog(
         context: context,
-        description: Text(Strings.of(context).settingsPageImportWarning),
+        description: Text(L10n.get.app.settingsPageImportWarning),
         onContinue: () {
           setState(() {
             _isImporting = true;
@@ -383,7 +380,7 @@ class SettingsPageState extends State<SettingsPage> {
       if (mounted) {
         showErrorDialog(
           context: context,
-          description: Text(Strings.of(context).settingsPageImportBadFile),
+          description: Text(L10n.get.app.settingsPageImportBadFile),
         );
       }
     }
@@ -395,7 +392,7 @@ class SettingsPageState extends State<SettingsPage> {
         if (result == ImportResult.success) {
           showOkDialog(
             context: context,
-            description: Text(Strings.of(context).settingsPageImportSuccess),
+            description: Text(L10n.get.app.settingsPageImportSuccess),
           );
         } else {
           _showImportError(result, file);
@@ -414,11 +411,11 @@ class SettingsPageState extends State<SettingsPage> {
     showDialog(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text(Strings.of(context).error),
-        content: Text(Strings.of(context).settingsPageImportFailed),
+        title: Text(L10n.get.app.error),
+        content: Text(L10n.get.app.settingsPageImportFailed),
         actions: <Widget>[
           DialogButton(
-            label: Strings.of(context).settingsPageImportSendLogs,
+            label: L10n.get.app.settingsPageImportSendLogs,
             popsOnTap: false,
             onTap: () {
               Navigator.of(context).pop();
@@ -432,7 +429,7 @@ class SettingsPageState extends State<SettingsPage> {
               );
             },
           ),
-          DialogButton(label: Strings.of(context).done),
+          DialogButton(label: L10n.get.app.done),
         ],
       ),
     );

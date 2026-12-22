@@ -1,5 +1,5 @@
 import 'package:mobile/database/data_manager.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/gen/localizations.dart';
 import 'package:mobile/live_activities_manager.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/notification_manager.dart';
@@ -70,6 +70,6 @@ class StubbedManagers {
     when(reportManager.reports()).thenAnswer((_) => Future.value([]));
     ReportManager.set(reportManager);
 
-    Testable.additionalLocalizations = [StringsDelegate()];
+    Testable.additionalLocalizations = [ActivityLogLocalizations.delegate];
   }
 }

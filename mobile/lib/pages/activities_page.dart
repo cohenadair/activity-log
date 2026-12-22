@@ -1,10 +1,11 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/data_manager.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/pages/edit_activity_page.dart';
 import 'package:mobile/preferences_manager.dart';
@@ -45,7 +46,7 @@ class ActivitiesPageState extends State<ActivitiesPage> {
 
             return MyPage(
               appBarStyle: MyPageAppBarStyle(
-                title: Strings.of(context).activitiesPageTitle,
+                title: L10n.get.app.activitiesPageTitle,
                 showLeadingProButton: true,
                 actions: [
                   IconButton(
@@ -65,7 +66,7 @@ class ActivitiesPageState extends State<ActivitiesPage> {
 
   Widget _buildSortButton(BuildContext context) {
     final current = PreferencesManager.get.activitySortOption;
-    final strings = Strings.of(context);
+    final strings = L10n.get.app;
 
     PopupMenuItem<ActivitySortOption> menuItem(
       ActivitySortOption option,
@@ -137,7 +138,7 @@ class ActivitiesPageState extends State<ActivitiesPage> {
     if (active.isEmpty && archived.isEmpty) {
       return EmptyPageHelp(
         icon: Icons.home,
-        message: Strings.of(context).activitiesPageNoActivitiesMessage,
+        message: L10n.get.app.activitiesPageNoActivitiesMessage,
       );
     }
 
@@ -161,7 +162,7 @@ class ActivitiesPageState extends State<ActivitiesPage> {
     return [
       Padding(
         padding: insetsDefault,
-        child: HeadingText(Strings.of(context).archived),
+        child: HeadingText(L10n.get.app.archived),
       ),
       ..._buildTilesWithDividers(archived),
     ];
