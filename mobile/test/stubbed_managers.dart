@@ -31,7 +31,7 @@ class StubbedManagers {
       StubbedManagers._(await s.StubbedManagers.create());
 
   // TODO: Remove these wrappers and just expose `lib` as a public field.
-  MockAppConfig get appConfig => lib.appConfig;
+  MockAdairFlutterLibAppConfig get appConfig => lib.appConfig;
 
   MockAppReviewManager get appReviewManager => lib.appReviewManager;
 

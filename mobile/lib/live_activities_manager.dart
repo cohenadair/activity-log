@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
@@ -117,7 +117,7 @@ class LiveActivitiesManager extends Manager {
 
     final bgColor = Root.get.buildContext.isDarkTheme
         ? AdairFlutterLibTheme.dark().colorScheme.surface
-        : AppConfig.get.colorAppTheme;
+        : AdairFlutterLibAppConfig.get.colorAppTheme;
 
     String? id;
     try {

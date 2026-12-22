@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/gen/adair_flutter_lib_localizations.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
@@ -119,9 +119,9 @@ class HeadingText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       _text,
-      style: Theme.of(
-        context,
-      ).textTheme.bodyLarge!.copyWith(color: AppConfig.get.colorAppTheme),
+      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+        color: AdairFlutterLibAppConfig.get.colorAppTheme,
+      ),
     );
   }
 }

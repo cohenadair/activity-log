@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:community_charts_flutter/community_charts_flutter.dart'
@@ -119,8 +119,9 @@ class SessionsLineChartState extends State<SessionsLineChart> {
     return [
       f_charts.Series<Session, int>(
         id: _chartId,
-        colorFn: (_, _) =>
-            f_charts.ColorUtil.fromDartColor(AppConfig.get.colorAppTheme),
+        colorFn: (_, _) => f_charts.ColorUtil.fromDartColor(
+          AdairFlutterLibAppConfig.get.colorAppTheme,
+        ),
         domainFn: (_, int? index) => index ?? 0,
         measureFn: (Session session, _) => session.millisecondsDuration,
         data: widget.sessions,

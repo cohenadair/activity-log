@@ -1,4 +1,4 @@
-import 'package:adair_flutter_lib/app_config.dart';
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/properties_manager.dart';
@@ -36,7 +36,7 @@ class ActivityLogState extends State<ActivityLog> {
   void initState() {
     super.initState();
 
-    AppConfig.get.init(
+    AdairFlutterLibAppConfig.get.init(
       appName: () => "Activity Log",
       companyName: () => "Cohen Adair",
       landingLogo: "assets/app.svg",
@@ -66,12 +66,14 @@ class ActivityLogState extends State<ActivityLog> {
       ],
       theme: AdairFlutterLibTheme.light().copyWith(
         buttonTheme: const ButtonThemeData(textTheme: ButtonTextTheme.primary),
-        iconTheme: IconThemeData(color: AppConfig.get.colorAppTheme),
+        iconTheme: IconThemeData(
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
+        ),
         listTileTheme: ListTileThemeData(
-          iconColor: AppConfig.get.colorAppTheme,
+          iconColor: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         progressIndicatorTheme: ProgressIndicatorThemeData(
-          color: AppConfig.get.colorAppTheme,
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         checkboxTheme: _checkboxThemeData(),
         extensions: _themeExtensions(),
@@ -83,13 +85,13 @@ class ActivityLogState extends State<ActivityLog> {
               color:
                   (states.contains(WidgetState.focused) &&
                       !states.contains(WidgetState.error))
-                  ? AppConfig.get.colorAppTheme
+                  ? AdairFlutterLibAppConfig.get.colorAppTheme
                   : null,
             );
           }),
           focusedBorder: UnderlineInputBorder(
             borderSide: BorderSide(
-              color: AppConfig.get.colorAppTheme,
+              color: AdairFlutterLibAppConfig.get.colorAppTheme,
               width: _borderWidth,
             ),
           ),
@@ -97,20 +99,22 @@ class ActivityLogState extends State<ActivityLog> {
         textButtonTheme: TextButtonThemeData(
           style: ButtonStyle(foregroundColor: _appThemeColor()),
         ),
-        iconTheme: IconThemeData(color: AppConfig.get.colorAppTheme),
+        iconTheme: IconThemeData(
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
+        ),
         checkboxTheme: _checkboxThemeData(),
         expansionTileTheme: ExpansionTileThemeData(
-          textColor: AppConfig.get.colorAppTheme,
-          iconColor: AppConfig.get.colorAppTheme,
+          textColor: AdairFlutterLibAppConfig.get.colorAppTheme,
+          iconColor: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          selectedItemColor: AppConfig.get.colorAppTheme,
+          selectedItemColor: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         progressIndicatorTheme: ProgressIndicatorThemeData(
-          color: AppConfig.get.colorAppTheme,
+          color: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         timePickerTheme: TimePickerThemeData(
-          dialHandColor: AppConfig.get.colorAppTheme,
+          dialHandColor: AdairFlutterLibAppConfig.get.colorAppTheme,
           hourMinuteTextColor: _timePickerTextColor(),
           hourMinuteColor: _timePickerTimeColor(),
           dayPeriodTextColor: _timePickerTextColor(),
@@ -122,13 +126,13 @@ class ActivityLogState extends State<ActivityLog> {
           todayForegroundColor: WidgetStateColor.resolveWith(
             (states) => states.contains(WidgetState.selected)
                 ? Colors.white
-                : AppConfig.get.colorAppTheme,
+                : AdairFlutterLibAppConfig.get.colorAppTheme,
           ),
           todayBackgroundColor: _selectedBackgroundColor(),
         ),
         extensions: _themeExtensions(),
       ),
-      themeMode: AppConfig.get.themeMode(),
+      themeMode: AdairFlutterLibAppConfig.get.themeMode(),
       homeBuilder: (_) => MainPage(),
       localizationsDelegates: [
         StringsDelegate(),
@@ -140,7 +144,7 @@ class ActivityLogState extends State<ActivityLog> {
   WidgetStateColor _timePickerTextColor() {
     return WidgetStateColor.resolveWith(
       (states) => states.contains(WidgetState.selected)
-          ? AppConfig.get.colorAppTheme
+          ? AdairFlutterLibAppConfig.get.colorAppTheme
           : Colors.white,
     );
   }
@@ -148,19 +152,21 @@ class ActivityLogState extends State<ActivityLog> {
   WidgetStateColor _timePickerTimeColor() {
     return WidgetStateColor.resolveWith(
       (states) => states.contains(WidgetState.selected)
-          ? AppConfig.get.colorAppTheme.withValues(alpha: 0.24)
+          ? AdairFlutterLibAppConfig.get.colorAppTheme.withValues(alpha: 0.24)
           : ThemeData.dark().colorScheme.onSurface.withValues(alpha: 0.12),
     );
   }
 
   WidgetStateColor _appThemeColor() {
-    return WidgetStateColor.resolveWith((_) => AppConfig.get.colorAppTheme);
+    return WidgetStateColor.resolveWith(
+      (_) => AdairFlutterLibAppConfig.get.colorAppTheme,
+    );
   }
 
   WidgetStateColor _selectedBackgroundColor() {
     return WidgetStateColor.resolveWith(
       (states) => states.contains(WidgetState.selected)
-          ? AppConfig.get.colorAppTheme
+          ? AdairFlutterLibAppConfig.get.colorAppTheme
           : Colors.transparent,
     );
   }
@@ -168,7 +174,10 @@ class ActivityLogState extends State<ActivityLog> {
   CheckboxThemeData _checkboxThemeData() {
     return CheckboxThemeData(
       fillColor: _selectedBackgroundColor(),
-      side: BorderSide(color: AppConfig.get.colorAppTheme, width: 2.0),
+      side: BorderSide(
+        color: AdairFlutterLibAppConfig.get.colorAppTheme,
+        width: 2.0,
+      ),
     );
   }
 
