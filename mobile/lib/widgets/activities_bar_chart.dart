@@ -1,11 +1,12 @@
 import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:community_charts_flutter/community_charts_flutter.dart'
     as f_charts;
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/preferences_manager.dart';
 import 'package:mobile/widgets/text.dart';
@@ -32,7 +33,7 @@ class ActivitiesDurationBarChart extends StatelessWidget {
       builder: (BuildContext context, DurationUnit largestDurationUnit) {
         return _ActivitiesBarChart(
           chartId: "ActivitiesDurationBarChart",
-          title: Strings.of(context).statsPageDurationTitle,
+          title: L10n.get.app.statsPageDurationTitle,
           padding: padding,
           activities: activities,
           onBuildLabel: (SummarizedActivity activity) {
@@ -116,7 +117,7 @@ class ActivitiesNumberOfSessionsBarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ActivitiesBarChart(
       chartId: "ActivitiesNumberOfSessionsBarChart",
-      title: Strings.of(context).statsPageNumberOfSessionsTitle,
+      title: L10n.get.app.statsPageNumberOfSessionsTitle,
       padding: padding,
       activities: activities,
       onBuildLabel: (SummarizedActivity activity) =>

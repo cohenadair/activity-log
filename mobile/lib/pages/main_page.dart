@@ -1,10 +1,11 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/data_manager.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/activities_page.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 import 'package:mobile/pages/settings_page.dart';
@@ -30,21 +31,21 @@ class MainPageState extends State<MainPage> {
         page: ActivitiesPage(),
         item: BottomNavigationBarItem(
           icon: const Icon(Icons.home),
-          label: Strings.of(context).navigationBarHome,
+          label: L10n.get.app.navigationBarHome,
         ),
       ),
       _BarItemData(
         page: StatsPage(),
         item: BottomNavigationBarItem(
           icon: const Icon(Icons.show_chart),
-          label: Strings.of(context).navigationBarStats,
+          label: L10n.get.app.navigationBarStats,
         ),
       ),
       _BarItemData(
         page: SettingsPage(),
         item: BottomNavigationBarItem(
           icon: const Icon(Icons.settings),
-          label: Strings.of(context).navigationBarSettings,
+          label: L10n.get.app.navigationBarSettings,
         ),
       ),
     ];

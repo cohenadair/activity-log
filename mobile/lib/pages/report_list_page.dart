@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
@@ -5,7 +6,7 @@ import 'package:adair_flutter_lib/utils/date_range.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/async_builder.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/report.dart';
 import 'package:mobile/pages/edit_report_page.dart';
@@ -35,13 +36,13 @@ class ReportListPage extends StatelessWidget {
       errorReason: "Loading reports",
       builder: (context, reports) {
         return ListPickerPage<Report?>(
-          pageTitle: Strings.of(context).reportListPageTitle,
+          pageTitle: L10n.get.app.reportListPageTitle,
           contentPadding: EdgeInsets.only(left: paddingDefault),
           selectedValues: {selectedReport},
           allItem: ListPickerItem<Report?>(
-            title: Strings.of(context).reportListPageDefaultItem,
+            title: L10n.get.app.reportListPageDefaultItem,
             subtitle:
-                "${Strings.of(context).activityDropdownAllActivities} · ${DateRange(period: DateRange_Period.allDates).displayName}",
+                "${L10n.get.app.activityDropdownAllActivities} · ${DateRange(period: DateRange_Period.allDates).displayName}",
             onTap: () async {
               onReportPicked(null);
               Navigator.pop(context);

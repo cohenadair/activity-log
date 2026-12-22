@@ -7,10 +7,9 @@ import 'package:adair_flutter_lib/res/style.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
 import 'package:timezone/timezone.dart';
 
@@ -282,10 +281,7 @@ class DateDurationText extends StatelessWidget {
       }
     }
 
-    return format(Strings.of(context).dateDurationFormat, [
-          formattedDate,
-          formattedDuration,
-        ]) +
+    return L10n.get.app.dateDurationFormat(formattedDate, formattedDuration) +
         suffix;
   }
 }

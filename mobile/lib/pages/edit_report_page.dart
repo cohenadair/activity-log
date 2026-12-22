@@ -1,8 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/report.dart';
 import 'package:mobile/report_manager.dart';
@@ -48,15 +49,13 @@ class EditReportPageState extends State<EditReportPage> {
   Widget build(BuildContext context) {
     return EditPage(
       title: _isEditing
-          ? Strings.of(context).editReportPageEditTitle
-          : Strings.of(context).editReportPageNewTitle,
+          ? L10n.get.app.editReportPageEditTitle
+          : L10n.get.app.editReportPageNewTitle,
       padding: insetsVerticalSmall,
       onSave: _onPressedSaveButton,
       onDelete: _onPressedDeleteButton,
       deleteDescription: _isEditing
-          ? format(Strings.of(context).editReportPageDeleteMessage, [
-              widget.editingReport!.name,
-            ])
+          ? L10n.get.app.editReportPageDeleteMessage(widget.editingReport!.name)
           : null,
       isEditingCallback: () => _isEditing,
       form: Form(
@@ -68,7 +67,7 @@ class EditReportPageState extends State<EditReportPage> {
             textCapitalization: TextCapitalization.words,
             controller: _nameController,
             decoration: InputDecoration(
-              labelText: Strings.of(context).editReportPageNameLabel,
+              labelText: L10n.get.app.editReportPageNameLabel,
             ),
             validator: (_) => _nameValidatorValue,
           ),
@@ -97,11 +96,11 @@ class EditReportPageState extends State<EditReportPage> {
     }
 
     if (name.isEmpty) {
-      onFinish(Strings.of(context).editReportPageMissingName);
+      onFinish(L10n.get.app.editReportPageMissingName);
       return;
     }
 
-    final nameExistsMessage = Strings.of(context).editReportPageNameExists;
+    final nameExistsMessage = L10n.get.app.editReportPageNameExists;
     ReportManager.get.reportNameExists(name).then((exists) {
       onFinish(exists ? nameExistsMessage : null);
     });

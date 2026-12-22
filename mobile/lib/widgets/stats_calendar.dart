@@ -9,7 +9,7 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/widget.dart';
 import 'package:adair_flutter_lib/widgets/month_year_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/model/summarized_activity.dart';
@@ -200,7 +200,7 @@ class _StatsCalendarState extends State<StatsCalendar> {
                 Flexible(
                   child: event.session.inProgress
                       ? Text(
-                          Strings.of(context).sessionListInProgress,
+                          L10n.get.app.sessionListInProgress,
                           overflow: TextOverflow.ellipsis,
                         )
                       : TimeRangeText(

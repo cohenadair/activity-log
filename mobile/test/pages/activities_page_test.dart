@@ -1,8 +1,9 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/pages/activities_page.dart';
 import 'package:mobile/pages/edit_activity_page.dart';
@@ -298,11 +299,7 @@ void main() {
     await tapAndSettle(tester, find.byIcon(Icons.more_vert));
     await tapAndSettle(
       tester,
-      find.text(
-        Strings.of(
-          tester.element(find.byType(ActivitiesPage)),
-        ).activitiesPageSortTotalTime,
-      ),
+      find.text(L10n.get.app.activitiesPageSortTotalTime),
     );
 
     verify(

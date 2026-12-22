@@ -1,11 +1,12 @@
 import 'dart:io';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/pages/pro_page.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
 import 'package:mobile/pages/settings_page.dart';
@@ -154,11 +155,11 @@ void main() {
       managers.lib.urlLauncherWrapper.canLaunch(any),
     ).thenAnswer((_) async => false);
 
-    var context = await pumpContext(tester, (_) => SettingsPage());
+    await pumpContext(tester, (_) => SettingsPage());
     await scrollToAndTap(tester, "Rate Activity Log");
 
     expect(
-      find.text(Strings.of(context).settingsPageAndroidErrorRateMessage),
+      find.text(L10n.get.app.settingsPageAndroidErrorRateMessage),
       findsOneWidget,
     );
     verifyNever(managers.lib.urlLauncherWrapper.launch(any));
@@ -170,11 +171,11 @@ void main() {
       managers.lib.urlLauncherWrapper.canLaunch(any),
     ).thenAnswer((_) async => false);
 
-    var context = await pumpContext(tester, (_) => SettingsPage());
+    await pumpContext(tester, (_) => SettingsPage());
     await scrollToAndTap(tester, "Rate Activity Log");
 
     expect(
-      find.text(Strings.of(context).settingsPageIosErrorRateMessage),
+      find.text(L10n.get.app.settingsPageIosErrorRateMessage),
       findsOneWidget,
     );
     verifyNever(managers.lib.urlLauncherWrapper.launch(any));

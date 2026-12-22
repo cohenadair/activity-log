@@ -9,7 +9,7 @@ import 'package:adair_flutter_lib/utils/firebase_setup.dart';
 import 'package:adair_flutter_lib/widgets/adair_flutter_lib_app.dart';
 import 'package:adair_install_attribution/install_attribution_manager.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/gen/localizations.dart';
 import 'package:mobile/l10n/syncfusion_localizations.dart';
 import 'package:mobile/live_activities_manager.dart';
 import 'package:mobile/pages/main_page.dart';
@@ -135,7 +135,7 @@ class ActivityLogState extends State<ActivityLog> {
       themeMode: AdairFlutterLibAppConfig.get.themeMode(),
       homeBuilder: (_) => MainPage(),
       localizationsDelegates: [
-        StringsDelegate(),
+        ActivityLogLocalizations.delegate,
         const SyncfusionLocalizationsDelegate(),
       ],
     );

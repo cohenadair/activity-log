@@ -1,7 +1,8 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../i18n/strings.dart';
+import '../l10n/l10n_extension.dart';
 import 'list_item.dart';
 import 'summary.dart';
 
@@ -35,12 +36,12 @@ class AverageDurationsListItem extends StatelessWidget {
     return ExpansionListItem(
       scrollController: scrollController,
       toBottomSafeArea: true,
-      title: Text(Strings.of(context).activitySummaryAverageDurations),
+      title: Text(L10n.get.app.activitySummaryAverageDurations),
       children: <Widget>[
         Summary(
           items: <SummaryItem>[
             SummaryItem(
-              title: Strings.of(context).activitySummaryAverageOverall,
+              title: L10n.get.app.activitySummaryAverageOverall,
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.overall],
@@ -48,7 +49,7 @@ class AverageDurationsListItem extends StatelessWidget {
               ),
             ),
             SummaryItem(
-              title: Strings.of(context).activitySummaryAveragePerDay,
+              title: L10n.get.app.activitySummaryAveragePerDay,
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.perDay],
@@ -56,7 +57,7 @@ class AverageDurationsListItem extends StatelessWidget {
               ),
             ),
             SummaryItem(
-              title: Strings.of(context).activitySummaryAveragePerWeek,
+              title: L10n.get.app.activitySummaryAveragePerWeek,
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.perWeek],
@@ -64,7 +65,7 @@ class AverageDurationsListItem extends StatelessWidget {
               ),
             ),
             SummaryItem(
-              title: Strings.of(context).activitySummaryAveragePerMonth,
+              title: L10n.get.app.activitySummaryAveragePerMonth,
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.perMonth],

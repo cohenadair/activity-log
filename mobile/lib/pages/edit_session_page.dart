@@ -2,11 +2,10 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
-import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/widgets/date_time_picker.dart';
@@ -73,16 +72,12 @@ class EditSessionPageState extends State<EditSessionPage> {
   Widget build(BuildContext context) {
     return EditPage(
       title: _isEditing
-          ? format(Strings.of(context).editSessionPageEditTitle, [
-              _activity.name,
-            ])
-          : format(Strings.of(context).editSessionPageNewTitle, [
-              _activity.name,
-            ]),
+          ? L10n.get.app.editSessionPageEditTitle(_activity.name)
+          : L10n.get.app.editSessionPageNewTitle(_activity.name),
       padding: insetsVerticalSmall,
       onSave: _onPressedSaveButton,
       onDelete: () => DataManager.get.deleteSession(_editingSession!),
-      deleteDescription: Strings.of(context).sessionListDeleteMessage,
+      deleteDescription: L10n.get.app.sessionListDeleteMessage,
       isEditingCallback: () => _isEditing,
       form: Form(
         key: _formKey,
@@ -102,7 +97,7 @@ class EditSessionPageState extends State<EditSessionPage> {
               padding: insetsHorizontalDefault,
               child: DateTimePickerContainer(
                 datePicker: DatePicker(
-                  label: Strings.of(context).editSessionPageStartDate,
+                  label: L10n.get.app.editSessionPageStartDate,
                   initialDate: _startDate,
                   validator: _validateStartDate,
                   onChange: (dateTime) {
@@ -110,7 +105,7 @@ class EditSessionPageState extends State<EditSessionPage> {
                   },
                 ),
                 timePicker: TimePicker(
-                  label: Strings.of(context).editSessionPageStartTime,
+                  label: L10n.get.app.editSessionPageStartTime,
                   initialTime: _startTime,
                   validator: _validateStartTime,
                   onChange: (time) {
@@ -124,7 +119,7 @@ class EditSessionPageState extends State<EditSessionPage> {
               padding: insetsHorizontalDefault,
               child: DateTimePickerContainer(
                 datePicker: DatePicker(
-                  label: Strings.of(context).editSessionPageEndDate,
+                  label: L10n.get.app.editSessionPageEndDate,
                   initialDate: _endDate,
                   validator: _validateEndDate,
                   enabled: !_isEditingInProgress,
@@ -133,7 +128,7 @@ class EditSessionPageState extends State<EditSessionPage> {
                   },
                 ),
                 timePicker: TimePicker(
-                  label: Strings.of(context).editSessionPageEndTime,
+                  label: L10n.get.app.editSessionPageEndTime,
                   initialTime: _endTime,
                   validator: _validateEndTime,
                   enabled: !_isEditingInProgress,
@@ -142,16 +137,14 @@ class EditSessionPageState extends State<EditSessionPage> {
                   },
                 ),
                 helper: _isEditingInProgress
-                    ? WarningText(Strings.of(context).editSessionPageInProgress)
+                    ? WarningText(L10n.get.app.editSessionPageInProgress)
                     : null,
               ),
             ),
             Container(height: paddingDefault),
             CheckboxInput(
-              label: Strings.of(context).editSessionPageBankedSession,
-              helpText: Strings.of(
-                context,
-              ).editSessionPageBankedSessionDescription,
+              label: L10n.get.app.editSessionPageBankedSession,
+              helpText: L10n.get.app.editSessionPageBankedSessionDescription,
               value: _isBanked,
               padding: insetsHorizontalDefault,
               onChanged: (value) => setState(() => _isBanked = value),
@@ -195,16 +188,14 @@ class EditSessionPageState extends State<EditSessionPage> {
               "${formatTimeOfDay(context, overlappingSession.startTimeOfDay)}";
 
           if (overlappingSession.inProgress) {
-            conflictingString +=
-                " (${Strings.of(context).sessionListInProgress})";
+            conflictingString += " (${L10n.get.app.sessionListInProgress})";
           } else {
             conflictingString +=
                 " - ${formatTimeOfDay(context, overlappingSession.endTimeOfDay!)}";
           }
 
-          _formValidationValue = format(
-            Strings.of(context).editSessionPageOverlap,
-            [conflictingString],
+          _formValidationValue = L10n.get.app.editSessionPageOverlap(
+            conflictingString,
           );
         });
         return;
@@ -234,7 +225,7 @@ class EditSessionPageState extends State<EditSessionPage> {
 
     // Don't compare times because they are selected and validated separately.
     if (isInFutureWithDayAccuracy(_startDate, _endDate)) {
-      return Strings.of(context).editSessionPageInvalidStartDate;
+      return L10n.get.app.editSessionPageInvalidStartDate;
     }
 
     return null;
@@ -250,7 +241,7 @@ class EditSessionPageState extends State<EditSessionPage> {
     if (!_isEditingInProgress &&
         isSameDate(_startDate, _endDate) &&
         isLater(_startTime, _endTime)) {
-      return Strings.of(context).editSessionPageInvalidStartTime;
+      return L10n.get.app.editSessionPageInvalidStartTime;
     }
 
     // Start time is in the future.
@@ -258,7 +249,7 @@ class EditSessionPageState extends State<EditSessionPage> {
       combine(_startDate, _startTime)!,
       TimeManager.get.now(),
     )) {
-      return Strings.of(context).editSessionPageFutureStartTime;
+      return L10n.get.app.editSessionPageFutureStartTime;
     }
 
     return null;
@@ -273,7 +264,7 @@ class EditSessionPageState extends State<EditSessionPage> {
 
     // Start and end times are equal.
     if (isSameDate(_startDate, _endDate) && _startTime == _endTime) {
-      return Strings.of(context).editSessionPageInvalidEndTime;
+      return L10n.get.app.editSessionPageInvalidEndTime;
     }
 
     // End time is in the future.
@@ -281,7 +272,7 @@ class EditSessionPageState extends State<EditSessionPage> {
       combine(_endDate, _endTime)!,
       TimeManager.get.now(),
     )) {
-      return Strings.of(context).editSessionPageFutureEndTime;
+      return L10n.get.app.editSessionPageFutureEndTime;
     }
 
     // The case of the end time coming before the start time is handled in

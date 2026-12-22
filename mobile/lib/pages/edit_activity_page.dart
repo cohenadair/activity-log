@@ -1,9 +1,10 @@
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/i18n/strings.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
@@ -53,16 +54,16 @@ class EditActivityPageState extends State<EditActivityPage> {
   Widget build(BuildContext context) {
     return EditPage(
       title: _isEditing
-          ? Strings.of(context).editActivityPageEditTitle
-          : Strings.of(context).editActivityPageNewTitle,
+          ? L10n.get.app.editActivityPageEditTitle
+          : L10n.get.app.editActivityPageNewTitle,
       padding: insetsVerticalSmall,
       onSave: () => _onPressedSaveButton(),
       onDelete: () =>
           DataManager.get.removeActivity(widget.editingActivity!.id),
       deleteDescription: _isEditing
-          ? format(Strings.of(context).editActivityPageDeleteMessage, [
+          ? L10n.get.app.editActivityPageDeleteMessage(
               widget.editingActivity!.name,
-            ])
+            )
           : null,
       isEditingCallback: () => _isEditing,
       form: Form(
@@ -80,7 +81,7 @@ class EditActivityPageState extends State<EditActivityPage> {
                 textCapitalization: TextCapitalization.words,
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: Strings.of(context).editActivityPageNameLabel,
+                  labelText: L10n.get.app.editActivityPageNameLabel,
                 ),
                 validator: (value) => _nameValidatorValue,
               ),
@@ -96,8 +97,8 @@ class EditActivityPageState extends State<EditActivityPage> {
 
   Widget _buildArchived() {
     return ProCheckboxInput(
-      label: Strings.of(context).archived,
-      helpText: Strings.of(context).editActivityPageArchivedDescription,
+      label: L10n.get.app.archived,
+      helpText: L10n.get.app.editActivityPageArchivedDescription,
       value: _isArchived,
       padding: insetsHorizontalDefault,
       onProRequired: () => ActivityLogProPage.present(context),
@@ -114,7 +115,7 @@ class EditActivityPageState extends State<EditActivityPage> {
 
   Widget _buildIsHiddenFromStats() {
     return ProCheckboxInput(
-      label: Strings.of(context).editActivityPageHideFromStats,
+      label: L10n.get.app.editActivityPageHideFromStats,
       value: _isHiddenFromStats,
       padding: insetsHorizontalDefault,
       onProRequired: () => ActivityLogProPage.present(context),
@@ -163,7 +164,7 @@ class EditActivityPageState extends State<EditActivityPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          HeadingText(Strings.of(context).editActivityPageRecentSessions),
+          HeadingText(L10n.get.app.editActivityPageRecentSessions),
           IconButton(
             icon: const Icon(Icons.add),
             padding: insetsZero,
@@ -192,9 +193,7 @@ class EditActivityPageState extends State<EditActivityPage> {
                   onPressed: () =>
                       push(context, SessionsPage(widget.editingActivity!)),
                   child: Text(
-                    Strings.of(
-                      context,
-                    ).editActivityPageMoreSessions.toUpperCase(),
+                    L10n.get.app.editActivityPageMoreSessions.toUpperCase(),
                   ),
                 ),
               ),
@@ -239,11 +238,11 @@ class EditActivityPageState extends State<EditActivityPage> {
     }
 
     if (name.trim().isEmpty) {
-      onFinish(Strings.of(context).editActivityPageMissingName);
+      onFinish(L10n.get.app.editActivityPageMissingName);
       return;
     }
 
-    var nameExistsMessage = Strings.of(context).editActivityPageNameExists;
+    var nameExistsMessage = L10n.get.app.editActivityPageNameExists;
     DataManager.get
         .activityNameExists(name)
         .then((exists) => onFinish(exists ? nameExistsMessage : null));
