@@ -24,7 +24,7 @@ void main() {
     managers = await StubbedManagers.create();
 
     when(managers.appConfig.proLogo).thenReturn("assets/app.svg");
-    when(managers.appConfig.appName).thenReturn(() => "Activity Log");
+    when(managers.appConfig.appName).thenReturn("Activity Log");
 
     when(
       managers.preferencesManager.largestDurationUnit,

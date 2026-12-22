@@ -37,8 +37,8 @@ class ActivityLogState extends State<ActivityLog> {
     super.initState();
 
     AdairFlutterLibAppConfig.get.init(
-      appName: () => "Activity Log",
-      companyName: () => "Cohen Adair",
+      appName: "Activity Log",
+      companyName: "Cohen Adair",
       landingLogo: "assets/app.svg",
       proLogo: "assets/app.svg",
       colorAppTheme: Colors.green,
