@@ -23,8 +23,8 @@ void main() {
   setUp(() {
     managers = StubbedManagers.create();
 
-    when(managers.appConfig.proLogo).thenReturn("assets/app.svg");
-    when(managers.appConfig.appName).thenReturn("Activity Log");
+    when(managers.lib.appConfig.proLogo).thenReturn("assets/app.svg");
+    when(managers.lib.appConfig.appName).thenReturn("Activity Log");
 
     when(
       managers.preferencesManager.largestDurationUnit,
@@ -34,16 +34,16 @@ void main() {
     ).thenReturn(DateRange(period: DateRange_Period.allDates));
 
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
-    when(managers.subscriptionManager.isPro).thenReturn(false);
-    when(managers.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(
-      managers.subscriptionManager.stream,
+      managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
-    when(managers.ioWrapper.isIOS).thenReturn(false);
-    when(managers.ioWrapper.isAndroid).thenReturn(true);
+    when(managers.lib.ioWrapper.isIOS).thenReturn(false);
+    when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
 
     when(
       managers.liveActivitiesManager.isSupported(),
@@ -79,8 +79,8 @@ void main() {
     tester,
   ) async {
     managers.lib.stubIosDeviceInfo();
-    when(managers.subscriptionManager.isPro).thenReturn(false);
-    when(managers.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
 
     await tester.pumpWidget(Testable((_) => SettingsPage()));
     await ensureVisibleAndSettle(tester, find.text("Excel Spreadsheet"));
@@ -93,8 +93,8 @@ void main() {
     tester,
   ) async {
     managers.lib.stubIosDeviceInfo();
-    when(managers.subscriptionManager.isPro).thenReturn(true);
-    when(managers.subscriptionManager.isFree).thenReturn(false);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(true);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(
       managers.lib.pathProviderWrapper.temporaryPath,
     ).thenAnswer((_) async => Directory.systemTemp.path);

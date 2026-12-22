@@ -41,21 +41,21 @@ void main() {
       managers.preferencesManager.largestDurationUnit,
     ).thenReturn(AppDurationUnit.hours);
 
-    when(managers.subscriptionManager.isPro).thenReturn(false);
-    when(managers.subscriptionManager.isFree).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isFree).thenReturn(true);
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
     when(
-      managers.subscriptionManager.stream,
+      managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
 
     when(
       managers.dataManager.sessionStream,
     ).thenAnswer((_) => const Stream.empty());
 
-    when(managers.appConfig.proLogo).thenReturn("assets/app.svg");
-    when(managers.appConfig.appName).thenReturn("Activity Log");
+    when(managers.lib.appConfig.proLogo).thenReturn("assets/app.svg");
+    when(managers.lib.appConfig.appName).thenReturn("Activity Log");
   });
 
   testWidgets("Shows empty state when no activities", (tester) async {
@@ -166,7 +166,7 @@ void main() {
   ) async {
     stubActivityListModel([]);
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
     when(
       managers.dataManager.activityNameExists(any),
@@ -340,7 +340,7 @@ void main() {
     final activity = ActivityBuilder("Run").build;
     stubActivityListModel([ActivityListTileModel(activity)]);
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
     when(
       managers.dataManager.activityNameExists(any),

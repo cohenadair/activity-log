@@ -613,8 +613,8 @@ void main() {
   testWidgets(
     "startSession requests notification permission for Android pro users",
     (tester) async {
-      when(managers.subscriptionManager.isPro).thenReturn(true);
-      when(managers.ioWrapper.isAndroid).thenReturn(true);
+      when(managers.lib.subscriptionManager.isPro).thenReturn(true);
+      when(managers.lib.ioWrapper.isAndroid).thenReturn(true);
       when(
         managers.notificationManager.requestPermission(any),
       ).thenAnswer((_) => Future.value(true));
@@ -629,7 +629,7 @@ void main() {
   );
 
   testWidgets("startSession notifies session listeners", (tester) async {
-    when(managers.subscriptionManager.isPro).thenReturn(false);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
     final streamExpectation = expectLater(
       DataManager.get.sessionStream,
@@ -663,7 +663,7 @@ void main() {
   });
 
   test("endSession uses current timestamp", () async {
-    when(managers.timeManager.currentTimestamp).thenReturn(1000);
+    when(managers.lib.timeManager.currentTimestamp).thenReturn(1000);
 
     final batch = MockBatch();
     when(batch.rawUpdate(any, any)).thenAnswer((_) {});
@@ -844,7 +844,7 @@ void main() {
   });
 
   test("addActivity sets createdAt to current timestamp", () async {
-    when(managers.timeManager.currentTimestamp).thenReturn(99999);
+    when(managers.lib.timeManager.currentTimestamp).thenReturn(99999);
     when(database.insert(any, any)).thenAnswer((_) => Future.value(1));
 
     await DataManager.get.addActivity(ActivityBuilder("Run").build);

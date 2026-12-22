@@ -20,9 +20,9 @@ void main() {
   setUp(() {
     managers = StubbedManagers.create();
 
-    when(managers.subscriptionManager.isPro).thenReturn(true);
+    when(managers.lib.subscriptionManager.isPro).thenReturn(true);
     when(
-      managers.subscriptionManager.subscriptions(),
+      managers.lib.subscriptionManager.subscriptions(),
     ).thenAnswer((_) => Future.value(null));
     when(
       managers.dataManager.activityNameExists(any),
@@ -59,7 +59,7 @@ void main() {
   testWidgets(
     "onProRequired for archived checkbox presents ActivityLogProPage",
     (tester) async {
-      when(managers.subscriptionManager.isPro).thenReturn(false);
+      when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
       await tester.pumpWidget(Testable((_) => const EditActivityPage()));
       await tester.pumpAndSettle();
@@ -74,7 +74,7 @@ void main() {
   testWidgets(
     "onProRequired for hidden-from-stats checkbox presents ActivityLogProPage",
     (tester) async {
-      when(managers.subscriptionManager.isPro).thenReturn(false);
+      when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
       await tester.pumpWidget(Testable((_) => const EditActivityPage()));
       await tester.pumpAndSettle();

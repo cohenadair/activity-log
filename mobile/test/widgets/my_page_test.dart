@@ -15,7 +15,7 @@ void main() {
     managers = StubbedManagers.create();
 
     when(
-      managers.subscriptionManager.stream,
+      managers.lib.subscriptionManager.stream,
     ).thenAnswer((_) => const Stream.empty());
   });
 
@@ -39,7 +39,7 @@ void main() {
   testWidgets(
     "Leading ProChipButton shown when showLeadingProButton is true and user is free",
     (tester) async {
-      when(managers.subscriptionManager.isPro).thenReturn(false);
+      when(managers.lib.subscriptionManager.isPro).thenReturn(false);
 
       await pumpContext(
         tester,
