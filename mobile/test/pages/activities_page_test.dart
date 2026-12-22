@@ -55,7 +55,7 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
 
     when(managers.appConfig.proLogo).thenReturn("assets/app.svg");
-    when(managers.appConfig.appName).thenReturn(() => "Activity Log");
+    when(managers.appConfig.appName).thenReturn("Activity Log");
   });
 
   testWidgets("Shows empty state when no activities", (tester) async {
