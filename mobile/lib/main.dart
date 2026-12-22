@@ -1,5 +1,6 @@
 import 'package:adair_flutter_lib/app_config.dart';
 import 'package:adair_flutter_lib/managers/app_review_manager.dart';
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/properties_manager.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
@@ -55,6 +56,7 @@ class ActivityLogState extends State<ActivityLog> {
         SubscriptionManager.get,
         AppReviewManager.get,
         InstallAttributionManager.get,
+        ContactInfoManager.get,
 
         // App managers.
         PreferencesManager.get,

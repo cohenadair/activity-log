@@ -70,8 +70,6 @@ Map<String, Map<String, String>> englishStrings = {
     "settingsPage_homeDateRangeDescription":
         "Select the date range for durations shown in the activity list on the Home screen.",
     "settingsPage_contactLabel": "Email Support",
-    "settingsPage_failedEmailMessage":
-        "Unable to send email. Please ensure this device has email functionality enabled.",
     "settingsPage_rateLabel": "Rate Activity Log",
     "settingsPage_iOS_errorRateMessage":
         "Unable to open App Store. Please make sure it is installed and enabled.",
@@ -136,21 +134,6 @@ Map<String, Map<String, String>> englishStrings = {
     "summary_defaultTitle": "Summary",
     "activityDropdown_allActivities": "All activities",
     "dateDurationFormat": "%s (%s)",
-    "feedbackPage_title": "Email Support",
-    "feedbackPage_send": "Send",
-    "feedbackPage_name": "Name",
-    "feedbackPage_email": "Email",
-    "feedbackPage_message": "Message",
-    "feedbackPage_required": "Required",
-    "feedbackPage_invalidEmail": "Invalid email format",
-    "feedbackPage_confirmation":
-        "Message successfully sent. Please allow 1-2 business days for a reply.",
-    "feedbackPage_requiredFields":
-        "Please fix all form errors before sending your feedback.",
-    "feedbackPage_connectionError":
-        "No internet connection. Please check your connection and try again.",
-    "feedbackPage_errorSending":
-        "Error sending feedback. Please try again later, or email %s directly.",
     "proPage_exportXlsx": "Save data to an Excel (XLSX) spreadsheet",
     "proPage_calendarView": "View sessions on a calendar",
     "proPage_archiveActivities": "Archive activities",

@@ -1,3 +1,4 @@
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'dart:async';
 
 import 'package:adair_flutter_lib/managers/manager.dart';
@@ -109,6 +110,7 @@ class PreferencesManager extends Manager {
 
     _userName = prefs.getString(_keyUserName);
     _userEmail = prefs.getString(_keyUserEmail);
+    await ContactInfoManager.get.migrate(name: _userName, email: _userEmail);
     _selectedReportId = prefs.getString(_keySelectedReportId);
   }
 
@@ -208,20 +210,6 @@ class PreferencesManager extends Manager {
       await prefs.remove(_keySelectedReportId);
     } else {
       await prefs.setString(_keySelectedReportId, id);
-    }
-  }
-
-  Future<void> setUserInfo(String name, String email) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    if (name != _userName) {
-      _userName = name;
-      await prefs.setString(_keyUserName, name);
-    }
-
-    if (email != _userEmail) {
-      _userEmail = email;
-      await prefs.setString(_keyUserEmail, email);
     }
   }
 }
