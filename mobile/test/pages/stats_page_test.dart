@@ -186,6 +186,24 @@ void main() {
     verify(managers.dataManager.getSummarizedActivity(any, any)).called(1);
   });
 
+  testWidgets("An added session doesn't refresh a single activity", (
+    tester,
+  ) async {
+    var activity = ActivityBuilder("Reading").build;
+    var session = SessionBuilder(activity.id).endNow().build;
+    when(
+      managers.dataManager.getSummarizedActivities(any),
+    ).thenAnswer((_) async => buildList(activity, [session]));
+
+    await pumpContext(tester, (_) => const StatsPage());
+    await tester.pumpAndSettle();
+
+    sessionController.add(SessionEvent(SessionEventType.added, session));
+    await tester.pumpAndSettle();
+
+    verifyNever(managers.dataManager.getSummarizedActivity(any, any));
+  });
+
   testWidgets(
     "A session event completing during a full refresh doesn't strand the "
     "refreshing indicator",

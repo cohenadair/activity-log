@@ -90,6 +90,9 @@ class LiveActivitiesManager extends Manager {
 
   Future<void> _onSessionEvent(SessionEvent event) async {
     switch (event.type) {
+      case SessionEventType.added:
+        // Only sessions that are started have a live activity.
+        return;
       case SessionEventType.started:
         return _onSessionStarted(event.session);
       case SessionEventType.updated:
