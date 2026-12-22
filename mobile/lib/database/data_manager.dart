@@ -44,9 +44,6 @@ class DataManager extends Manager {
 
   final _activitiesUpdated = VoidStreamController();
 
-  // TODO: This is over-complicated. Refactor to use _sessionController.
-  final Map<String, VoidStreamController> _sessionsUpdatedMap = {};
-
   /// Used for a more seamless transition between the launch screen and
   /// [Activity] list. This value will be `null` after the app has loaded.
   ///
@@ -106,12 +103,8 @@ class DataManager extends Manager {
 
   /// Events are added to this [Stream] when sessions for the given activity ID
   /// are updated.
-  Stream<void> getSessionsUpdatedStream(String activityId) {
-    if (!_sessionsUpdatedMap.containsKey(activityId)) {
-      _sessionsUpdatedMap[activityId] = VoidStreamController();
-    }
-    return _sessionsUpdatedMap[activityId]!.stream;
-  }
+  Stream<void> getSessionsUpdatedStream(String activityId) =>
+      sessionStream.where((event) => event.session.activityId == activityId);
 
   Future<List<Activity>> get activities async {
     String query = "SELECT * FROM activity ORDER BY name";
@@ -225,10 +218,13 @@ class DataManager extends Manager {
 
     if (notify) {
       _activitiesUpdated.notify();
-      for (var session in sessionList) {
-        if (_sessionsUpdatedMap.containsKey(session.activityId)) {
-          _sessionsUpdatedMap[session.activityId]!.notify();
-        }
+
+      // One event per activity is enough for listeners to reload its sessions.
+      final sessionByActivityId = {
+        for (final session in sessionList) session.activityId: session,
+      };
+      for (final session in sessionByActivityId.values) {
+        _sessionController.add(SessionEvent(.added, session));
       }
     }
   }
@@ -310,14 +306,13 @@ class DataManager extends Manager {
 
   void addSession(Session session) {
     _database.insert("session", session.toMap()).then((int value) {
-      _notifySessionsUpdated(session.activityId);
+      _notifySessionUpdated(.added, session);
     });
   }
 
   void updateSession(Session session) {
     _update("session", session, () {
-      _sessionController.add(SessionEvent(.updated, session));
-      _notifySessionsUpdated(session.activityId);
+      _notifySessionUpdated(.updated, session);
     });
   }
 
@@ -338,10 +333,7 @@ class DataManager extends Manager {
 
     await batch.commit();
 
-    // TODO: Should probably confirm the delete was successful before notifying
-    //  listeners.
-    _sessionController.add(SessionEvent(.deleted, session));
-    _notifySessionsUpdated(session.activityId);
+    _notifySessionUpdated(.deleted, session);
   }
 
   Future<List<Session>> getSessions(String activityId) async {
@@ -645,11 +637,12 @@ class DataManager extends Manager {
     return modelMap.values.toList();
   }
 
-  void _notifySessionsUpdated(String activityId) {
+  void _notifySessionUpdated(SessionEventType type, Session session) {
+    _sessionController.add(SessionEvent(type, session));
+
     // Technically, when a session is added, the Activity is updated, although
     // the Activity table in the DB isn't directly updated.
     _activitiesUpdated.notify();
-    _sessionsUpdatedMap[activityId]?.notify();
   }
 }
 
@@ -715,7 +708,14 @@ class SessionsBuilder extends StatelessWidget {
   }
 }
 
-enum SessionEventType { started, updated, ended, deleted }
+enum SessionEventType {
+  /// A session was saved by the user, or imported; it was never started.
+  added,
+  started,
+  updated,
+  ended,
+  deleted,
+}
 
 class SessionEvent {
   final SessionEventType type;

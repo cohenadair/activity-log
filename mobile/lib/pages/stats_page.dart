@@ -612,6 +612,11 @@ class StatsPageState extends State<StatsPage> {
   /// full refresh is already in flight via [_onActivitiesUpdated] in that
   /// case).
   Future<void> _onSessionUpdated(SessionEvent event) async {
+    if (event.type == SessionEventType.added) {
+      // Always handled by the full refresh in [_onActivitiesUpdated].
+      return;
+    }
+
     var currentList = _summarizedActivityList;
     if (currentList == null || currentList.dateRange != _effectiveDateRange) {
       return;

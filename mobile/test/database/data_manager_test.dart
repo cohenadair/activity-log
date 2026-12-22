@@ -726,6 +726,53 @@ void main() {
     await streamExpectation;
   });
 
+  test("addSession notifies the listeners of the session's activity", () async {
+    when(database.insert(any, any)).thenAnswer((_) => Future.value(1));
+
+    var otherEvents = 0;
+    final otherSub = DataManager.get
+        .getSessionsUpdatedStream("other-id")
+        .listen((_) => otherEvents++);
+    final streamExpectation = expectLater(
+      DataManager.get.getSessionsUpdatedStream("id"),
+      emits(predicate<SessionEvent>((e) => e.type == .added)),
+    );
+
+    DataManager.get.addSession(SessionBuilder("id").build);
+
+    await streamExpectation;
+    expect(otherEvents, 0);
+    await otherSub.cancel();
+  });
+
+  test("addSessions notifies listeners once per activity", () async {
+    final activityIds = <String>[];
+    final sub = DataManager.get.sessionStream.listen(
+      (e) => activityIds.add(e.session.activityId),
+    );
+
+    await DataManager.get.addSessions([
+      SessionBuilder("id-1").build,
+      SessionBuilder("id-1").build,
+      SessionBuilder("id-2").build,
+    ], notify: true);
+    await pumpEventQueue();
+
+    expect(activityIds, ["id-1", "id-2"]);
+    await sub.cancel();
+  });
+
+  test("addSessions does not notify listeners by default", () async {
+    var events = 0;
+    final sub = DataManager.get.sessionStream.listen((_) => events++);
+
+    await DataManager.get.addSessions([SessionBuilder("id").build]);
+    await pumpEventQueue();
+
+    expect(events, 0);
+    await sub.cancel();
+  });
+
   test("getSession returns null if database map is null", () async {
     when(database.rawQuery(any, any)).thenAnswer((_) => Future.value([]));
     expect(await DataManager.get.getSession("id"), isNull);
