@@ -8,7 +8,7 @@ import 'stubbed_managers.dart';
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    await StubbedManagers.create();
+    StubbedManagers.create();
     PreferencesManager.reset();
     await PreferencesManager.get.init();
   });

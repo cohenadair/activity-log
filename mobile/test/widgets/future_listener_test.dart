@@ -8,8 +8,8 @@ import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
 import '../stubbed_managers.dart';
 
 void main() {
-  setUp(() async {
-    await StubbedManagers.create();
+  setUp(() {
+    StubbedManagers.create();
   });
 
   testWidgets("Stream error does not propagate to widget tree", (tester) async {

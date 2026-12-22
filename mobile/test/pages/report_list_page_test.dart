@@ -20,8 +20,8 @@ void main() {
     dateRange: dateRange,
   )..id = id).build;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
   });
 
   Future<void> pumpPage(

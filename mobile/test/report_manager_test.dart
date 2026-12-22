@@ -20,7 +20,7 @@ void main() {
   };
 
   setUp(() async {
-    await StubbedManagers.create();
+    StubbedManagers.create();
 
     database = MockDatabase();
 

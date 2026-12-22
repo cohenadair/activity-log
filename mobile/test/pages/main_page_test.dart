@@ -18,8 +18,8 @@ void main() {
   late StubbedManagers managers;
   late StreamController<SessionEvent> sessionController;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     sessionController = StreamController<SessionEvent>.broadcast();
 
     when(

@@ -22,8 +22,8 @@ void main() {
 
   late MockLiveActivities liveActivities;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.dataManager.sessionStream,

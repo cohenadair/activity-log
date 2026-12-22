@@ -19,7 +19,7 @@ void main() {
   late MockDatabase database;
 
   setUp(() async {
-    managers = await StubbedManagers.create();
+    managers = StubbedManagers.create();
 
     final batch = MockBatch();
     when(batch.commit()).thenAnswer((_) => Future.value([]));

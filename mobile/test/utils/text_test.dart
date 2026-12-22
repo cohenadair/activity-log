@@ -10,8 +10,8 @@ import '../stubbed_managers.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
     managers.lib.stubCurrentTime(DateTime(2019, 1, 15, 10, 5, 0));
   });
 

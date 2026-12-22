@@ -20,8 +20,8 @@ import '../stubbed_managers.dart';
 void main() {
   late StubbedManagers managers;
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(managers.appConfig.proLogo).thenReturn("assets/app.svg");
     when(managers.appConfig.appName).thenReturn("Activity Log");

@@ -15,8 +15,8 @@ void main() {
   // canonical form (macOS: /var/... is a symlink to /private/var/...).
   final tempPath = Directory.systemTemp.resolveSymbolicLinksSync();
 
-  setUp(() async {
-    managers = await StubbedManagers.create();
+  setUp(() {
+    managers = StubbedManagers.create();
 
     when(
       managers.lib.pathProviderWrapper.temporaryPath,
