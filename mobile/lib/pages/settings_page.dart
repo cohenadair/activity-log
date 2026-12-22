@@ -13,6 +13,7 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/widget.dart';
 import 'package:adair_flutter_lib/widgets/app_version.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:adair_flutter_lib/wrappers/file_picker_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:file_picker/file_picker.dart';
@@ -342,10 +343,18 @@ class SettingsPageState extends State<SettingsPage> {
   void _startImport() async {
     FilePickerResult? result;
     try {
-      // TODO: Crashes on old Android devices when picking from downloads folder.
-      result = await FilePicker.platform.pickFiles(allowMultiple: false);
+      result = await FilePickerWrapper.get.pickFiles();
     } catch (e) {
-      _log.e(e.toString());
+      // Some old Android devices fail to pick from the downloads folder.
+      _log.e(e, reason: "Failed to pick a file to import");
+
+      if (mounted) {
+        showErrorDialog(
+          context: context,
+          description: Text(Strings.of(context).settingsPageImportFailed),
+        );
+      }
+      return;
     }
 
     if (result == null || result.files.isEmpty) {
