@@ -2,7 +2,6 @@ import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../i18n/strings.dart';
-import '../utils/duration.dart';
 import 'list_item.dart';
 import 'summary.dart';
 
@@ -22,7 +21,7 @@ class AverageDurations {
 
 class AverageDurationsListItem extends StatelessWidget {
   final ScrollController? scrollController;
-  final AppDurationUnit largestDurationUnit;
+  final DurationUnit largestDurationUnit;
   final AverageDurations averageDurations;
 
   const AverageDurationsListItem({
@@ -45,7 +44,7 @@ class AverageDurationsListItem extends StatelessWidget {
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.overall],
-                largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                largestDurationUnit: largestDurationUnit,
               ),
             ),
             SummaryItem(
@@ -53,7 +52,7 @@ class AverageDurationsListItem extends StatelessWidget {
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.perDay],
-                largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                largestDurationUnit: largestDurationUnit,
               ),
             ),
             SummaryItem(
@@ -61,7 +60,7 @@ class AverageDurationsListItem extends StatelessWidget {
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.perWeek],
-                largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                largestDurationUnit: largestDurationUnit,
               ),
             ),
             SummaryItem(
@@ -69,7 +68,7 @@ class AverageDurationsListItem extends StatelessWidget {
               value: formatDurations(
                 context: context,
                 durations: [averageDurations.perMonth],
-                largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+                largestDurationUnit: largestDurationUnit,
               ),
             ),
           ],

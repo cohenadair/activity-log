@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +12,6 @@ import 'package:mobile/model/session.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 import 'package:mobile/pages/stats_page.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mobile/widgets/activities_bar_chart.dart';
 import 'package:mobile/widgets/activity_picker.dart';
 import 'package:mobile/widgets/activity_summary.dart';
@@ -49,7 +49,7 @@ void main() {
     when(managers.preferencesManager.statsSelectedActivityIds).thenReturn([]);
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.hours);
+    ).thenReturn(DurationUnit.hours);
     when(managers.preferencesManager.statsShowsCalendar).thenReturn(true);
 
     // Pro, so the calendar tab (rather than the chart) is the active tab in

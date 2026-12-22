@@ -10,7 +10,6 @@ import 'package:mobile/preferences_manager.dart';
 import 'package:mobile/widgets/text.dart';
 
 import '../utils/chart_utils.dart';
-import '../utils/duration.dart';
 
 class SessionsLineChart extends StatefulWidget {
   final List<Session> sessions;
@@ -46,7 +45,7 @@ class SessionsLineChartState extends State<SessionsLineChart> {
           SafeArea(
             bottom: false,
             child: LargestDurationBuilder(
-              builder: (BuildContext context, AppDurationUnit unit) => Column(
+              builder: (BuildContext context, DurationUnit unit) => Column(
                 children: <Widget>[
                   _buildLineChart(unit),
                   _buildSessionSummary(context),
@@ -80,7 +79,7 @@ class SessionsLineChartState extends State<SessionsLineChart> {
     );
   }
 
-  Widget _buildLineChart(AppDurationUnit longestDurationUnit) {
+  Widget _buildLineChart(DurationUnit longestDurationUnit) {
     return Container(
       height: _height,
       padding: insetsLeftDefault,
@@ -156,7 +155,7 @@ class SessionsLineChartState extends State<SessionsLineChart> {
 class _DurationAxisFormatter extends f_charts.SimpleTickFormatterBase<num>
     implements f_charts.NumericTickFormatterSpec {
   final BuildContext context;
-  final AppDurationUnit largestDurationUnit;
+  final DurationUnit largestDurationUnit;
 
   _DurationAxisFormatter(this.context, this.largestDurationUnit);
 
@@ -167,7 +166,7 @@ class _DurationAxisFormatter extends f_charts.SimpleTickFormatterBase<num>
       durations: [Duration(milliseconds: value.toInt())],
       includesDays: false,
       includesSeconds: false,
-      largestDurationUnit: toLibDurationUnit(largestDurationUnit),
+      largestDurationUnit: largestDurationUnit,
     );
   }
 

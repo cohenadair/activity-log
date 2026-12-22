@@ -1,8 +1,9 @@
-import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'dart:async';
 
+import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
 import 'package:adair_flutter_lib/managers/manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/utils/void_stream_controller.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,7 +50,7 @@ class PreferencesManager extends Manager {
   Stream<void> get homeDateRangeStream => _homeDateRangeUpdated.stream;
 
   late ActivitySortOption _activitySortOption;
-  late AppDurationUnit _largestDurationUnit;
+  late DurationUnit _largestDurationUnit;
   late DateRange _homeDateRange;
 
   late List<String> _statsSelectedActivityIds;
@@ -62,8 +63,8 @@ class PreferencesManager extends Manager {
   ActivitySortOption get activitySortOption => _activitySortOption;
 
   /// The largest unit used to display [Duration] objects. This value will never
-  /// be `null`. Defaults to [AppDurationUnit.days].
-  AppDurationUnit get largestDurationUnit => _largestDurationUnit;
+  /// be `null`. Defaults to [DurationUnit.days].
+  DurationUnit get largestDurationUnit => _largestDurationUnit;
 
   /// The date range used to display the total [Duration] of an [Activity] on
   /// the home page. This value will never be `null`. Defaults to all dates.
@@ -93,7 +94,10 @@ class PreferencesManager extends Manager {
         ActivitySortOption.values[prefs.getInt(_keyActivitySortOption) ??
             ActivitySortOption.alphabetical.index];
     _largestDurationUnit =
-        AppDurationUnit.values[prefs.getInt(_keyLargestDurationUnit) ?? 0];
+        DurationUnits.fromPreferenceValue(
+          prefs.getInt(_keyLargestDurationUnit),
+        ) ??
+        DurationUnit.days;
     _homeDateRange = DateRanges.fromPreference(
       prefs.getString(_keyHomeDateRange),
     );
@@ -130,7 +134,7 @@ class PreferencesManager extends Manager {
     _activitySortOptionUpdated.notify();
   }
 
-  Future<void> setLargestDurationUnit(AppDurationUnit unit) async {
+  Future<void> setLargestDurationUnit(DurationUnit unit) async {
     if (_largestDurationUnit == unit) {
       return;
     }
@@ -140,7 +144,7 @@ class PreferencesManager extends Manager {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setInt(
       _keyLargestDurationUnit,
-      AppDurationUnit.values.indexOf(_largestDurationUnit),
+      _largestDurationUnit.preferenceValue,
     );
 
     _largestDurationUnitUpdated.notify();
@@ -214,7 +218,7 @@ class PreferencesManager extends Manager {
   }
 }
 
-class LargestDurationBuilder extends _SimpleStreamBuilder<AppDurationUnit> {
+class LargestDurationBuilder extends _SimpleStreamBuilder<DurationUnit> {
   LargestDurationBuilder({required super.builder})
     : super(
         stream: PreferencesManager.get.largestDurationUnitStream,

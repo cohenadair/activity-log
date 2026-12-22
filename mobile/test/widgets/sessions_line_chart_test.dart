@@ -1,8 +1,8 @@
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:community_charts_flutter/community_charts_flutter.dart'
     as f_charts;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/model/session.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mobile/widgets/sessions_line_chart.dart';
 import 'package:mobile/widgets/text.dart';
 import 'package:mockito/mockito.dart';
@@ -20,7 +20,7 @@ void main() {
 
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.hours);
+    ).thenReturn(DurationUnit.hours);
 
     session =
         (SessionBuilder("activity_id")

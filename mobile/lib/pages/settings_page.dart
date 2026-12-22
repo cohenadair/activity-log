@@ -32,8 +32,6 @@ import 'package:mobile/widgets/widget.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../utils/duration.dart';
-
 class SettingsPage extends StatefulWidget {
   const SettingsPage();
 
@@ -111,8 +109,8 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildLargestDurationPicker() {
     return LargestDurationBuilder(
-      builder: (BuildContext context, AppDurationUnit durationUnit) {
-        return ListPicker<AppDurationUnit>(
+      builder: (BuildContext context, DurationUnit durationUnit) {
+        return ListPicker<DurationUnit>(
           pageTitle: Strings.of(context).settingsPageLargestDurationLabel,
           initialValues: {durationUnit},
           showsValueOnTrailing: true,
@@ -122,22 +120,20 @@ class SettingsPageState extends State<SettingsPage> {
           titleBuilder: (_) =>
               Text(Strings.of(context).settingsPageLargestDurationLabel),
           items: [
-            ListPickerItem<AppDurationUnit>(
+            ListPickerItem<DurationUnit>(
               title: Strings.of(context).settingsPageLargestDurationDays,
-              subtitle: _getLargestDurationUnitSubtitle(AppDurationUnit.days),
-              value: AppDurationUnit.days,
+              subtitle: _getLargestDurationUnitSubtitle(DurationUnit.days),
+              value: DurationUnit.days,
             ),
-            ListPickerItem<AppDurationUnit>(
+            ListPickerItem<DurationUnit>(
               title: Strings.of(context).settingsPageLargestDurationHours,
-              subtitle: _getLargestDurationUnitSubtitle(AppDurationUnit.hours),
-              value: AppDurationUnit.hours,
+              subtitle: _getLargestDurationUnitSubtitle(DurationUnit.hours),
+              value: DurationUnit.hours,
             ),
-            ListPickerItem<AppDurationUnit>(
+            ListPickerItem<DurationUnit>(
               title: Strings.of(context).settingsPageLargestDurationMinutes,
-              subtitle: _getLargestDurationUnitSubtitle(
-                AppDurationUnit.minutes,
-              ),
-              value: AppDurationUnit.minutes,
+              subtitle: _getLargestDurationUnitSubtitle(DurationUnit.minutes),
+              value: DurationUnit.minutes,
             ),
           ],
         );
@@ -145,9 +141,9 @@ class SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  String _getLargestDurationUnitSubtitle(AppDurationUnit unit) {
+  String _getLargestDurationUnitSubtitle(DurationUnit unit) {
     return formatDurations(
-      largestDurationUnit: toLibDurationUnit(unit),
+      largestDurationUnit: unit,
       context: context,
       durations: [const Duration(days: 3, hours: 15, minutes: 30, seconds: 55)],
     );

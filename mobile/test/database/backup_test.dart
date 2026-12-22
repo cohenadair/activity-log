@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/database/backup.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
-import 'package:mobile/utils/duration.dart';
 import 'package:mockito/mockito.dart';
 
 import '../stubbed_managers.dart';
@@ -22,7 +22,7 @@ void main() {
 
     when(
       managers.preferencesManager.largestDurationUnit,
-    ).thenReturn(AppDurationUnit.days);
+    ).thenReturn(DurationUnit.days);
     when(
       managers.preferencesManager.homeDateRange,
     ).thenReturn(DateRange(period: DateRange_Period.last7Days));
@@ -238,6 +238,17 @@ void main() {
     );
   });
 
+  test("Preferences ignore an unknown duration unit", () async {
+    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
+
+    String json =
+        '{"activities":[],"sessions":[],"preferences":{"largest_duration_unit":3}}';
+    await import(json: json);
+    verifyNever(
+      managers.preferencesManager.setLargestDurationUnit(argThat(anything)),
+    );
+  });
+
   test("Preferences are correctly set", () async {
     when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
 
@@ -251,7 +262,7 @@ void main() {
     );
     verify(
       managers.preferencesManager.setLargestDurationUnit(
-        argThat(equals(AppDurationUnit.days)),
+        argThat(equals(DurationUnit.days)),
       ),
     );
   });
@@ -300,7 +311,7 @@ void main() {
     );
     verify(
       managers.preferencesManager.setLargestDurationUnit(
-        argThat(equals(AppDurationUnit.hours)),
+        argThat(equals(DurationUnit.hours)),
       ),
     );
   });
