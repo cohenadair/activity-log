@@ -205,17 +205,6 @@ class ActivityLogLocalizationsEn extends ActivityLogLocalizations {
   String get settingsPageContactLabel => 'Email Support';
 
   @override
-  String get settingsPageRateLabel => 'Rate Activity Log';
-
-  @override
-  String get settingsPageIosErrorRateMessage =>
-      'Unable to open App Store. Please make sure it is installed and enabled.';
-
-  @override
-  String get settingsPageAndroidErrorRateMessage =>
-      'Unable to open Google Play. Please make sure it is installed and enabled';
-
-  @override
   String get settingsPageExportXlsxLabel => 'Excel Spreadsheet';
 
   @override

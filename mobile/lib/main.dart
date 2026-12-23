@@ -41,6 +41,7 @@ class ActivityLogState extends State<ActivityLog> {
       companyName: "Cohen Adair",
       landingLogo: "assets/app.svg",
       proLogo: "assets/app.svg",
+      appStoreId: "1458926666",
       colorAppTheme: Colors.green,
     );
 

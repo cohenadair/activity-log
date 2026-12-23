@@ -451,24 +451,6 @@ abstract class ActivityLogLocalizations {
   /// **'Email Support'**
   String get settingsPageContactLabel;
 
-  /// No description provided for @settingsPageRateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate Activity Log'**
-  String get settingsPageRateLabel;
-
-  /// No description provided for @settingsPageIosErrorRateMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to open App Store. Please make sure it is installed and enabled.'**
-  String get settingsPageIosErrorRateMessage;
-
-  /// No description provided for @settingsPageAndroidErrorRateMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to open Google Play. Please make sure it is installed and enabled'**
-  String get settingsPageAndroidErrorRateMessage;
-
   /// No description provided for @settingsPageExportXlsxLabel.
   ///
   /// In en, this message translates to:

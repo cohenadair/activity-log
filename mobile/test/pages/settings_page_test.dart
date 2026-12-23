@@ -1,12 +1,10 @@
 import 'dart:io';
 
-import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/pages/pro_page.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
 import 'package:mobile/pages/feedback_page.dart';
 import 'package:mobile/pages/settings_page.dart';
@@ -109,76 +107,21 @@ void main() {
     expect(find.byType(ActivityLogProPage), findsNothing);
   });
 
-  testWidgets("Rate launches the Play Store on Android", (tester) async {
-    managers.lib.stubAndroidDeviceInfo();
+  testWidgets("Rate opens the store listing", (tester) async {
     when(
-      managers.lib.urlLauncherWrapper.canLaunch(any),
-    ).thenAnswer((_) async => true);
-    when(
-      managers.lib.urlLauncherWrapper.launch(any),
-    ).thenAnswer((_) async => true);
+      managers.lib.inAppReviewWrapper.openStoreListing(
+        appStoreId: anyNamed("appStoreId"),
+      ),
+    ).thenAnswer((_) => Future.value());
 
     await pumpContext(tester, (_) => SettingsPage());
     await scrollToAndTap(tester, "Rate Activity Log");
 
     verify(
-      managers.lib.urlLauncherWrapper.launch(
-        "market://details?id=com.cohenadair.activitylog",
+      managers.lib.inAppReviewWrapper.openStoreListing(
+        appStoreId: anyNamed("appStoreId"),
       ),
     ).called(1);
-  });
-
-  testWidgets("Rate launches the App Store on iOS", (tester) async {
-    managers.lib.stubIosDeviceInfo();
-    when(
-      managers.lib.urlLauncherWrapper.canLaunch(any),
-    ).thenAnswer((_) async => true);
-    when(
-      managers.lib.urlLauncherWrapper.launch(any),
-    ).thenAnswer((_) async => true);
-
-    await pumpContext(tester, (_) => SettingsPage());
-    await scrollToAndTap(tester, "Rate Activity Log");
-
-    verify(
-      managers.lib.urlLauncherWrapper.launch(
-        "itms-apps://itunes.apple.com/app/id1458926666?action=write-review",
-      ),
-    ).called(1);
-  });
-
-  testWidgets("Rate shows Android error when store can't launch", (
-    tester,
-  ) async {
-    managers.lib.stubAndroidDeviceInfo();
-    when(
-      managers.lib.urlLauncherWrapper.canLaunch(any),
-    ).thenAnswer((_) async => false);
-
-    await pumpContext(tester, (_) => SettingsPage());
-    await scrollToAndTap(tester, "Rate Activity Log");
-
-    expect(
-      find.text(L10n.get.app.settingsPageAndroidErrorRateMessage),
-      findsOneWidget,
-    );
-    verifyNever(managers.lib.urlLauncherWrapper.launch(any));
-  });
-
-  testWidgets("Rate shows iOS error when store can't launch", (tester) async {
-    managers.lib.stubIosDeviceInfo();
-    when(
-      managers.lib.urlLauncherWrapper.canLaunch(any),
-    ).thenAnswer((_) async => false);
-
-    await pumpContext(tester, (_) => SettingsPage());
-    await scrollToAndTap(tester, "Rate Activity Log");
-
-    expect(
-      find.text(L10n.get.app.settingsPageIosErrorRateMessage),
-      findsOneWidget,
-    );
-    verifyNever(managers.lib.urlLauncherWrapper.launch(any));
   });
 
   testWidgets("Privacy Policy launches in an external app", (tester) async {

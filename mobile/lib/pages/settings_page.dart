@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/subscription_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
@@ -11,13 +12,13 @@ import 'package:adair_flutter_lib/utils/dialog.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/utils/store.dart';
 import 'package:adair_flutter_lib/utils/widget.dart';
 import 'package:adair_flutter_lib/widgets/app_version.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
 import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/wrappers/file_picker_wrapper.dart';
-import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,9 +42,6 @@ class SettingsPage extends StatefulWidget {
 }
 
 class SettingsPageState extends State<SettingsPage> {
-  static const _rateAppStoreUrl =
-      "itms-apps://itunes.apple.com/app/id1458926666?action=write-review";
-  static const _playStoreUrl = "market://details?id=com.cohenadair.activitylog";
   static const _privacyUrl = "https://activitylog.ca/privacy-policy.html";
   static const _log = Log("SettingsPage");
 
@@ -214,25 +212,8 @@ class SettingsPageState extends State<SettingsPage> {
 
   Widget _buildRate() {
     return ListItem(
-      title: Text(L10n.get.app.settingsPageRateLabel),
-      onTap: () async {
-        String url;
-        String errorMessage;
-
-        if (IoWrapper.get.isAndroid) {
-          url = _playStoreUrl;
-          errorMessage = L10n.get.app.settingsPageAndroidErrorRateMessage;
-        } else {
-          url = _rateAppStoreUrl;
-          errorMessage = L10n.get.app.settingsPageIosErrorRateMessage;
-        }
-
-        if (await UrlLauncherWrapper.get.canLaunch(url)) {
-          await UrlLauncherWrapper.get.launch(url);
-        } else if (mounted) {
-          showErrorDialog(context: context, description: Text(errorMessage));
-        }
-      },
+      title: Text(L10n.get.lib.rateApp(AdairFlutterLibAppConfig.get.appName)),
+      onTap: () => openStoreListing(context),
     );
   }
 
