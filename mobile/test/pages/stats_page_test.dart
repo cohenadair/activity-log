@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
@@ -7,6 +8,7 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/data_manager.dart';
+import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/model/summarized_activity.dart';
@@ -17,7 +19,6 @@ import 'package:mobile/widgets/activity_picker.dart';
 import 'package:mobile/widgets/activity_summary.dart';
 import 'package:mobile/widgets/stats_calendar.dart';
 import 'package:mobile/widgets/stats_date_range_picker.dart';
-import 'package:mobile/widgets/text.dart';
 import 'package:mockito/mockito.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
@@ -533,7 +534,7 @@ void main() {
     await pumpContext(tester, (_) => const StatsPage());
     await tester.pumpAndSettle();
 
-    expect(find.byType(ErrorText), findsOneWidget);
+    expect(find.text(L10n.get.app.statsPageNoDataMessage), findsOneWidget);
   });
 
   testWidgets(

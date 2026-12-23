@@ -1,5 +1,6 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/string.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
@@ -13,7 +14,6 @@ import 'package:mobile/pages/sessions_page.dart';
 import 'package:mobile/widgets/edit_page.dart';
 import 'package:mobile/widgets/future_listener.dart';
 import 'package:mobile/widgets/session_list_tile.dart';
-import 'package:mobile/widgets/text.dart';
 
 import '../database/data_manager.dart';
 
@@ -164,7 +164,10 @@ class EditActivityPageState extends State<EditActivityPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          HeadingText(L10n.get.app.editActivityPageRecentSessions),
+          Text(
+            L10n.get.app.editActivityPageRecentSessions,
+            style: context.styleListHeading,
+          ),
           IconButton(
             icon: const Icon(Icons.add),
             padding: insetsZero,

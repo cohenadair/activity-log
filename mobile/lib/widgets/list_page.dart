@@ -1,7 +1,7 @@
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/widgets/my_page.dart' as p;
-import 'package:mobile/widgets/widget.dart';
 
 /// A generic page for listing a given type, T, with the ability to navigate
 /// to an "edit" page.

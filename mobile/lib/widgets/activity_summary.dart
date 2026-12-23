@@ -2,6 +2,7 @@ import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/summarized_activity.dart';
@@ -10,7 +11,6 @@ import 'package:mobile/widgets/average_durations_list_item.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/sessions_line_chart.dart';
 import 'package:mobile/widgets/summary.dart';
-import 'package:mobile/widgets/widget.dart';
 
 /// A widget displays statistical information about a single [Activity].
 class ActivitySummary extends StatelessWidget {

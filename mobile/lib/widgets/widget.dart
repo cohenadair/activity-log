@@ -4,14 +4,6 @@ import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:material_ui/material_ui.dart';
 
-// TODO: Replace with lib version.
-class MinDivider extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return const Divider(height: 1);
-  }
-}
-
 /// A wrapper for an [AnimatedOpacity] widget.
 class FadeIn<T> extends StatefulWidget {
   final Widget Function(T) childBuilder;
@@ -90,14 +82,5 @@ class EmptyPageHelp extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class RightChevronIcon extends StatelessWidget {
-  const RightChevronIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Icon(Icons.chevron_right, color: Colors.grey);
   }
 }

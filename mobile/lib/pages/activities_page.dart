@@ -3,6 +3,7 @@ import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/page.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/data_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
@@ -11,7 +12,6 @@ import 'package:mobile/pages/edit_activity_page.dart';
 import 'package:mobile/preferences_manager.dart';
 import 'package:mobile/widgets/activity_list_tile.dart';
 import 'package:mobile/widgets/my_page.dart';
-import 'package:mobile/widgets/text.dart';
 import 'package:mobile/widgets/widget.dart';
 
 class ActivitiesPage extends StatefulWidget {
@@ -90,7 +90,10 @@ class ActivitiesPageState extends State<ActivitiesPage> {
       itemBuilder: (context) => <PopupMenuEntry<ActivitySortOption>>[
         PopupMenuItem<ActivitySortOption>(
           enabled: false,
-          child: HeadingText(strings.activitiesPageSortBy),
+          child: Text(
+            strings.activitiesPageSortBy,
+            style: context.styleListHeading,
+          ),
         ),
         menuItem(.totalTime, strings.activitiesPageSortTotalTime),
         menuItem(
@@ -162,7 +165,7 @@ class ActivitiesPageState extends State<ActivitiesPage> {
     return [
       Padding(
         padding: insetsDefault,
-        child: HeadingText(L10n.get.app.archived),
+        child: Text(L10n.get.app.archived, style: context.styleListHeading),
       ),
       ..._buildTilesWithDividers(archived),
     ];

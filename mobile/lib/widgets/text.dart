@@ -1,9 +1,7 @@
-import 'package:adair_flutter_lib/adair_flutter_lib_app_config.dart';
 import 'package:adair_flutter_lib/l10n/gen/adair_flutter_lib_localizations.dart';
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/res/anim.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
-import 'package:adair_flutter_lib/res/style.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
@@ -81,58 +79,12 @@ class AnimatedErrorTextState extends State<AnimatedErrorText>
       opacity: _controller,
       child: SlideTransition(
         position: _animationOffset,
-        child: Padding(padding: widget.padding, child: ErrorText(widget.text!)),
+        child: Padding(
+          padding: widget.padding,
+          child: Text(widget.text!, style: context.styleError),
+        ),
       ),
     );
-  }
-}
-
-class ErrorText extends StatelessWidget {
-  final String text;
-
-  const ErrorText(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(text, style: styleError(context));
-  }
-}
-
-class WarningText extends StatelessWidget {
-  final String text;
-
-  const WarningText(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(text, style: const TextStyle(color: Colors.orange));
-  }
-}
-
-class HeadingText extends StatelessWidget {
-  final String _text;
-
-  const HeadingText(this._text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      _text,
-      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-        color: AdairFlutterLibAppConfig.get.colorAppTheme,
-      ),
-    );
-  }
-}
-
-class LargeHeadingText extends StatelessWidget {
-  final String _text;
-
-  const LargeHeadingText(this._text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(_text, style: const TextStyle(fontSize: 18));
   }
 }
 

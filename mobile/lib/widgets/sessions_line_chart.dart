@@ -39,7 +39,10 @@ class SessionsLineChartState extends State<SessionsLineChart> {
         children: <Widget>[
           Padding(
             padding: insetsBottomSmall,
-            child: LargeHeadingText(L10n.get.app.activitySummarySessionTitle),
+            child: Text(
+              L10n.get.app.activitySummarySessionTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
           ),
           SafeArea(
             bottom: false,

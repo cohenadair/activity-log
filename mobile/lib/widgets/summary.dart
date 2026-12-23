@@ -26,7 +26,10 @@ class Summary extends StatelessWidget {
               ? const SizedBox()
               : Padding(
                   padding: insetsBottomDefault,
-                  child: LargeHeadingText(title),
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                 ),
           ..._buildItems(context),
         ],

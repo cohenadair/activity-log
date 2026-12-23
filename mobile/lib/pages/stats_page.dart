@@ -11,6 +11,7 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/snack_bar.dart';
 import 'package:adair_flutter_lib/widgets/app_bar_dropdown.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
@@ -31,7 +32,6 @@ import 'package:mobile/widgets/my_page.dart';
 import 'package:mobile/widgets/stats_calendar.dart';
 import 'package:mobile/widgets/stats_date_range_picker.dart';
 import 'package:mobile/widgets/summary.dart';
-import 'package:mobile/widgets/text.dart';
 import 'package:mobile/widgets/widget.dart';
 
 import '../database/data_manager.dart';
@@ -287,7 +287,10 @@ class StatsPageState extends State<StatsPage> {
     if (data.activities.isEmpty) {
       return Padding(
         padding: insetsDefault,
-        child: ErrorText(L10n.get.app.statsPageNoDataMessage),
+        child: Text(
+          L10n.get.app.statsPageNoDataMessage,
+          style: context.styleError,
+        ),
       );
     }
 

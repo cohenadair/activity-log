@@ -14,6 +14,8 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/utils/widget.dart';
 import 'package:adair_flutter_lib/widgets/app_version.dart';
 import 'package:adair_flutter_lib/widgets/loading.dart';
+import 'package:adair_flutter_lib/widgets/min_divider.dart';
+import 'package:adair_flutter_lib/widgets/right_chevron_icon.dart';
 import 'package:adair_flutter_lib/wrappers/file_picker_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/io_wrapper.dart';
 import 'package:adair_flutter_lib/wrappers/url_launcher_wrapper.dart';
@@ -28,8 +30,6 @@ import 'package:mobile/preferences_manager.dart';
 import 'package:mobile/widgets/list_item.dart';
 import 'package:mobile/widgets/list_picker.dart';
 import 'package:mobile/widgets/my_page.dart';
-import 'package:mobile/widgets/text.dart';
-import 'package:mobile/widgets/widget.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -97,7 +97,7 @@ class SettingsPageState extends State<SettingsPage> {
         left: paddingDefault,
         right: paddingDefault,
       ),
-      child: SafeArea(child: HeadingText(title)),
+      child: SafeArea(child: Text(title, style: context.styleListHeading)),
     );
   }
 
@@ -207,7 +207,7 @@ class SettingsPageState extends State<SettingsPage> {
   Widget _buildContact() {
     return ListItem(
       title: Text(L10n.get.app.settingsPageContactLabel),
-      trailing: const RightChevronIcon(),
+      trailing: RightChevronIcon(),
       onTap: () => push(context, FeedbackPage()),
     );
   }

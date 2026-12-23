@@ -9,7 +9,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/preferences_manager.dart';
-import 'package:mobile/widgets/text.dart';
 import 'package:quiver/strings.dart';
 
 import '../utils/chart_utils.dart';
@@ -167,7 +166,10 @@ class _ActivitiesBarChartState extends State<_ActivitiesBarChart> {
         children: <Widget>[
           isEmpty(widget.title)
               ? const SizedBox()
-              : LargeHeadingText(widget.title),
+              : Text(
+                  widget.title,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
           SizedBox(
             height: widget.activities.length == 1
                 ? chartBarHeightSingle

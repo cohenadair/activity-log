@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/l10n/l10n.dart';
 import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/res/dimen.dart';
+import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
 import 'package:intl/intl.dart';
@@ -137,7 +138,10 @@ class EditSessionPageState extends State<EditSessionPage> {
                   },
                 ),
                 helper: _isEditingInProgress
-                    ? WarningText(L10n.get.app.editSessionPageInProgress)
+                    ? Text(
+                        L10n.get.app.editSessionPageInProgress,
+                        style: context.styleWarning,
+                      )
                     : null,
               ),
             ),
