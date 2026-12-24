@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:adair_flutter_lib/managers/time_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
+import 'package:adair_flutter_lib/utils/custom_date_range.dart';
 import 'package:adair_flutter_lib/utils/date_range.dart';
-import 'package:fixnum/fixnum.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/widgets/list_picker.dart';
 
@@ -104,40 +103,15 @@ class StatsDateRangePickerState extends State<StatsDateRangePicker> {
   }
 
   Future<DateRange?> _onTapCustom(BuildContext context) async {
-    var pickedRange = await showDateRangePicker(
-      context: context,
-      initialDateRange: DateTimeRange(
-        start: _customDateRange.startDate,
-        end: _customDateRange.endDate,
-      ),
-      firstDate: TimeManager.get.dateTime(0),
-      lastDate: TimeManager.get.now(),
+    var dateRange = await showCustomDateRangePicker(
+      context,
+      initialValue: _customDateRange,
     );
-
-    if (pickedRange == null) {
+    if (dateRange == null) {
       return null;
     }
 
-    // showDateRangePicker returns dates at midnight, so include up to the
-    // last millisecond of the picked end day, so the entire day is included
-    // in the range while still displaying the date the user picked.
-    var endDate = TimeManager.get.dateTimeToTz(
-      pickedRange.end
-          .add(const Duration(days: 1))
-          .subtract(const Duration(milliseconds: 1)),
-    );
-
-    var dateRange = DateRange(
-      period: DateRange_Period.custom,
-      startTimestamp: Int64(
-        TimeManager.get.dateTimeToTz(pickedRange.start).millisecondsSinceEpoch,
-      ),
-      endTimestamp: Int64(endDate.millisecondsSinceEpoch),
-    );
-
-    // Reset StatsDateRange.custom properties to return the picked DateRange.
-    setState(() => _customDateRange = dateRange.deepCopy());
-
+    setState(() => _customDateRange = dateRange);
     return _customDateRange;
   }
 }

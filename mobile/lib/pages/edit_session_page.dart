@@ -4,12 +4,13 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/widgets/checkbox_input.dart';
+import 'package:adair_flutter_lib/widgets/date_time_picker.dart';
+import 'package:adair_flutter_lib/widgets/input_controller.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/session.dart';
-import 'package:mobile/widgets/date_time_picker.dart';
 import 'package:mobile/widgets/edit_page.dart';
 import 'package:mobile/widgets/text.dart';
 import 'package:timezone/timezone.dart';
@@ -39,34 +40,33 @@ class EditSessionPageState extends State<EditSessionPage> {
 
   bool get _isEditingInProgress => _isEditing && _editingSession!.inProgress;
 
-  late TZDateTime _startDate;
-  late TimeOfDay _startTime;
-  late TZDateTime _endDate;
-  late TimeOfDay _endTime;
+  /// The start and end when the page was opened, accurate to the millisecond.
+  late final TZDateTime _initialStart;
+  late final TZDateTime _initialEnd;
+
+  late final DateTimeInputController _startController;
+  late final DateTimeInputController _endController;
   late bool _isBanked;
 
   String? _formValidationValue;
 
   @override
   void initState() {
-    if (_isEditing) {
-      _startDate = _editingSession!.startDateTime;
-      _endDate = _isEditingInProgress
-          ? _startDate
-          : _editingSession!.endDateTime!;
-      _isBanked = _editingSession!.isBanked;
-    } else {
-      _startDate = TimeManager.get.now();
-      _endDate = _startDate;
-      _isBanked = false;
-    }
-
-    _startTime = TimeOfDay.fromDateTime(_startDate);
-    _endTime = _isEditingInProgress
-        ? _startTime
-        : TimeOfDay.fromDateTime(_endDate);
-
     super.initState();
+
+    _initialStart = _editingSession?.startDateTime ?? TimeManager.get.now();
+    _initialEnd = _editingSession?.endDateTime ?? _initialStart;
+    _isBanked = _editingSession?.isBanked ?? false;
+
+    _startController = DateTimeInputController(value: _initialStart);
+    _endController = DateTimeInputController(value: _initialEnd);
+  }
+
+  @override
+  void dispose() {
+    _startController.dispose();
+    _endController.dispose();
+    super.dispose();
   }
 
   @override
@@ -94,57 +94,9 @@ class EditSessionPageState extends State<EditSessionPage> {
                 bottom: paddingSmall,
               ),
             ),
-            Padding(
-              padding: insetsHorizontalDefault,
-              child: DateTimePickerContainer(
-                datePicker: DatePicker(
-                  label: L10n.get.app.editSessionPageStartDate,
-                  initialDate: _startDate,
-                  validator: _validateStartDate,
-                  onChange: (dateTime) {
-                    _startDate = dateTime;
-                  },
-                ),
-                timePicker: TimePicker(
-                  label: L10n.get.app.editSessionPageStartTime,
-                  initialTime: _startTime,
-                  validator: _validateStartTime,
-                  onChange: (time) {
-                    _startTime = time;
-                  },
-                ),
-              ),
-            ),
+            _buildStart(),
             Container(height: paddingDefault),
-            Padding(
-              padding: insetsHorizontalDefault,
-              child: DateTimePickerContainer(
-                datePicker: DatePicker(
-                  label: L10n.get.app.editSessionPageEndDate,
-                  initialDate: _endDate,
-                  validator: _validateEndDate,
-                  enabled: !_isEditingInProgress,
-                  onChange: (dateTime) {
-                    _endDate = dateTime;
-                  },
-                ),
-                timePicker: TimePicker(
-                  label: L10n.get.app.editSessionPageEndTime,
-                  initialTime: _endTime,
-                  validator: _validateEndTime,
-                  enabled: !_isEditingInProgress,
-                  onChange: (TimeOfDay time) {
-                    _endTime = time;
-                  },
-                ),
-                helper: _isEditingInProgress
-                    ? Text(
-                        L10n.get.app.editSessionPageInProgress,
-                        style: context.styleWarning,
-                      )
-                    : null,
-              ),
-            ),
+            _buildEnd(),
             Container(height: paddingDefault),
             CheckboxInput(
               label: L10n.get.app.editSessionPageBankedSession,
@@ -157,6 +109,57 @@ class EditSessionPageState extends State<EditSessionPage> {
         ),
       ),
     );
+  }
+
+  Widget _buildStart() {
+    return DateTimePicker(
+      datePicker: DatePicker(
+        label: L10n.get.app.editSessionPageStartDate,
+        controller: _startController,
+        lastDate: TimeManager.get.now(),
+        validator: _validateStartDate,
+      ),
+      timePicker: TimePicker(
+        label: L10n.get.app.editSessionPageStartTime,
+        controller: _startController,
+        validator: _validateStartTime,
+      ),
+    );
+  }
+
+  Widget _buildEnd() {
+    return DateTimePicker(
+      datePicker: DatePicker(
+        label: L10n.get.app.editSessionPageEndDate,
+        controller: _endController,
+        lastDate: TimeManager.get.now(),
+        enabled: !_isEditingInProgress,
+      ),
+      timePicker: TimePicker(
+        label: L10n.get.app.editSessionPageEndTime,
+        controller: _endController,
+        validator: _validateEndTime,
+        enabled: !_isEditingInProgress,
+      ),
+      helper: _isEditingInProgress
+          ? Text(
+              L10n.get.app.editSessionPageInProgress,
+              style: context.styleWarning,
+            )
+          : null,
+    );
+  }
+
+  /// Returns the timestamp of [controller], which is only accurate to the
+  /// minute. If its date is still that of [initial], the seconds of [initial]
+  /// are kept, so saving a session without changing it doesn't alter its
+  /// duration.
+  int _timestamp(DateTimeInputController controller, TZDateTime initial) {
+    final date = controller.date!;
+    return combine(
+      isSameDate(date, initial) ? initial : date,
+      controller.time,
+    )!.millisecondsSinceEpoch;
   }
 
   void _onPressedSaveButton() {
@@ -173,10 +176,10 @@ class EditSessionPageState extends State<EditSessionPage> {
       builder = SessionBuilder(_activity.id);
     }
     builder
-      ..startTimestamp = combine(_startDate, _startTime)!.millisecondsSinceEpoch
+      ..startTimestamp = _timestamp(_startController, _initialStart)
       ..endTimestamp = _isEditingInProgress
           ? null
-          : combine(_endDate, _endTime)!.millisecondsSinceEpoch
+          : _timestamp(_endController, _initialEnd)
       ..isBanked = _isBanked;
     var session = builder.build;
 
@@ -228,29 +231,27 @@ class EditSessionPageState extends State<EditSessionPage> {
     }
 
     // Don't compare times because they are selected and validated separately.
-    if (isInFutureWithDayAccuracy(_startDate, _endDate)) {
+    if (isInFutureWithDayAccuracy(
+      _startController.date!,
+      _endController.date!,
+    )) {
       return L10n.get.app.editSessionPageInvalidStartDate;
     }
 
     return null;
   }
 
-  String? _validateEndDate(TZDateTime? dateTime) {
-    // Nothing required.
-    return null;
-  }
-
   String? _validateStartTime(TimeOfDay? time) {
     // Start time comes after end time.
     if (!_isEditingInProgress &&
-        isSameDate(_startDate, _endDate) &&
-        isLater(_startTime, _endTime)) {
+        isSameDate(_startController.date!, _endController.date!) &&
+        isLater(_startController.time!, _endController.time!)) {
       return L10n.get.app.editSessionPageInvalidStartTime;
     }
 
     // Start time is in the future.
     if (isInFutureWithMinuteAccuracy(
-      combine(_startDate, _startTime)!,
+      _startController.value!,
       TimeManager.get.now(),
     )) {
       return L10n.get.app.editSessionPageFutureStartTime;
@@ -267,13 +268,14 @@ class EditSessionPageState extends State<EditSessionPage> {
     }
 
     // Start and end times are equal.
-    if (isSameDate(_startDate, _endDate) && _startTime == _endTime) {
+    if (isSameDate(_startController.date!, _endController.date!) &&
+        _startController.time == _endController.time) {
       return L10n.get.app.editSessionPageInvalidEndTime;
     }
 
     // End time is in the future.
     if (isInFutureWithMinuteAccuracy(
-      combine(_endDate, _endTime)!,
+      _endController.value!,
       TimeManager.get.now(),
     )) {
       return L10n.get.app.editSessionPageFutureEndTime;

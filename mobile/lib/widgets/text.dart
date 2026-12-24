@@ -5,7 +5,6 @@ import 'package:adair_flutter_lib/res/dimen.dart';
 import 'package:adair_flutter_lib/res/theme.dart';
 import 'package:adair_flutter_lib/utils/date_time.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:quiver/strings.dart';
@@ -320,25 +319,6 @@ class TimeRangeText extends StatelessWidget {
               )
             : TimeText(endTime!, enabled: enabled),
       ],
-    );
-  }
-}
-
-/// A formatted Text widget for a date.
-///
-/// Example:
-///   Dec. 8, 2018
-class DateText extends StatelessWidget {
-  final DateTime date;
-  final bool enabled;
-
-  const DateText(this.date, {this.enabled = true});
-
-  @override
-  Widget build(BuildContext context) {
-    return EnabledText(
-      DateFormat(L10n.get.lib.dateFormatMonthDayYear).format(date),
-      enabled: enabled,
     );
   }
 }
