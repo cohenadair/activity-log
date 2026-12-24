@@ -628,6 +628,22 @@ class MockPreferencesManager extends _i1.Mock
           as bool);
 
   @override
+  Map<String, dynamic> get preferences =>
+      (super.noSuchMethod(
+            Invocation.getter(#preferences),
+            returnValue: <String, dynamic>{},
+          )
+          as Map<String, dynamic>);
+
+  @override
+  _i5.Stream<String> get stream =>
+      (super.noSuchMethod(
+            Invocation.getter(#stream),
+            returnValue: _i5.Stream<String>.empty(),
+          )
+          as _i5.Stream<String>);
+
+  @override
   _i5.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
@@ -698,6 +714,66 @@ class MockPreferencesManager extends _i1.Mock
             returnValueForMissingStub: _i5.Future<void>.value(),
           )
           as _i5.Future<void>);
+
+  @override
+  _i5.Future<Map<String, dynamic>> load() =>
+      (super.noSuchMethod(
+            Invocation.method(#load, []),
+            returnValue: _i5.Future<Map<String, dynamic>>.value(
+              <String, dynamic>{},
+            ),
+          )
+          as _i5.Future<Map<String, dynamic>>);
+
+  @override
+  _i5.Future<void> save(String? key, dynamic value) =>
+      (super.noSuchMethod(
+            Invocation.method(#save, [key, value]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<void> delete(String? key) =>
+      (super.noSuchMethod(
+            Invocation.method(#delete, [key]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<void> put(String? key, dynamic value) =>
+      (super.noSuchMethod(
+            Invocation.method(#put, [key, value]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  _i5.Future<void> putLocal(String? key, dynamic value) =>
+      (super.noSuchMethod(
+            Invocation.method(#putLocal, [key, value]),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
+          )
+          as _i5.Future<void>);
+
+  @override
+  void notify(String? key) => super.noSuchMethod(
+    Invocation.method(#notify, [key]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  List<String> stringList(String? key) =>
+      (super.noSuchMethod(
+            Invocation.method(#stringList, [key]),
+            returnValue: <String>[],
+          )
+          as List<String>);
 
   @override
   _i5.Future<void> onSignOut() =>

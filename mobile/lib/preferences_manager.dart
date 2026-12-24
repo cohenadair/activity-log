@@ -1,18 +1,14 @@
-import 'dart:async';
-
 import 'package:adair_flutter_lib/managers/contact_info_manager.dart';
-import 'package:adair_flutter_lib/managers/manager.dart';
+import 'package:adair_flutter_lib/managers/shared_preference_manager.dart';
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:adair_flutter_lib/utils/duration.dart';
-import 'package:adair_flutter_lib/utils/void_stream_controller.dart';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/utils/date_range.dart';
 import 'package:mobile/utils/duration.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-class PreferencesManager extends Manager {
+class PreferencesManager extends SharedPreferenceManager {
   static var _instance = PreferencesManager._();
 
   static PreferencesManager get get => _instance;
@@ -35,182 +31,98 @@ class PreferencesManager extends Manager {
   final _keyUserEmail = "preferences.userEmail";
   final _keySelectedReportId = "preferences.selectedReportId";
 
-  final VoidStreamController _activitySortOptionUpdated =
-      VoidStreamController();
-  final VoidStreamController _largestDurationUnitUpdated =
-      VoidStreamController();
-  final VoidStreamController _homeDateRangeUpdated = VoidStreamController();
+  // Filtered once each, so rebuilding a listener doesn't resubscribe it.
+  late final Stream<void> activitySortOptionStream = _streamOf(
+    _keyActivitySortOption,
+  );
+  late final Stream<void> largestDurationUnitStream = _streamOf(
+    _keyLargestDurationUnit,
+  );
+  late final Stream<void> homeDateRangeStream = _streamOf(_keyHomeDateRange);
 
-  Stream<void> get activitySortOptionStream =>
-      _activitySortOptionUpdated.stream;
-
-  Stream<void> get largestDurationUnitStream =>
-      _largestDurationUnitUpdated.stream;
-
-  Stream<void> get homeDateRangeStream => _homeDateRangeUpdated.stream;
-
-  late ActivitySortOption _activitySortOption;
-  late DurationUnit _largestDurationUnit;
-  late DateRange _homeDateRange;
-
-  late List<String> _statsSelectedActivityIds;
-  late DateRange _statsDateRange;
-  late bool _statsShowsCalendar;
-  late String? _selectedReportId;
-
-  ActivitySortOption get activitySortOption => _activitySortOption;
+  ActivitySortOption get activitySortOption =>
+      ActivitySortOption.values[preferences[_keyActivitySortOption] ??
+          ActivitySortOption.alphabetical.index];
 
   /// The largest unit used to display [Duration] objects. This value will never
   /// be `null`. Defaults to [DurationUnit.days].
-  DurationUnit get largestDurationUnit => _largestDurationUnit;
+  DurationUnit get largestDurationUnit =>
+      DurationUnits.fromPreferenceValue(preferences[_keyLargestDurationUnit]) ??
+      DurationUnit.days;
 
   /// The date range used to display the total [Duration] of an [Activity] on
   /// the home page. This value will never be `null`. Defaults to all dates.
-  DateRange get homeDateRange => _homeDateRange;
+  DateRange get homeDateRange =>
+      DateRanges.fromPreference(preferences[_keyHomeDateRange]);
 
-  List<String> get statsSelectedActivityIds => _statsSelectedActivityIds;
+  List<String> get statsSelectedActivityIds =>
+      stringList(_keyStatsSelectedActivityIds);
 
-  DateRange get statsDateRange => _statsDateRange;
+  DateRange get statsDateRange =>
+      DateRanges.fromPreference(preferences[_keyStatsDateRange]);
 
   /// Whether the Stats page's calendar view (rather than the chart view) was
   /// last shown.
-  bool get statsShowsCalendar => _statsShowsCalendar;
+  bool get statsShowsCalendar => preferences[_keyStatsShowCalendar] ?? false;
 
-  String? get selectedReportId => _selectedReportId;
+  String? get selectedReportId => preferences[_keySelectedReportId];
 
   /// Initializes preference properties. This method should be called on app
   /// start.
   @override
   Future<void> init() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-
-    _activitySortOption =
-        ActivitySortOption.values[prefs.getInt(_keyActivitySortOption) ??
-            ActivitySortOption.alphabetical.index];
-    _largestDurationUnit =
-        DurationUnits.fromPreferenceValue(
-          prefs.getInt(_keyLargestDurationUnit),
-        ) ??
-        DurationUnit.days;
-    _homeDateRange = DateRanges.fromPreference(
-      prefs.getString(_keyHomeDateRange),
-    );
-
-    List<String> activityIds =
-        prefs.getStringList(_keyStatsSelectedActivityIds) ?? [];
-    _statsSelectedActivityIds = activityIds.isEmpty ? [] : activityIds;
-
-    _statsDateRange = DateRanges.fromPreference(
-      prefs.getString(_keyStatsDateRange),
-    );
-
-    _statsShowsCalendar = prefs.getBool(_keyStatsShowCalendar) ?? false;
-
+    await super.init();
     await ContactInfoManager.get.migrate(
-      name: prefs.getString(_keyUserName),
-      email: prefs.getString(_keyUserEmail),
+      name: preferences[_keyUserName],
+      email: preferences[_keyUserEmail],
     );
-    _selectedReportId = prefs.getString(_keySelectedReportId);
   }
 
+  // Setters compare with the current value, so choosing a default that was
+  // never saved does nothing.
+
   Future<void> setActivitySortOption(ActivitySortOption option) async {
-    if (_activitySortOption == option) {
-      return;
+    if (activitySortOption != option) {
+      await put(_keyActivitySortOption, option.index);
     }
-
-    _activitySortOption = option;
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(
-      _keyActivitySortOption,
-      ActivitySortOption.values.indexOf(option),
-    );
-
-    _activitySortOptionUpdated.notify();
   }
 
   Future<void> setLargestDurationUnit(DurationUnit unit) async {
-    if (_largestDurationUnit == unit) {
-      return;
+    if (largestDurationUnit != unit) {
+      await put(_keyLargestDurationUnit, unit.preferenceValue);
     }
-
-    _largestDurationUnit = unit;
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(
-      _keyLargestDurationUnit,
-      _largestDurationUnit.preferenceValue,
-    );
-
-    _largestDurationUnitUpdated.notify();
   }
 
   Future<void> setHomeDateRange(DateRange range) async {
-    if (_homeDateRange == range) {
-      return;
+    if (homeDateRange != range) {
+      await put(_keyHomeDateRange, range.writeToJson());
     }
-
-    _homeDateRange = range;
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_keyHomeDateRange, _homeDateRange.writeToJson());
-
-    _homeDateRangeUpdated.notify();
   }
 
   Future<void> setStatsSelectedActivityIds(List<String>? ids) async {
-    if (const DeepCollectionEquality.unordered().equals(
-      _statsSelectedActivityIds,
+    if (!const DeepCollectionEquality.unordered().equals(
+      statsSelectedActivityIds,
       ids,
     )) {
-      return;
+      await put(_keyStatsSelectedActivityIds, ids ?? <String>[]);
     }
-
-    _statsSelectedActivityIds = ids ?? [];
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      _keyStatsSelectedActivityIds,
-      _statsSelectedActivityIds,
-    );
   }
 
   Future<void> setStatsDateRange(DateRange range) async {
-    if (_statsDateRange == range) {
-      return;
+    if (statsDateRange != range) {
+      await put(_keyStatsDateRange, range.writeToJson());
     }
-
-    _statsDateRange = range;
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_keyStatsDateRange, _statsDateRange.writeToJson());
   }
 
   Future<void> setStatsShowsCalendar(bool value) async {
-    if (_statsShowsCalendar == value) {
-      return;
-    }
-
-    _statsShowsCalendar = value;
-
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_keyStatsShowCalendar, value);
-  }
-
-  Future<void> setSelectedReportId(String? id) async {
-    if (_selectedReportId == id) {
-      return;
-    }
-
-    _selectedReportId = id;
-
-    final prefs = await SharedPreferences.getInstance();
-    if (id == null) {
-      await prefs.remove(_keySelectedReportId);
-    } else {
-      await prefs.setString(_keySelectedReportId, id);
+    if (statsShowsCalendar != value) {
+      await put(_keyStatsShowCalendar, value);
     }
   }
+
+  Future<void> setSelectedReportId(String? id) => put(_keySelectedReportId, id);
+
+  Stream<void> _streamOf(String key) => stream.where((k) => k == key);
 }
 
 class LargestDurationBuilder extends _SimpleStreamBuilder<DurationUnit> {
