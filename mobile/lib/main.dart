@@ -183,10 +183,6 @@ class ActivityLogState extends State<ActivityLog> {
   }
 
   List<ThemeExtension> _themeExtensions() => [
-    const AdairFlutterLibThemeExtension(
-      app: Colors.green,
-      onApp: Colors.white,
-      onAppSecondary: Colors.white54,
-    ),
+    const AdairFlutterLibThemeExtension(app: Colors.green, onApp: Colors.white),
   ];
 }

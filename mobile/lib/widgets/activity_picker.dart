@@ -6,8 +6,6 @@ import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/widgets/list_picker.dart';
 
-typedef OnActivityDropdownItemSelected = void Function(Activity);
-
 /// A [ListPicker] wrapper for selecting a single [Activity], or
 /// "All activities".
 class ActivityPicker extends StatefulWidget {

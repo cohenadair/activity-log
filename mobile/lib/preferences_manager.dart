@@ -56,8 +56,6 @@ class PreferencesManager extends Manager {
   late List<String> _statsSelectedActivityIds;
   late DateRange _statsDateRange;
   late bool _statsShowsCalendar;
-  late String? _userName;
-  late String? _userEmail;
   late String? _selectedReportId;
 
   ActivitySortOption get activitySortOption => _activitySortOption;
@@ -77,10 +75,6 @@ class PreferencesManager extends Manager {
   /// Whether the Stats page's calendar view (rather than the chart view) was
   /// last shown.
   bool get statsShowsCalendar => _statsShowsCalendar;
-
-  String? get userName => _userName;
-
-  String? get userEmail => _userEmail;
 
   String? get selectedReportId => _selectedReportId;
 
@@ -112,9 +106,10 @@ class PreferencesManager extends Manager {
 
     _statsShowsCalendar = prefs.getBool(_keyStatsShowCalendar) ?? false;
 
-    _userName = prefs.getString(_keyUserName);
-    _userEmail = prefs.getString(_keyUserEmail);
-    await ContactInfoManager.get.migrate(name: _userName, email: _userEmail);
+    await ContactInfoManager.get.migrate(
+      name: prefs.getString(_keyUserName),
+      email: prefs.getString(_keyUserEmail),
+    );
     _selectedReportId = prefs.getString(_keySelectedReportId);
   }
 

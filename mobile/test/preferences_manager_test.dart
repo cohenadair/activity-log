@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/preferences_manager.dart';
+import 'package:mockito/mockito.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'stubbed_managers.dart';
@@ -102,5 +103,19 @@ void main() {
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool("preferences.statsShowsCalendar"), isTrue);
+  });
+
+  test("init migrates the old name and email", () async {
+    SharedPreferences.setMockInitialValues({
+      "preferences.userName": "Name",
+      "preferences.userEmail": "a@b.com",
+    });
+    final managers = StubbedManagers.create();
+    PreferencesManager.reset();
+    await PreferencesManager.get.init();
+
+    verify(
+      managers.lib.contactInfoManager.migrate(name: "Name", email: "a@b.com"),
+    ).called(1);
   });
 }

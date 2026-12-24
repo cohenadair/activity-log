@@ -11,7 +11,6 @@ import 'package:mobile/model/session.dart';
 import 'package:mobile/utils/tuple.dart';
 import 'package:mobile/widgets/average_durations_list_item.dart';
 import 'package:quiver/iterables.dart';
-import 'package:quiver/time.dart';
 import 'package:timezone/timezone.dart';
 
 /// A class that stores summarized data for an [Activity].
@@ -290,7 +289,6 @@ class SummarizedActivity {
 class SummarizedActivityList {
   final List<SummarizedActivity> activities;
   final DateRange? dateRange;
-  final Clock clock;
 
   Tuple<Activity, Session>? _cachedLongestSession;
   Tuple<Activity, int>? _cachedMostFrequentActivity;
@@ -304,11 +302,7 @@ class SummarizedActivityList {
   Duration? _cachedDurationPerWeek;
   Duration? _cachedDurationPerMonth;
 
-  SummarizedActivityList(
-    this.activities,
-    this.dateRange, {
-    this.clock = const Clock(),
-  });
+  SummarizedActivityList(this.activities, this.dateRange);
 
   /// A [Tuple] of [Activity] and its longest [Session].
   Tuple<Activity, Session>? get longestSession {
