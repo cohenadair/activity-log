@@ -10,8 +10,12 @@ import WidgetKit
 
 // Seems to be required at a global scope for the live activity to show up.
 // Using a singleton didn't work as I expected it would.
-let defaults = UserDefaults(suiteName: "group.cohenadair.activitylog")!
+private(set) var defaults = UserDefaults(suiteName: "group.cohenadair.activitylog")!
 let keyEndedActivityIds = "ended_activity_ids"
+
+func testOnlySetDefaults(_ newDefaults: UserDefaults) {
+    defaults = newDefaults
+}
 
 func appendLog(_ log: String) {
     appendStringArray("logs", log)

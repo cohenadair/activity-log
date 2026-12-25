@@ -10,8 +10,17 @@ import XCTest
 @testable import Runner
 
 class SharedDataTests: XCTestCase {
-    override func tearDown() {
+    override func setUp() {
         super.setUp()
+
+        // Don't share storage with the host app, which clears the app group's
+        // logs and ended activities when it starts, while tests are running.
+        testOnlySetDefaults(UserDefaults(suiteName: "RunnerTests")!)
+        defaults.removePersistentDomain(forName: "RunnerTests")
+    }
+
+    override func tearDown() {
+        super.tearDown()
         // Make sure started data is cleared after each test.
         defaults.removeObject(forKey: "logs")
         defaults.removeObject(forKey: keyEndedActivityIds)

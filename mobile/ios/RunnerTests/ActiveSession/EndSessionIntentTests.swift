@@ -17,6 +17,11 @@ class EndSessionIntentTests: XCTestCase {
     override func setUp() {
         super.setUp()
         
+        // Don't share storage with the host app, which clears the app group's
+        // logs and ended activities when it starts, while tests are running.
+        testOnlySetDefaults(UserDefaults(suiteName: "RunnerTests")!)
+        defaults.removePersistentDomain(forName: "RunnerTests")
+
         liveActivityManager = MockLiveActivityManager()
         LiveActivityManager.testOnlySet(liveActivityManager)
     }
@@ -107,8 +112,10 @@ class EndSessionIntentTests: XCTestCase {
 
         // Verify appeneded log.
         let logs = defaults.stringArray(forKey: "logs") ?? []
-        XCTAssertEqual(2, logs.count)
-        XCTAssertTrue(logs.last!.starts(with: "Ending live activity"))
+        XCTAssertEqual(logs, [
+            "Live Activities: 1",
+            "Ending live activity from app intent: id-0",
+        ])
         
         // Verify activity is ended.
         XCTAssertEqual(1, activity.endCallCount)
