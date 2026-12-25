@@ -6,8 +6,10 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/database/data_manager.dart';
 import 'package:mobile/model/activity.dart';
+import 'package:mobile/model/report.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mockito/mockito.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../../../../adair-flutter-lib/test/test_utils/async.dart';
 import '../../../../adair-flutter-lib/test/test_utils/testable.dart';
@@ -22,7 +24,9 @@ void main() {
     managers = StubbedManagers.create();
 
     final batch = MockBatch();
-    when(batch.commit()).thenAnswer((_) => Future.value([]));
+    when(
+      batch.commit(noResult: anyNamed("noResult")),
+    ).thenAnswer((_) => Future.value([]));
     when(batch.rawUpdate(any, any)).thenAnswer((_) {});
 
     database = MockDatabase();
@@ -745,34 +749,6 @@ void main() {
     await otherSub.cancel();
   });
 
-  test("addSessions notifies listeners once per activity", () async {
-    final activityIds = <String>[];
-    final sub = DataManager.get.sessionStream.listen(
-      (e) => activityIds.add(e.session.activityId),
-    );
-
-    await DataManager.get.addSessions([
-      SessionBuilder("id-1").build,
-      SessionBuilder("id-1").build,
-      SessionBuilder("id-2").build,
-    ], notify: true);
-    await pumpEventQueue();
-
-    expect(activityIds, ["id-1", "id-2"]);
-    await sub.cancel();
-  });
-
-  test("addSessions does not notify listeners by default", () async {
-    var events = 0;
-    final sub = DataManager.get.sessionStream.listen((_) => events++);
-
-    await DataManager.get.addSessions([SessionBuilder("id").build]);
-    await pumpEventQueue();
-
-    expect(events, 0);
-    await sub.cancel();
-  });
-
   test("getSession returns null if database map is null", () async {
     when(database.rawQuery(any, any)).thenAnswer((_) => Future.value([]));
     expect(await DataManager.get.getSession("id"), isNull);
@@ -783,61 +759,91 @@ void main() {
     expect(await DataManager.get.getSession("id"), isNull);
   });
 
-  test(
-    "clearDatabase deletes report table and returns true when empty",
-    () async {
-      final batch = MockBatch();
-      when(batch.rawQuery(any)).thenReturn(null);
-      when(
-        batch.commit(noResult: anyNamed("noResult")),
-      ).thenAnswer((_) => Future.value([]));
-      when(database.batch()).thenReturn(batch);
-      when(database.rawQuery("SELECT COUNT(*) FROM activity")).thenAnswer(
-        (_) => Future.value([
-          {"COUNT(*)": 0},
-        ]),
-      );
-      when(database.rawQuery("SELECT COUNT(*) FROM session")).thenAnswer(
-        (_) => Future.value([
-          {"COUNT(*)": 0},
-        ]),
-      );
-      when(database.rawQuery("SELECT COUNT(*) FROM report")).thenAnswer(
-        (_) => Future.value([
-          {"COUNT(*)": 0},
-        ]),
-      );
-
-      expect(await DataManager.get.clearDatabase(), isTrue);
-      verify(batch.rawQuery("DELETE FROM report")).called(1);
-    },
-  );
-
-  test("clearDatabase returns false when report table is not empty", () async {
+  test("replaceAll clears and saves everything in one batch", () async {
     final batch = MockBatch();
-
-    when(batch.rawQuery(any)).thenReturn(null);
     when(
       batch.commit(noResult: anyNamed("noResult")),
     ).thenAnswer((_) => Future.value([]));
     when(database.batch()).thenReturn(batch);
-    when(database.rawQuery("SELECT COUNT(*) FROM activity")).thenAnswer(
-      (_) => Future.value([
-        {"COUNT(*)": 0},
-      ]),
-    );
-    when(database.rawQuery("SELECT COUNT(*) FROM session")).thenAnswer(
-      (_) => Future.value([
-        {"COUNT(*)": 0},
-      ]),
-    );
-    when(database.rawQuery("SELECT COUNT(*) FROM report")).thenAnswer(
-      (_) => Future.value([
-        {"COUNT(*)": 1},
-      ]),
+    clearInteractions(database);
+
+    final activity = ActivityBuilder("Test").build;
+    final session = (SessionBuilder(activity.id)..endTimestamp = 10).build;
+    final report = ReportBuilder(
+      name: "Report",
+      activityIds: [activity.id],
+      dateRange: DateRange(period: DateRange_Period.allDates),
+    ).build;
+    await DataManager.get.replaceAll(
+      activities: [activity],
+      sessions: [session],
+      reports: [report],
     );
 
-    expect(await DataManager.get.clearDatabase(), isFalse);
+    verify(database.batch()).called(1);
+    verifyNoMoreInteractions(database);
+    verifyInOrder([
+      batch.delete("activity"),
+      batch.delete("session"),
+      batch.delete("report"),
+      batch.insert("activity", activity.toMap()),
+      batch.insert("session", session.toMap()),
+      batch.insert(
+        "report",
+        report.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      ),
+      batch.commit(noResult: true),
+    ]);
+    verify(managers.reportManager.notifyReportsReplaced()).called(1);
+  });
+
+  test("replaceAll notifies listeners once per activity", () async {
+    final activityIds = <String>[];
+    var activityEvents = 0;
+    final sessionSub = DataManager.get.sessionStream.listen(
+      (e) => activityIds.add(e.session.activityId),
+    );
+    final activitySub = DataManager.get.activitiesUpdatedStream.listen(
+      (_) => activityEvents++,
+    );
+
+    await DataManager.get.replaceAll(
+      activities: [],
+      sessions: [
+        SessionBuilder("id-1").build,
+        SessionBuilder("id-1").build,
+        SessionBuilder("id-2").build,
+      ],
+      reports: [],
+    );
+    await pumpEventQueue();
+
+    expect(activityIds, ["id-1", "id-2"]);
+    expect(activityEvents, 1);
+    await sessionSub.cancel();
+    await activitySub.cancel();
+  });
+
+  test("replaceAll throws and doesn't notify when saving fails", () async {
+    final batch = MockBatch();
+    when(
+      batch.commit(noResult: anyNamed("noResult")),
+    ).thenAnswer((_) => Future.error(Exception("Test error")));
+    when(database.batch()).thenReturn(batch);
+
+    var events = 0;
+    final sub = DataManager.get.activitiesUpdatedStream.listen((_) => events++);
+
+    await expectLater(
+      DataManager.get.replaceAll(activities: [], sessions: [], reports: []),
+      throwsException,
+    );
+    await pumpEventQueue();
+
+    expect(events, 0);
+    verifyNever(managers.reportManager.notifyReportsReplaced());
+    await sub.cancel();
   });
 
   test("activityCount uses rowCount utility", () async {

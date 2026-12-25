@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:adair_flutter_lib/utils/log.dart';
 import 'package:adair_flutter_lib/wrappers/path_provider_wrapper.dart';
 import 'package:mobile/database/data_manager.dart';
 import 'package:mobile/model/activity.dart';
@@ -18,7 +19,7 @@ import '../utils/duration.dart';
 enum ImportResult {
   success,
   errorNullInput,
-  errorClearingDatabase,
+  errorReplacingData,
   errorDecodingJson,
   errorActivitiesNotList,
   errorActivityNotMap,
@@ -26,7 +27,10 @@ enum ImportResult {
   errorSessionsNotList,
   errorSessionNotMap,
   errorSessionInvalid,
+  errorSessionActivityMissing,
 }
+
+const _log = Log("Backup");
 
 const _keyActivities = "activities";
 const _keySessions = "sessions";
@@ -97,8 +101,8 @@ Future<String> export() async {
 /// Returns an [ImportResult] from parsing the given JSON and replacing the
 /// current database contents.
 ///
-/// This method will first clear the database, then insert the data from the
-/// given JSON.
+/// All of the data is checked before the database is changed, and is replaced in
+/// a single transaction, so the current data is kept if the import fails.
 ///
 /// Note that this method includes aggressive error handling because the import
 /// file is just a JSON file that can be modified by anyone. We can't
@@ -134,7 +138,13 @@ Future<ImportResult> import({String? json}) async {
       return ImportResult.errorActivityNotMap;
     }
 
-    Activity activity = Activity.fromMap(activityJson);
+    Activity activity;
+    try {
+      activity = Activity.fromMap(activityJson);
+    } catch (e, stackTrace) {
+      _log.e(e, reason: "Malformed activity", stackTrace: stackTrace);
+      return ImportResult.errorActivityInvalid;
+    }
 
     // ID and name can't be empty, and the activity can't be running.
     if (isEmpty(activity.id) || isEmpty(activity.name) || activity.isRunning) {
@@ -151,12 +161,19 @@ Future<ImportResult> import({String? json}) async {
 
   List<dynamic> sessionListJson = jsonMap[_keySessions];
   List<Session> sessionsToAdd = [];
+  final activityIds = activitiesToAdd.map((e) => e.id).toSet();
   for (var sessionJson in sessionListJson) {
     if (sessionJson is! Map<String, dynamic>) {
       return ImportResult.errorSessionNotMap;
     }
 
-    Session session = Session.fromMap(sessionJson);
+    Session session;
+    try {
+      session = Session.fromMap(sessionJson);
+    } catch (e, stackTrace) {
+      _log.e(e, reason: "Malformed session", stackTrace: stackTrace);
+      return ImportResult.errorSessionInvalid;
+    }
 
     // ID, start time, and session ID can't be empty, and the session must be
     // complete.
@@ -165,36 +182,47 @@ Future<ImportResult> import({String? json}) async {
         session.startTimestamp == -1 ||
         session.endTimestamp == null) {
       return ImportResult.errorSessionInvalid;
-    } else {
-      sessionsToAdd.add(session);
     }
+
+    // The rest of the app assumes a session's activity always exists.
+    if (!activityIds.contains(session.activityId)) {
+      return ImportResult.errorSessionActivityMissing;
+    }
+
+    sessionsToAdd.add(session);
   }
 
-  // Clear the database. This is done _after_ checking the input data for
-  // errors so the current database isn't cleared if there was an error.
-  if (!(await DataManager.get.clearDatabase())) {
-    return ImportResult.errorClearingDatabase;
-  }
-
-  // Update the database.
-  await DataManager.get.addActivities(activitiesToAdd, notify: false);
-
-  // Reports. Use lenient handling — skip malformed entries.
+  // Get reports to add. Use lenient handling — skip malformed entries.
+  List<Report> reportsToAdd = [];
   if (jsonMap[_keyReports] is List) {
     for (var reportJson in jsonMap[_keyReports] as List) {
       if (reportJson is! Map<String, dynamic>) {
         continue;
       }
       try {
-        await ReportManager.get.addReport(Report.fromMap(reportJson));
-      } catch (_) {
-        continue;
+        reportsToAdd.add(Report.fromMap(reportJson));
+      } catch (e, stackTrace) {
+        _log.e(e, reason: "Malformed report", stackTrace: stackTrace);
       }
     }
   }
 
-  // Notify listeners after everything has been added.
-  await DataManager.get.addSessions(sessionsToAdd, notify: true);
+  try {
+    await DataManager.get.replaceAll(
+      activities: activitiesToAdd,
+      sessions: sessionsToAdd,
+      reports: reportsToAdd,
+    );
+  } catch (e, stackTrace) {
+    // Database exceptions include the values being saved, such as activity
+    // names, so only the type is logged.
+    _log.e(
+      Exception("${e.runtimeType}"),
+      reason: "Failed to replace data",
+      stackTrace: stackTrace,
+    );
+    return ImportResult.errorReplacingData;
+  }
 
   // Update preferences. We have less strict error handling here since we can
   // just default to the current preferences.

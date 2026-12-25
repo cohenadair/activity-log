@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/sqlite_open_helper.dart';
 import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/model.dart';
+import 'package:mobile/model/report.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/widgets/activity_list_tile.dart';
@@ -20,6 +21,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../notification_manager.dart';
 import '../preferences_manager.dart';
+import '../report_manager.dart';
 import '../utils/database.dart';
 
 class DataManager extends Manager {
@@ -71,19 +73,49 @@ class DataManager extends Manager {
     );
   }
 
-  Future<bool> clearDatabase() async {
-    Batch batch = _database.batch();
+  /// Replaces every [Activity], [Session], and [Report] in the database.
+  ///
+  /// This is all-or-nothing. If anything can't be saved, the returned [Future]
+  /// completes with an error and the existing data is left as is. The exception
+  /// is a [Report] with the same ID or name as an earlier one, which is skipped.
+  Future<void> replaceAll({
+    required List<Activity> activities,
+    required List<Session> sessions,
+    required List<Report> reports,
+  }) async {
+    // A batch is committed in a single transaction.
+    final batch = _database.batch();
 
-    batch.rawQuery("DELETE FROM activity");
-    batch.rawQuery("DELETE FROM session");
-    batch.rawQuery("DELETE FROM report");
+    batch.delete("activity");
+    batch.delete("session");
+    batch.delete("report");
+
+    for (final activity in activities) {
+      batch.insert("activity", activity.toMap());
+    }
+    for (final session in sessions) {
+      batch.insert("session", session.toMap());
+    }
+    for (final report in reports) {
+      batch.insert(
+        "report",
+        report.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    }
 
     await batch.commit(noResult: true);
 
-    // Confirm data has been deleted.
-    return (await activityCount) <= 0 &&
-        (await sessionCount) <= 0 &&
-        (await rowCount(_database, "report")) <= 0;
+    ReportManager.get.notifyReportsReplaced();
+    _activitiesUpdated.notify();
+
+    // One event per activity is enough for listeners to reload its sessions.
+    final sessionByActivityId = {
+      for (final session in sessions) session.activityId: session,
+    };
+    for (final session in sessionByActivityId.values) {
+      _sessionController.add(SessionEvent(.added, session));
+    }
   }
 
   Future<void> _update(String table, Model model, VoidCallback notify) async {
@@ -160,23 +192,6 @@ class DataManager extends Manager {
     _activitiesUpdated.notify();
   }
 
-  /// Batch inserts the list of [Activity] objects into the database. To
-  /// increase performance, a single insert may silently fail.
-  Future<void> addActivities(
-    List<Activity> activityList, {
-    bool notify = false,
-  }) async {
-    Batch batch = _database.batch();
-    for (var activity in activityList) {
-      batch.insert("activity", activity.toMap());
-    }
-    await batch.commit();
-
-    if (notify) {
-      _activitiesUpdated.notify();
-    }
-  }
-
   Future<void> updateActivity(Activity activity) {
     return _update("activity", activity, _activitiesUpdated.notify);
   }
@@ -203,31 +218,6 @@ class DataManager extends Manager {
   }
 
   Future<int> get sessionCount async => rowCount(_database, "session");
-
-  /// Batch inserts the list of [Session] objects into the database. To
-  /// increase performance, a single insert may silently fail.
-  Future<void> addSessions(
-    List<Session> sessionList, {
-    bool notify = false,
-  }) async {
-    Batch batch = _database.batch();
-    for (var session in sessionList) {
-      batch.insert("session", session.toMap());
-    }
-    await batch.commit();
-
-    if (notify) {
-      _activitiesUpdated.notify();
-
-      // One event per activity is enough for listeners to reload its sessions.
-      final sessionByActivityId = {
-        for (final session in sessionList) session.activityId: session,
-      };
-      for (final session in sessionByActivityId.values) {
-        _sessionController.add(SessionEvent(.added, session));
-      }
-    }
-  }
 
   /// Creates and starts a new [Session] for the given [Activity]. If the given
   /// [Activity] is already running, this method does nothing. Returns the ID

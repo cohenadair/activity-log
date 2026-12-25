@@ -5,6 +5,7 @@ import 'package:adair_flutter_lib/utils/duration.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/database/backup.dart';
 import 'package:mobile/model/activity.dart';
+import 'package:mobile/model/report.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mockito/mockito.dart';
 
@@ -40,6 +41,24 @@ void main() {
             ..id = id
             ..currentSessionId = currentSessionId)
           .build;
+
+  void verifyNothingReplaced() {
+    verifyNever(
+      managers.dataManager.replaceAll(
+        activities: anyNamed("activities"),
+        sessions: anyNamed("sessions"),
+        reports: anyNamed("reports"),
+      ),
+    );
+  }
+
+  List<dynamic> verifyReplaced() => verify(
+    managers.dataManager.replaceAll(
+      activities: captureAnyNamed("activities"),
+      sessions: captureAnyNamed("sessions"),
+      reports: captureAnyNamed("reports"),
+    ),
+  ).captured;
 
   test("toJsonString with empty database", () async {
     when(managers.dataManager.activities).thenAnswer((_) async => []);
@@ -178,16 +197,43 @@ void main() {
     expect(result, equals(ImportResult.errorSessionInvalid));
   });
 
-  test("errorClearingDatabase", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => false);
-    String json = '{"activities":[],"sessions":[]}';
-    ImportResult result = await import(json: json);
-    expect(result, equals(ImportResult.errorClearingDatabase));
+  test("errorActivityInvalid when a field has the wrong type", () async {
+    const json = '{"activities":[{"name":5,"id":"AID1"}],"sessions":[]}';
+    expect(await import(json: json), ImportResult.errorActivityInvalid);
+    verifyNothingReplaced();
+  });
+
+  test("errorSessionInvalid when a field has the wrong type", () async {
+    const json =
+        '{"activities":[{"name":"Test1","id":"AID1"}],"sessions":[{"activity_id":"AID1","start_timestamp":"5000","end_timestamp":10000,"id":"SID5000"}]}';
+    expect(await import(json: json), ImportResult.errorSessionInvalid);
+    verifyNothingReplaced();
+  });
+
+  test("errorSessionActivityMissing", () async {
+    const json =
+        '{"activities":[{"name":"Test1","id":"AID1"}],"sessions":[{"activity_id":"AID2","start_timestamp":5000,"end_timestamp":10000,"id":"SID5000"}]}';
+    expect(await import(json: json), ImportResult.errorSessionActivityMissing);
+    verifyNothingReplaced();
+  });
+
+  test("errorReplacingData keeps the current preferences", () async {
+    when(
+      managers.dataManager.replaceAll(
+        activities: anyNamed("activities"),
+        sessions: anyNamed("sessions"),
+        reports: anyNamed("reports"),
+      ),
+    ).thenAnswer((_) => Future.error(Exception("Test error")));
+
+    const json =
+        '{"activities":[],"sessions":[],"preferences":{"largest_duration_unit":1,"home_date_range":"last14Days"}}';
+    expect(await import(json: json), ImportResult.errorReplacingData);
+    verifyNever(managers.preferencesManager.setHomeDateRange(any));
+    verifyNever(managers.preferencesManager.setLargestDurationUnit(any));
   });
 
   test("Preferences key doesn't exist", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json = '{"activities":[],"sessions":[]}';
     await import(json: json);
     verifyNever(
@@ -199,8 +245,6 @@ void main() {
   });
 
   test("Preferences not a map", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json = '{"activities":[],"sessions":[],"preferences":[]}';
     await import(json: json);
     verifyNever(
@@ -212,8 +256,6 @@ void main() {
   });
 
   test("Preferences map is empty", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json = '{"activities":[],"sessions":[],"preferences":{}}';
     await import(json: json);
     verifyNever(
@@ -225,8 +267,6 @@ void main() {
   });
 
   test("Preferences values have wrong type", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json =
         '{"activities":[],"sessions":[],"preferences":{"largest_duration_unit":"non-int","home_date_range":0}}';
     await import(json: json);
@@ -239,8 +279,6 @@ void main() {
   });
 
   test("Preferences ignore an unknown duration unit", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json =
         '{"activities":[],"sessions":[],"preferences":{"largest_duration_unit":3}}';
     await import(json: json);
@@ -250,8 +288,6 @@ void main() {
   });
 
   test("Preferences are correctly set", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json =
         '{"activities":[],"sessions":[],"preferences":{"largest_duration_unit":0,"home_date_range":"last7Days"}}';
     await import(json: json);
@@ -268,25 +304,13 @@ void main() {
   });
 
   test("success", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     String json =
-        '{"activities":[{"name":"Test1","current_session_id":null,"id":"AID1"},{"name":"Test2","current_session_id":null,"id":"AID2"},{"name":"Test3","current_session_id":null,"id":"AID3"},{"name":"Test4","current_session_id":null,"id":"AID4"}],"sessions":[{"activity_id":"ID0","start_timestamp":5000,"end_timestamp":10000,"id":"SID5000"},{"activity_id":"ID1","start_timestamp":15000,"end_timestamp":20000,"id":"SID15000"},{"activity_id":"ID2","start_timestamp":25000,"end_timestamp":30000,"id":"SID25000"},{"activity_id":"ID3","start_timestamp":35000,"end_timestamp":40000,"id":"SID35000"},{"activity_id":"ID4","start_timestamp":45000,"end_timestamp":1546318800000,"id":"SID45000"}],"preferences":{"largest_duration_unit":1,"home_date_range":"last14Days"}}';
+        '{"activities":[{"name":"Test1","current_session_id":null,"id":"AID1"},{"name":"Test2","current_session_id":null,"id":"AID2"},{"name":"Test3","current_session_id":null,"id":"AID3"},{"name":"Test4","current_session_id":null,"id":"AID4"}],"sessions":[{"activity_id":"AID1","start_timestamp":5000,"end_timestamp":10000,"id":"SID5000"},{"activity_id":"AID2","start_timestamp":15000,"end_timestamp":20000,"id":"SID15000"},{"activity_id":"AID3","start_timestamp":25000,"end_timestamp":30000,"id":"SID25000"},{"activity_id":"AID4","start_timestamp":35000,"end_timestamp":40000,"id":"SID35000"},{"activity_id":"AID4","start_timestamp":45000,"end_timestamp":1546318800000,"id":"SID45000"}],"preferences":{"largest_duration_unit":1,"home_date_range":"last14Days"}}';
     expect(await import(json: json), equals(ImportResult.success));
 
-    List<Activity> activityList = verify(
-      managers.dataManager.addActivities(
-        captureThat(isInstanceOf<List<Activity>>()),
-        notify: false,
-      ),
-    ).captured.single;
-
-    List<Session> sessionList = verify(
-      managers.dataManager.addSessions(
-        captureThat(isInstanceOf<List<Session>>()),
-        notify: true,
-      ),
-    ).captured.single;
+    final captured = verifyReplaced();
+    final List<Activity> activityList = captured[0];
+    final List<Session> sessionList = captured[1];
 
     expect(activityList.length, equals(4));
     expect(sessionList.length, equals(5));
@@ -317,11 +341,6 @@ void main() {
   });
 
   test("Imports valid reports from JSON", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-    when(
-      managers.reportManager.addReport(any),
-    ).thenAnswer((_) => Future.value());
-
     final reportJson =
         '{"id":"r1","name":"My Report","activity_ids":"","date_range":"{\\"1\\":9}"}';
     final json =
@@ -329,17 +348,17 @@ void main() {
     final result = await import(json: json);
 
     expect(result, ImportResult.success);
-    verify(managers.reportManager.addReport(any)).called(1);
+    final List<Report> reports = verifyReplaced()[2];
+    expect(reports.single.id, "r1");
+    expect(reports.single.name, "My Report");
   });
 
   test("Skips malformed report entries without failing import", () async {
-    when(managers.dataManager.clearDatabase()).thenAnswer((_) async => true);
-
     final json =
-        '{"activities":[],"sessions":[],"reports":["not-a-map"],"preferences":{"largest_duration_unit":0,"home_date_range":"{\\"1\\":9}"}}';
+        '{"activities":[],"sessions":[],"reports":["not-a-map",{"id":"r1"}],"preferences":{"largest_duration_unit":0,"home_date_range":"{\\"1\\":9}"}}';
     final result = await import(json: json);
 
     expect(result, ImportResult.success);
-    verifyNever(managers.reportManager.addReport(any));
+    expect(verifyReplaced()[2], isEmpty);
   });
 }

@@ -166,4 +166,13 @@ void main() {
 
     expect(notified, isTrue);
   });
+
+  test("notifyReportsReplaced notifies stream", () async {
+    final expectation = expectLater(
+      ReportManager.get.reportsUpdatedStream,
+      emits(anything),
+    );
+    ReportManager.get.notifyReportsReplaced();
+    await expectation;
+  });
 }

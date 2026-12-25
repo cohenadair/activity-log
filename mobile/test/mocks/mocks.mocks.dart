@@ -4,40 +4,40 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i5;
-import 'dart:ui' as _i25;
+import 'dart:ui' as _i26;
 
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart' as _i3;
-import 'package:adair_flutter_lib/utils/duration.dart' as _i15;
+import 'package:adair_flutter_lib/utils/duration.dart' as _i16;
 import 'package:community_charts_common/src/chart/cartesian/axis/spec/axis_spec.dart'
     as _i32;
 import 'package:community_charts_common/src/chart/common/processed_series.dart'
     as _i30;
 import 'package:community_charts_common/src/data/series.dart' as _i31;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
-    as _i24;
+    as _i25;
 import 'package:live_activities/live_activities.dart' as _i8;
-import 'package:live_activities/models/activity_update.dart' as _i19;
-import 'package:live_activities/models/alert_config.dart' as _i20;
-import 'package:live_activities/models/live_activity_state.dart' as _i21;
-import 'package:live_activities/models/url_scheme_data.dart' as _i22;
+import 'package:live_activities/models/activity_update.dart' as _i20;
+import 'package:live_activities/models/alert_config.dart' as _i21;
+import 'package:live_activities/models/live_activity_state.dart' as _i22;
+import 'package:live_activities/models/url_scheme_data.dart' as _i23;
 import 'package:material_ui/material_ui.dart' as _i7;
 import 'package:mobile/database/data_manager.dart' as _i11;
-import 'package:mobile/live_activities_manager.dart' as _i17;
+import 'package:mobile/live_activities_manager.dart' as _i18;
 import 'package:mobile/model/activity.dart' as _i9;
-import 'package:mobile/model/report.dart' as _i29;
+import 'package:mobile/model/report.dart' as _i14;
 import 'package:mobile/model/session.dart' as _i13;
 import 'package:mobile/model/summarized_activity.dart' as _i2;
-import 'package:mobile/notification_manager.dart' as _i23;
-import 'package:mobile/preferences_manager.dart' as _i14;
-import 'package:mobile/report_manager.dart' as _i28;
+import 'package:mobile/notification_manager.dart' as _i24;
+import 'package:mobile/preferences_manager.dart' as _i15;
+import 'package:mobile/report_manager.dart' as _i29;
 import 'package:mobile/widgets/activity_list_tile.dart' as _i12;
-import 'package:mobile/wrappers/live_activities_wrapper.dart' as _i18;
+import 'package:mobile/wrappers/live_activities_wrapper.dart' as _i19;
 import 'package:mobile/wrappers/shared_preference_app_group_wrapper.dart'
-    as _i27;
-import 'package:mobile/wrappers/wakelock_wrapper.dart' as _i16;
+    as _i28;
+import 'package:mobile/wrappers/wakelock_wrapper.dart' as _i17;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mockito/src/dummies.dart' as _i10;
-import 'package:shared_preferences/shared_preferences.dart' as _i26;
+import 'package:shared_preferences/shared_preferences.dart' as _i27;
 import 'package:sqflite/sqflite.dart' as _i4;
 import 'package:timezone/timezone.dart' as _i6;
 
@@ -273,12 +273,21 @@ class MockDataManager extends _i1.Mock implements _i11.DataManager {
           as _i5.Future<void>);
 
   @override
-  _i5.Future<bool> clearDatabase() =>
+  _i5.Future<void> replaceAll({
+    required List<_i9.Activity>? activities,
+    required List<_i13.Session>? sessions,
+    required List<_i14.Report>? reports,
+  }) =>
       (super.noSuchMethod(
-            Invocation.method(#clearDatabase, []),
-            returnValue: _i5.Future<bool>.value(false),
+            Invocation.method(#replaceAll, [], {
+              #activities: activities,
+              #sessions: sessions,
+              #reports: reports,
+            }),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i5.Future<bool>);
+          as _i5.Future<void>);
 
   @override
   _i5.Stream<void> getSessionsUpdatedStream(String? activityId) =>
@@ -322,22 +331,6 @@ class MockDataManager extends _i1.Mock implements _i11.DataManager {
           as _i5.Future<void>);
 
   @override
-  _i5.Future<void> addActivities(
-    List<_i9.Activity>? activityList, {
-    bool? notify = false,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(
-              #addActivities,
-              [activityList],
-              {#notify: notify},
-            ),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
-          )
-          as _i5.Future<void>);
-
-  @override
   _i5.Future<void> updateActivity(_i9.Activity? activity) =>
       (super.noSuchMethod(
             Invocation.method(#updateActivity, [activity]),
@@ -351,18 +344,6 @@ class MockDataManager extends _i1.Mock implements _i11.DataManager {
     Invocation.method(#removeActivity, [activityId]),
     returnValueForMissingStub: null,
   );
-
-  @override
-  _i5.Future<void> addSessions(
-    List<_i13.Session>? sessionList, {
-    bool? notify = false,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#addSessions, [sessionList], {#notify: notify}),
-            returnValue: _i5.Future<void>.value(),
-            returnValueForMissingStub: _i5.Future<void>.value(),
-          )
-          as _i5.Future<void>);
 
   @override
   _i5.Future<String?> startSession(
@@ -544,7 +525,7 @@ class MockDataManager extends _i1.Mock implements _i11.DataManager {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockPreferencesManager extends _i1.Mock
-    implements _i14.PreferencesManager {
+    implements _i15.PreferencesManager {
   MockPreferencesManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -582,12 +563,12 @@ class MockPreferencesManager extends _i1.Mock
           as _i9.ActivitySortOption);
 
   @override
-  _i15.DurationUnit get largestDurationUnit =>
+  _i16.DurationUnit get largestDurationUnit =>
       (super.noSuchMethod(
             Invocation.getter(#largestDurationUnit),
-            returnValue: _i15.DurationUnit.seconds,
+            returnValue: _i16.DurationUnit.seconds,
           )
-          as _i15.DurationUnit);
+          as _i16.DurationUnit);
 
   @override
   _i3.DateRange get homeDateRange =>
@@ -662,7 +643,7 @@ class MockPreferencesManager extends _i1.Mock
           as _i5.Future<void>);
 
   @override
-  _i5.Future<void> setLargestDurationUnit(_i15.DurationUnit? unit) =>
+  _i5.Future<void> setLargestDurationUnit(_i16.DurationUnit? unit) =>
       (super.noSuchMethod(
             Invocation.method(#setLargestDurationUnit, [unit]),
             returnValue: _i5.Future<void>.value(),
@@ -1422,7 +1403,7 @@ class MockSession extends _i1.Mock implements _i13.Session {
 /// A class which mocks [WakelockWrapper].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockWakelockWrapper extends _i1.Mock implements _i16.WakelockWrapper {
+class MockWakelockWrapper extends _i1.Mock implements _i17.WakelockWrapper {
   MockWakelockWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -1444,7 +1425,7 @@ class MockWakelockWrapper extends _i1.Mock implements _i16.WakelockWrapper {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLiveActivitiesManager extends _i1.Mock
-    implements _i17.LiveActivitiesManager {
+    implements _i18.LiveActivitiesManager {
   MockLiveActivitiesManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -1480,7 +1461,7 @@ class MockLiveActivitiesManager extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockLiveActivitiesWrapper extends _i1.Mock
-    implements _i18.LiveActivitiesWrapper {
+    implements _i19.LiveActivitiesWrapper {
   MockLiveActivitiesWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -1506,12 +1487,12 @@ class MockLiveActivities extends _i1.Mock implements _i8.LiveActivities {
   }
 
   @override
-  _i5.Stream<_i19.ActivityUpdate> get activityUpdateStream =>
+  _i5.Stream<_i20.ActivityUpdate> get activityUpdateStream =>
       (super.noSuchMethod(
             Invocation.getter(#activityUpdateStream),
-            returnValue: _i5.Stream<_i19.ActivityUpdate>.empty(),
+            returnValue: _i5.Stream<_i20.ActivityUpdate>.empty(),
           )
-          as _i5.Stream<_i19.ActivityUpdate>);
+          as _i5.Stream<_i20.ActivityUpdate>);
 
   @override
   _i5.Stream<String> get pushToStartTokenUpdateStream =>
@@ -1561,7 +1542,7 @@ class MockLiveActivities extends _i1.Mock implements _i8.LiveActivities {
   _i5.Future<dynamic> updateActivity(
     String? activityId,
     Map<String, dynamic>? data, [
-    _i20.AlertConfig? alertConfig,
+    _i21.AlertConfig? alertConfig,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#updateActivity, [activityId, data, alertConfig]),
@@ -1598,12 +1579,12 @@ class MockLiveActivities extends _i1.Mock implements _i8.LiveActivities {
           as _i5.Future<dynamic>);
 
   @override
-  _i5.Future<_i21.LiveActivityState?> getActivityState(String? activityId) =>
+  _i5.Future<_i22.LiveActivityState?> getActivityState(String? activityId) =>
       (super.noSuchMethod(
             Invocation.method(#getActivityState, [activityId]),
-            returnValue: _i5.Future<_i21.LiveActivityState?>.value(),
+            returnValue: _i5.Future<_i22.LiveActivityState?>.value(),
           )
-          as _i5.Future<_i21.LiveActivityState?>);
+          as _i5.Future<_i22.LiveActivityState?>);
 
   @override
   _i5.Future<String?> getPushToken(String? activityId) =>
@@ -1630,14 +1611,14 @@ class MockLiveActivities extends _i1.Mock implements _i8.LiveActivities {
           as _i5.Future<dynamic>);
 
   @override
-  _i5.Future<Map<String, _i21.LiveActivityState>> getAllActivities() =>
+  _i5.Future<Map<String, _i22.LiveActivityState>> getAllActivities() =>
       (super.noSuchMethod(
             Invocation.method(#getAllActivities, []),
-            returnValue: _i5.Future<Map<String, _i21.LiveActivityState>>.value(
-              <String, _i21.LiveActivityState>{},
+            returnValue: _i5.Future<Map<String, _i22.LiveActivityState>>.value(
+              <String, _i22.LiveActivityState>{},
             ),
           )
-          as _i5.Future<Map<String, _i21.LiveActivityState>>);
+          as _i5.Future<Map<String, _i22.LiveActivityState>>);
 
   @override
   _i5.Future<bool> areActivitiesSupported() =>
@@ -1664,12 +1645,12 @@ class MockLiveActivities extends _i1.Mock implements _i8.LiveActivities {
           as _i5.Future<bool>);
 
   @override
-  _i5.Stream<_i22.UrlSchemeData> urlSchemeStream() =>
+  _i5.Stream<_i23.UrlSchemeData> urlSchemeStream() =>
       (super.noSuchMethod(
             Invocation.method(#urlSchemeStream, []),
-            returnValue: _i5.Stream<_i22.UrlSchemeData>.empty(),
+            returnValue: _i5.Stream<_i23.UrlSchemeData>.empty(),
           )
-          as _i5.Stream<_i22.UrlSchemeData>);
+          as _i5.Stream<_i23.UrlSchemeData>);
 
   @override
   _i5.Future<void> dispose({bool? force = false}) =>
@@ -1685,21 +1666,21 @@ class MockLiveActivities extends _i1.Mock implements _i8.LiveActivities {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockNotificationManager extends _i1.Mock
-    implements _i23.NotificationManager {
+    implements _i24.NotificationManager {
   MockNotificationManager() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  List<_i24.DarwinNotificationCategory> get iosCategories =>
+  List<_i25.DarwinNotificationCategory> get iosCategories =>
       (super.noSuchMethod(
             Invocation.getter(#iosCategories),
-            returnValue: <_i24.DarwinNotificationCategory>[],
+            returnValue: <_i25.DarwinNotificationCategory>[],
           )
-          as List<_i24.DarwinNotificationCategory>);
+          as List<_i25.DarwinNotificationCategory>);
 
   @override
-  set onDidReceiveNotificationResponse(_i25.VoidCallback? value) =>
+  set onDidReceiveNotificationResponse(_i26.VoidCallback? value) =>
       super.noSuchMethod(
         Invocation.setter(#onDidReceiveNotificationResponse, value),
         returnValueForMissingStub: null,
@@ -1743,7 +1724,7 @@ class MockNotificationManager extends _i1.Mock
     required int? id,
     String? title,
     String? body,
-    _i24.NotificationDetails? details,
+    _i25.NotificationDetails? details,
     String? payload,
   }) =>
       (super.noSuchMethod(
@@ -1765,8 +1746,8 @@ class MockNotificationManager extends _i1.Mock
     String? title,
     String? body,
     required _i6.TZDateTime? scheduledDate,
-    required _i24.NotificationDetails? details,
-    required _i24.AndroidScheduleMode? androidScheduleMode,
+    required _i25.NotificationDetails? details,
+    required _i25.AndroidScheduleMode? androidScheduleMode,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#zonedSchedule, [], {
@@ -1806,7 +1787,7 @@ class MockNotificationManager extends _i1.Mock
 /// See the documentation for Mockito's code generation for more information.
 // ignore: must_be_immutable
 class MockSharedPreferencesAsync extends _i1.Mock
-    implements _i26.SharedPreferencesAsync {
+    implements _i27.SharedPreferencesAsync {
   MockSharedPreferencesAsync() {
     _i1.throwOnMissingStub(this);
   }
@@ -1945,7 +1926,7 @@ class MockSharedPreferencesAsync extends _i1.Mock
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockSharedPreferenceAppGroupWrapper extends _i1.Mock
-    implements _i27.SharedPreferenceAppGroupWrapper {
+    implements _i28.SharedPreferenceAppGroupWrapper {
   MockSharedPreferenceAppGroupWrapper() {
     _i1.throwOnMissingStub(this);
   }
@@ -1980,7 +1961,7 @@ class MockSharedPreferenceAppGroupWrapper extends _i1.Mock
 /// A class which mocks [ReportManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockReportManager extends _i1.Mock implements _i28.ReportManager {
+class MockReportManager extends _i1.Mock implements _i29.ReportManager {
   MockReportManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -1994,12 +1975,12 @@ class MockReportManager extends _i1.Mock implements _i28.ReportManager {
           as _i5.Stream<void>);
 
   @override
-  _i5.Stream<List<_i29.Report>> get reportsStream =>
+  _i5.Stream<List<_i14.Report>> get reportsStream =>
       (super.noSuchMethod(
             Invocation.getter(#reportsStream),
-            returnValue: _i5.Stream<List<_i29.Report>>.empty(),
+            returnValue: _i5.Stream<List<_i14.Report>>.empty(),
           )
-          as _i5.Stream<List<_i29.Report>>);
+          as _i5.Stream<List<_i14.Report>>);
 
   @override
   _i5.Future<void> init([_i4.Database? database]) =>
@@ -2011,12 +1992,12 @@ class MockReportManager extends _i1.Mock implements _i28.ReportManager {
           as _i5.Future<void>);
 
   @override
-  _i5.Future<List<_i29.Report>> reports() =>
+  _i5.Future<List<_i14.Report>> reports() =>
       (super.noSuchMethod(
             Invocation.method(#reports, []),
-            returnValue: _i5.Future<List<_i29.Report>>.value(<_i29.Report>[]),
+            returnValue: _i5.Future<List<_i14.Report>>.value(<_i14.Report>[]),
           )
-          as _i5.Future<List<_i29.Report>>);
+          as _i5.Future<List<_i14.Report>>);
 
   @override
   _i5.Future<bool> reportNameExists(String? name) =>
@@ -2027,7 +2008,7 @@ class MockReportManager extends _i1.Mock implements _i28.ReportManager {
           as _i5.Future<bool>);
 
   @override
-  _i5.Future<void> addReport(_i29.Report? report) =>
+  _i5.Future<void> addReport(_i14.Report? report) =>
       (super.noSuchMethod(
             Invocation.method(#addReport, [report]),
             returnValue: _i5.Future<void>.value(),
@@ -2036,7 +2017,7 @@ class MockReportManager extends _i1.Mock implements _i28.ReportManager {
           as _i5.Future<void>);
 
   @override
-  _i5.Future<void> updateReport(_i29.Report? report) =>
+  _i5.Future<void> updateReport(_i14.Report? report) =>
       (super.noSuchMethod(
             Invocation.method(#updateReport, [report]),
             returnValue: _i5.Future<void>.value(),
@@ -2052,6 +2033,12 @@ class MockReportManager extends _i1.Mock implements _i28.ReportManager {
             returnValueForMissingStub: _i5.Future<void>.value(),
           )
           as _i5.Future<void>);
+
+  @override
+  void notifyReportsReplaced() => super.noSuchMethod(
+    Invocation.method(#notifyReportsReplaced, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   _i5.Future<void> onSignOut() =>

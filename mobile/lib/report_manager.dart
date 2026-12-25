@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/managers/manager.dart';
 import 'package:adair_flutter_lib/utils/void_stream_controller.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/database/data_manager.dart';
 import 'package:mobile/database/sqlite_open_helper.dart';
 import 'package:mobile/model/report.dart';
 import 'package:mobile/utils/database.dart';
@@ -69,6 +70,10 @@ class ReportManager extends Manager {
     await _database.rawDelete("DELETE FROM $_table WHERE id = ?", [id]);
     _reportsUpdated.notify();
   }
+
+  /// Notifies listeners that reports were replaced outside of this class, by
+  /// [DataManager.replaceAll].
+  void notifyReportsReplaced() => _reportsUpdated.notify();
 
   Report _reportFromMap(Map<String, dynamic> map) => Report.fromMap(map);
 }
