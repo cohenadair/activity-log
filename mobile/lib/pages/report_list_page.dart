@@ -7,7 +7,6 @@ import 'package:adair_flutter_lib/utils/page.dart';
 import 'package:adair_flutter_lib/widgets/async_builder.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
-import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/report.dart';
 import 'package:mobile/pages/edit_report_page.dart';
 import 'package:mobile/report_manager.dart';
@@ -15,8 +14,6 @@ import 'package:mobile/widgets/list_picker.dart';
 
 class ReportListPage extends StatelessWidget {
   final Report? selectedReport;
-  final Set<Activity> currentActivities;
-  final DateRange currentDateRange;
 
   /// Called when the user picks a report from the list. A null value indicates
   /// the "Default" item was picked, which should reset all filters.
@@ -24,8 +21,6 @@ class ReportListPage extends StatelessWidget {
 
   const ReportListPage({
     required this.selectedReport,
-    required this.currentActivities,
-    required this.currentDateRange,
     required this.onReportPicked,
   });
 
@@ -73,14 +68,7 @@ class ReportListPage extends StatelessWidget {
     return IconButton(
       icon: const Icon(Icons.edit),
       color: context.colorApp,
-      onPressed: () => present(
-        context,
-        EditReportPage(
-          editingReport: report,
-          activities: currentActivities,
-          dateRange: currentDateRange,
-        ),
-      ),
+      onPressed: () => present(context, EditReportPage.edit(report)),
     );
   }
 }

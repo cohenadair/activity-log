@@ -11,19 +11,26 @@ import 'package:mobile/widgets/edit_page.dart';
 
 class EditReportPage extends StatefulWidget {
   final Report? editingReport;
+
+  /// The filters saved in a new report. Unused when editing, which only
+  /// changes the report's name.
   final Set<Activity> activities;
-  final DateRange dateRange;
+  final DateRange? dateRange;
 
   /// Called with the newly created [Report] after a successful save. Not
   /// called when editing an existing report.
   final void Function(Report)? onSaved;
 
   const EditReportPage({
-    this.editingReport,
     required this.activities,
-    required this.dateRange,
+    required DateRange this.dateRange,
     this.onSaved,
-  });
+  }) : editingReport = null;
+
+  const EditReportPage.edit(Report this.editingReport)
+    : activities = const {},
+      dateRange = null,
+      onSaved = null;
 
   @override
   EditReportPageState createState() => EditReportPageState();
@@ -107,20 +114,16 @@ class EditReportPageState extends State<EditReportPage> {
   }
 
   void _save(String name) {
-    final activityIds = widget.activities.map((a) => a.id).toList();
-
     if (_isEditing) {
       final builder = ReportBuilder.fromReport(widget.editingReport!)
-        ..name = name
-        ..activityIds = activityIds
-        ..dateRange = widget.dateRange;
+        ..name = name;
 
       ReportManager.get.updateReport(builder.build);
     } else {
       final report = ReportBuilder(
         name: name,
-        activityIds: activityIds,
-        dateRange: widget.dateRange,
+        activityIds: widget.activities.map((a) => a.id).toList(),
+        dateRange: widget.dateRange!,
       ).build;
 
       ReportManager.get.addReport(report);

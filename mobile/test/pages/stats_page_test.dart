@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/database/data_manager.dart';
 import 'package:mobile/l10n/l10n_extension.dart';
 import 'package:mobile/model/activity.dart';
+import 'package:mobile/model/report.dart';
 import 'package:mobile/model/session.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/pages/activity_log_pro_page.dart';
@@ -568,4 +569,77 @@ void main() {
       );
     },
   );
+
+  testWidgets("Renaming another report keeps that report's filters", (
+    tester,
+  ) async {
+    var activity = ActivityBuilder("Reading").build;
+    var work = (ReportBuilder(
+      name: "Work",
+      activityIds: [],
+      dateRange: DateRange(period: DateRange_Period.allDates),
+    )..id = "work").build;
+    var running = (ReportBuilder(
+      name: "Running",
+      activityIds: ["a1"],
+      dateRange: DateRange(period: DateRange_Period.last30Days),
+    )..id = "running").build;
+
+    when(
+      managers.dataManager.getSummarizedActivities(any),
+    ).thenAnswer((_) async => buildList(activity, []));
+    when(managers.preferencesManager.selectedReportId).thenReturn("work");
+    when(
+      managers.reportManager.reports(),
+    ).thenAnswer((_) async => [work, running]);
+    when(
+      managers.reportManager.reportsStream,
+    ).thenAnswer((_) => Stream.value([work, running]));
+    when(
+      managers.reportManager.reportNameExists(any),
+    ).thenAnswer((_) async => false);
+
+    await pumpContext(tester, (_) => const StatsPage());
+    await tester.pumpAndSettle();
+    await tapAndSettle(tester, find.text("Work"));
+    await tapAndSettle(tester, find.byIcon(Icons.edit).last);
+    await enterTextAndSettle(tester, find.byType(TextFormField), "Runs");
+    await tapAndSettle(tester, find.text("SAVE"));
+
+    var saved =
+        verify(managers.reportManager.updateReport(captureAny)).captured.single
+            as Report;
+    expect(saved.id, "running");
+    expect(saved.name, "Runs");
+    expect(saved.activityIds, ["a1"]);
+    expect(saved.dateRange.period, DateRange_Period.last30Days);
+  });
+
+  testWidgets("Save button updates the selected report's filters", (
+    tester,
+  ) async {
+    var activity = ActivityBuilder("Reading").build;
+    var work = (ReportBuilder(
+      name: "Work",
+      activityIds: ["a1"],
+      dateRange: DateRange(period: DateRange_Period.last30Days),
+    )..id = "work").build;
+
+    when(
+      managers.dataManager.getSummarizedActivities(any),
+    ).thenAnswer((_) async => buildList(activity, []));
+    when(managers.preferencesManager.selectedReportId).thenReturn("work");
+    when(managers.reportManager.reports()).thenAnswer((_) async => [work]);
+
+    await pumpContext(tester, (_) => const StatsPage());
+    await tester.pumpAndSettle();
+    await tapAndSettle(tester, find.byIcon(Icons.save_outlined));
+
+    var saved =
+        verify(managers.reportManager.updateReport(captureAny)).captured.single
+            as Report;
+    expect(saved.name, "Work");
+    expect(saved.activityIds, isEmpty);
+    expect(saved.dateRange.period, DateRange_Period.allDates);
+  });
 }

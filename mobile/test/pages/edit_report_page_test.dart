@@ -1,6 +1,7 @@
 import 'package:adair_flutter_lib/model/gen/adair_flutter_lib.pb.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/model/activity.dart';
 import 'package:mobile/model/report.dart';
 import 'package:mobile/pages/edit_report_page.dart';
 import 'package:mockito/mockito.dart';
@@ -26,16 +27,19 @@ void main() {
   Future<void> pumpPage(
     WidgetTester tester, {
     Report? editingReport,
+    Set<Activity> activities = const {},
+    DateRange? newDateRange,
     void Function(Report)? onSaved,
   }) async {
     await pumpContext(
       tester,
-      (_) => EditReportPage(
-        editingReport: editingReport,
-        activities: const {},
-        dateRange: dateRange,
-        onSaved: onSaved,
-      ),
+      (_) => editingReport == null
+          ? EditReportPage(
+              activities: activities,
+              dateRange: newDateRange ?? dateRange,
+              onSaved: onSaved,
+            )
+          : EditReportPage.edit(editingReport),
     );
   }
 
@@ -136,6 +140,58 @@ void main() {
       verify(managers.reportManager.updateReport(any)).called(1);
     },
   );
+
+  testWidgets("Save new report uses the given filters", (tester) async {
+    when(
+      managers.reportManager.reportNameExists(any),
+    ).thenAnswer((_) => Future.value(false));
+    when(
+      managers.reportManager.addReport(any),
+    ).thenAnswer((_) => Future.value());
+
+    final activity = ActivityBuilder("Running").build;
+    await pumpPage(
+      tester,
+      activities: {activity},
+      newDateRange: DateRange(period: DateRange_Period.last7Days),
+    );
+    await enterTextAndSettle(tester, find.byType(TextFormField), "New Name");
+    await tapAndSettle(tester, find.text("SAVE"));
+
+    final report =
+        verify(managers.reportManager.addReport(captureAny)).captured.single
+            as Report;
+    expect(report.activityIds, [activity.id]);
+    expect(report.dateRange.period, DateRange_Period.last7Days);
+  });
+
+  testWidgets("Renaming a report changes only its name", (tester) async {
+    when(
+      managers.reportManager.reportNameExists(any),
+    ).thenAnswer((_) => Future.value(false));
+    when(
+      managers.reportManager.updateReport(any),
+    ).thenAnswer((_) => Future.value());
+
+    await pumpPage(
+      tester,
+      editingReport: (ReportBuilder(
+        name: "Old Name",
+        activityIds: ["a1", "a2"],
+        dateRange: DateRange(period: DateRange_Period.last30Days),
+      )..id = "r1").build,
+    );
+    await enterTextAndSettle(tester, find.byType(TextFormField), "New Name");
+    await tapAndSettle(tester, find.text("SAVE"));
+
+    final report =
+        verify(managers.reportManager.updateReport(captureAny)).captured.single
+            as Report;
+    expect(report.id, "r1");
+    expect(report.name, "New Name");
+    expect(report.activityIds, ["a1", "a2"]);
+    expect(report.dateRange.period, DateRange_Period.last30Days);
+  });
 
   testWidgets("Delete calls removeReport", (tester) async {
     when(

@@ -33,8 +33,6 @@ void main() {
       tester,
       (_) => ReportListPage(
         selectedReport: selectedReport,
-        currentActivities: const {},
-        currentDateRange: dateRange,
         onReportPicked: onReportPicked ?? (_) {},
       ),
     );

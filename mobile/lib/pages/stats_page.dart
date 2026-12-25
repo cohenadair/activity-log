@@ -478,8 +478,6 @@ class StatsPageState extends State<StatsPage> {
       context,
       ReportListPage(
         selectedReport: _selectedReport,
-        currentActivities: _currentActivities,
-        currentDateRange: _currentDateRange,
         onReportPicked: (report) {
           if (report == null) {
             setState(() => _clearFiltersAndReport());
