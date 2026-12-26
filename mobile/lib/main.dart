@@ -32,6 +32,9 @@ class ActivityLog extends StatefulWidget {
 class ActivityLogState extends State<ActivityLog> {
   static const double _borderWidth = 2.0;
 
+  /// Matches Flutter's default.
+  static const double _selectionOpacity = 0.4;
+
   @override
   void initState() {
     super.initState();
@@ -104,6 +107,8 @@ class ActivityLogState extends State<ActivityLog> {
           color: AdairFlutterLibAppConfig.get.colorAppTheme,
         ),
         checkboxTheme: _checkboxThemeData(),
+        radioTheme: _radioThemeData(),
+        textSelectionTheme: _textSelectionThemeData(),
         expansionTileTheme: ExpansionTileThemeData(
           textColor: AdairFlutterLibAppConfig.get.colorAppTheme,
           iconColor: AdairFlutterLibAppConfig.get.colorAppTheme,
@@ -179,6 +184,26 @@ class ActivityLogState extends State<ActivityLog> {
         color: AdairFlutterLibAppConfig.get.colorAppTheme,
         width: 2.0,
       ),
+    );
+  }
+
+  RadioThemeData _radioThemeData() {
+    return RadioThemeData(
+      // Null falls back to the default color.
+      fillColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AdairFlutterLibAppConfig.get.colorAppTheme
+            : null,
+      ),
+    );
+  }
+
+  TextSelectionThemeData _textSelectionThemeData() {
+    final color = AdairFlutterLibAppConfig.get.colorAppTheme;
+    return TextSelectionThemeData(
+      cursorColor: color,
+      selectionColor: color.withValues(alpha: _selectionOpacity),
+      selectionHandleColor: color,
     );
   }
 
