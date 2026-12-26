@@ -49,6 +49,8 @@ void main() {
       managers.sharedAppGroupWrapper.setStringList(any, any),
     ).thenAnswer((_) => Future.value(null));
 
+    when(managers.dataManager.activities).thenAnswer((_) => Future.value([]));
+
     sessionStreamController = StreamController<SessionEvent>.broadcast();
     LiveActivitiesManager.reset();
   });
@@ -78,6 +80,45 @@ void main() {
     when(managers.lib.subscriptionManager.isFree).thenReturn(false);
     when(liveActivities.endActivity(any)).thenAnswer((_) => Future.value());
     await emitSessionEvent(.ended);
+  }
+
+  Activity runningActivity(String name) {
+    return (ActivityBuilder(name)
+          ..currentSessionId = "session-id"
+          ..currentLiveActivityId = "live-activity-id")
+        .build;
+  }
+
+  void stubRunningActivities(List<Activity> activities) {
+    when(
+      managers.dataManager.activities,
+    ).thenAnswer((_) => Future.value(activities));
+  }
+
+  Future<void> startSession(WidgetTester tester) async {
+    when(managers.lib.subscriptionManager.isFree).thenReturn(false);
+    when(
+      managers.dataManager.activity(any),
+    ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));
+    when(
+      liveActivities.createActivity(any, any),
+    ).thenAnswer((_) => Future.value(null));
+    when(managers.lib.appConfig.themeMode).thenReturn(() => ThemeMode.dark);
+
+    await emitSessionEvent(.started);
+    await tester.pump();
+  }
+
+  Future<void> verifyPolls(WidgetTester tester, int count) async {
+    clearInteractions(managers.sharedAppGroupWrapper);
+    await tester.pump(const Duration(seconds: 1));
+    if (count == 0) {
+      verifyNever(managers.sharedAppGroupWrapper.getStringList("logs"));
+    } else {
+      verify(
+        managers.sharedAppGroupWrapper.getStringList("logs"),
+      ).called(count);
+    }
   }
 
   test("init exits early when live activities aren't supported", () async {
@@ -754,5 +795,78 @@ void main() {
     verify(managers.sharedAppGroupWrapper.getStringList("logs")).called(1);
 
     await flushPollingTimer();
+  });
+
+  testWidgets("Polling stops when the only session ends", (tester) async {
+    await buildContext(tester);
+    await initManager();
+    await startSession(tester);
+    await verifyPolls(tester, 1);
+
+    await flushPollingTimer();
+    await tester.pump();
+    await verifyPolls(tester, 0);
+  });
+
+  testWidgets("init doesn't poll when nothing is running", (tester) async {
+    stubRunningActivities([ActivityBuilder("Test").build]);
+    await initManager();
+    await verifyPolls(tester, 0);
+  });
+
+  testWidgets("init doesn't poll when there's no live activity", (
+    tester,
+  ) async {
+    stubRunningActivities([
+      (ActivityBuilder("Test")..currentSessionId = "session-id").build,
+    ]);
+    await initManager();
+    await verifyPolls(tester, 0);
+  });
+
+  testWidgets("init polls when a live activity is already running", (
+    tester,
+  ) async {
+    stubRunningActivities([runningActivity("Test")]);
+    when(
+      managers.dataManager.activity(any),
+    ).thenAnswer((_) => Future.value(ActivityBuilder("Test").build));
+    await initManager();
+    await verifyPolls(tester, 1);
+
+    stubRunningActivities([]);
+    await flushPollingTimer();
+    await tester.pump();
+    await verifyPolls(tester, 0);
+  });
+
+  testWidgets("Polling continues while another live activity is running", (
+    tester,
+  ) async {
+    await buildContext(tester);
+    await initManager();
+    await startSession(tester);
+
+    stubRunningActivities([runningActivity("Other")]);
+    await flushPollingTimer();
+    await tester.pump();
+    await verifyPolls(tester, 1);
+
+    stubRunningActivities([]);
+    await flushPollingTimer();
+    await tester.pump();
+    await verifyPolls(tester, 0);
+  });
+
+  testWidgets("Starting a second session doesn't poll twice", (tester) async {
+    await buildContext(tester);
+    await initManager();
+    await startSession(tester);
+    await startSession(tester);
+    await verifyPolls(tester, 1);
+
+    await flushPollingTimer();
+    await tester.pump();
+    await verifyPolls(tester, 0);
   });
 }

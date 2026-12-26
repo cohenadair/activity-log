@@ -77,6 +77,12 @@ class LiveActivitiesManager extends Manager {
     }
 
     await _checkGroupData();
+
+    // Live activities outlive the app's process, so one may still be running
+    // from before a relaunch.
+    if (await _isLiveActivityRunning()) {
+      _pollForGroupDataChanges();
+    }
   }
 
   Future<bool> isSupported() async {
@@ -233,13 +239,24 @@ class LiveActivitiesManager extends Manager {
       return;
     }
 
-    _cancelGroupDataPolling();
+    if (!await _isLiveActivityRunning()) {
+      _cancelGroupDataPolling();
+    }
+
     _log.d("Sending end request: ${session.activityId}");
     await _liveActivities.endActivity(session.activityId);
   }
 
+  Future<bool> _isLiveActivityRunning() async {
+    return (await DataManager.get.activities).any(
+      (activity) =>
+          activity.isRunning && isNotEmpty(activity.currentLiveActivityId),
+    );
+  }
+
   void _pollForGroupDataChanges() {
-    _groupUpdatesTimer = Timer.periodic(
+    // Multiple sessions can run at once, but only one timer is needed.
+    _groupUpdatesTimer ??= Timer.periodic(
       _groupDataPollDuration,
       (_) => _checkGroupData(),
     );
