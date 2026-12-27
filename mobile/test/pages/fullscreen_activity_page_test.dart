@@ -136,6 +136,32 @@ void main() {
     verifyNever(managers.dataManager.startSession(any, any));
   });
 
+  testWidgets("Closing the page before a session starts doesn't throw", (
+    tester,
+  ) async {
+    var completer = Completer<String>();
+    when(
+      managers.dataManager.startSession(any, any),
+    ).thenAnswer((_) => completer.future);
+
+    await pumpContext(
+      tester,
+      (_) => DisposableTester(child: FullscreenActivityPage("")),
+    );
+    await tester.pumpAndSettle();
+    await tapAndSettle(tester, find.byIcon(Icons.play_arrow));
+
+    tester
+        .firstState<DisposableTesterState>(find.byType(DisposableTester))
+        .removeChild();
+    await tester.pumpAndSettle();
+    completer.complete("");
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    verify(managers.dataManager.startSession(any, any)).called(1);
+  });
+
   testWidgets("Portrait orientation", (tester) async {
     await tester.binding.setSurfaceSize(const Size(400, 800));
 
