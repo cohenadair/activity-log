@@ -206,6 +206,7 @@ class _StatsCalendarState extends State<StatsCalendar> {
                       : TimeRangeText(
                           startTime: event.session.startTimeOfDay,
                           endTime: event.session.endTimeOfDay,
+                          enabled: true,
                         ),
                 ),
                 const Text(" · "),

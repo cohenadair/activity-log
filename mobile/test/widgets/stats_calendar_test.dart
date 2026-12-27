@@ -6,6 +6,7 @@ import 'package:mobile/model/session.dart';
 import 'package:mobile/model/summarized_activity.dart';
 import 'package:mobile/pages/edit_session_page.dart';
 import 'package:mobile/widgets/stats_calendar.dart';
+import 'package:mobile/widgets/text.dart';
 import 'package:mockito/mockito.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
@@ -262,6 +263,33 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 50));
 
     expect(find.text("In progress"), findsNothing);
+  });
+
+  testWidgets("Session time range isn't shown in the disabled colour", (
+    tester,
+  ) async {
+    var activity = ActivityBuilder("Reading").build;
+    var session = buildSession(activity.id);
+
+    await pumpContext(
+      tester,
+      (_) => Scaffold(
+        body: StatsCalendar(
+          summarizedActivities: buildSummarized(activity, session),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+
+    var texts = tester.widgetList<Text>(
+      find.descendant(
+        of: find.byType(TimeRangeText),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(texts, hasLength(3));
+    // No colour of its own, so it matches the rest of the event's text.
+    expect(texts.map((text) => text.style?.color), everyElement(isNull));
   });
 
   testWidgets("Tapping an event opens EditSessionPage", (tester) async {
