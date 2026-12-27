@@ -133,12 +133,25 @@ class _FullscreenActivityPageState extends State<FullscreenActivityPage> {
       iconSize: _playPauseButtonSize,
       icon: Icon(isRunning ? Icons.stop : Icons.play_arrow),
       color: isRunning ? Colors.red : Colors.green,
-      onPressed: () =>
-          (isRunning
-                  ? DataManager.get.endSession(activity)
-                  : DataManager.get.startSession(context, activity))
-              .then((_) => setState(() {})),
+      onPressed: () => _toggleSession(activity, isRunning: isRunning),
     );
+  }
+
+  Future<void> _toggleSession(
+    Activity activity, {
+    required bool isRunning,
+  }) async {
+    if (isRunning) {
+      await DataManager.get.endSession(activity);
+    } else {
+      await DataManager.get.startSession(context, activity);
+    }
+
+    // The page can be closed while the session is saving.
+    if (!mounted) {
+      return;
+    }
+    setState(() {});
   }
 
   void _handleWakelock(bool isEnabled) {
